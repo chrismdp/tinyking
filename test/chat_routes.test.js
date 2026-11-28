@@ -1,7 +1,7 @@
 /* global it, expect */
 import { peopleWorld } from "./support/people";
 import { enqueueTask, expireChatApproach, canChatSoon, chatResultMessage } from "game/manager";
-import { approach_chat } from "game/tasks";
+import { approach_chat, walk_to } from "game/tasks";
 import { openingGuidance } from "game/guidance";
 import { SPEECH_REACH } from "game/conversation";
 import { Task } from "game/htn";
@@ -136,4 +136,20 @@ it("leaves the player's interior before meeting an outdoor neighbour already in 
   for(let i=0;i<100&&!s.chat?.active&&s.ecs.manager[p].jobs.length;i++)w.step(.005);
   expect(s.chat?.active?.npcId).toBe(n);
   expect(s.ecs.interior[p]).toBeUndefined();
+});
+
+it("allows Chat with a walking neighbour already in range after Move closer",()=>{
+  const w=freeVisit(),{state:s,player:p,person:n,tiles}=w;
+  s.ecs.spatial[p]={...s.ecs.spatial[tiles[2]]};
+  enqueueTask(s,{key:"chat"},n,{approachOnly:true});
+  for(let i=0;i<2000&&s.ecs.manager[p].jobs.length;i++)w.step(.005);
+  expect(distance(s,p,n)).toBeLessThanOrEqual(SPEECH_REACH);
+  const target=s.ecs.planner[n];
+  target.task=["walk_to",tiles[5]];target.plan=[["wait_for",1]];
+  s.ecs.walkable[tiles[3]].speed=.2;
+  expect(walk_to(s,n,target.world,0,true,tiles[5])).toBe(Task.CONTINUE);
+  const job=enqueueTask(s,{key:"chat"},n);
+  expect(job.failed).toBeUndefined();
+  for(let i=0;i<1000&&!s.chat?.active&&s.ecs.manager[p].jobs.length;i++)w.step(.005);
+  expect(s.chat?.active?.npcId).toBe(n);
 });

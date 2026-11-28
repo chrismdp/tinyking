@@ -1,3 +1,4 @@
+/* global it, expect, require */
 import { peopleWorld } from "./support/people";
 import { enqueueTask, expireChatApproach, readyPlayerTasks } from "game/manager";
 import { approach_chat } from "game/tasks";
@@ -14,10 +15,11 @@ it.each(["eat", "trade_work", "walk_to"])("declines a person doing %s and permit
   s.days+=3/24;expireChatApproach(s);
   expect(s.ecs.manager[a].jobs).not.toContain(order);
   expect(s.ui.talkResult.personId).toBe(n);
-  s.ecs.spatial[a]={...s.ecs.spatial[n],x:s.ecs.spatial[n].x-45};
+  s.ecs.spatial[a]={...s.ecs.spatial[n],x:s.ecs.spatial[n].x-(activity=="walk_to"?100:45)};
   expect(approach_chat(s,a,world,1/1440,false,n)).toBe(Task.CONTINUE);
   expect(target.world.capturedBy).toBeFalsy();
   target.task=null;
+  s.ecs.spatial[a]={...s.ecs.spatial[n],x:s.ecs.spatial[n].x-45};
   enqueueTask(s,{key:"chat"},n);
   expect(approach_chat(s,a,world,1/1440,false,n)).toBe(Task.FINISH);
   expect(target.world.capturedBy).toBe(a);

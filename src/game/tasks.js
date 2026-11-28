@@ -1014,7 +1014,7 @@ export function approach_chat(state, actorId, world, dt, firstRun, targetId) {
       const result=walk_to(state,actorId,world,dt,world.chatWalk!=key,point,{checkedRoute:world.chatRoute.route});world.chatWalk=key;
       return result==Task.ABORT?result:Task.CONTINUE;
     }
-    if(order?.approachOnly)return Task.FINISH;
+    // Move closer also stops a walker on arrival, ready for the next Chat.
     if(target.world.capturedBy!=actorId) {
       world.chatActivity=snapshotActivity(state,targetId);target.world.capturedBy=actorId;
       world.capturedAttentionOf=targetId;replan(target);

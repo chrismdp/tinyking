@@ -12,7 +12,7 @@ import { topController, householdAccess } from "game/playable";
 import { disposition } from "game/people";
 import { giftOptions } from "game/people";
 import { patience } from "game/chat_patience";
-import { chatApproach } from "game/conversation";
+import { chatApproach, SPEECH_REACH } from "game/conversation";
 import { HUMAN_SPEED } from "game/locomotion";
 import { HEX_SIZE } from "game/hex";
 import { careSpeed } from "game/hunger";
@@ -255,7 +255,9 @@ export function chatUnavailable(state, actor, target, approaching=false) {
   if(w.capturedBy && w.capturedBy!=actor)return "They are talking with someone else. Try after that conversation, or chat with another neighbour.";
   const slots=patience(state,actor,target);
   if(slots.free<slots.minimum)return busyChatMessage(state,actor,target,"taking a break from chatting");
-  if(p.task && !["wait_for","socialise","home_downtime","festival_wait",...(approaching?["walk_to"]:[])].includes(p.task[0])) {
+  const a=state.ecs.spatial[actor],b=state.ecs.spatial[target];
+  const nearbyWalker=p.task?.[0]=="walk_to" && a && b && Math.hypot(a.x-b.x,a.y-b.y)<=SPEECH_REACH;
+  if(p.task && !["wait_for","socialise","home_downtime","festival_wait",...(approaching||nearbyWalker?["walk_to"]:[])].includes(p.task[0])) {
     const place=chatDestination(state,target);
     if(place)return busyChatMessage(state,actor,target,"walking to "+state.ecs.nameable[place].nickname);
     const activity={walk_to:"walking",carry_home:"carrying goods home",chop_tree:"chopping wood",forage:"gathering food",trade_work:"working",work_shelter:"building",build_shelter:"building",collect_log:"collecting wood",deliver_log:"delivering wood",perform_subtask_in_slot:"working in the field",tend_garden:"tending the garden",create_field:"clearing a field",create_stockpile:"clearing storage"}[p.task[0]] || "busy with work";

@@ -1,0 +1,27 @@
+FAIL test/chat_availability.test.js
+  ● does not predict waking during the next night after prolonged exhaustion
+
+    expect(received).toBeCloseTo(expected)
+
+    Expected: 1.25
+    Received: 0.9166666666666666
+
+    Expected precision:    2
+    Expected difference: < 0.005
+    Received difference:   0.33333333333333337
+
+      75 |   s.days=6/24;s.ecs.planner[n].task=["sleep"];
+      76 |   s.ecs.personable[n].tiredness=2.1;
+    > 77 |   expect(chatReadyAt(s,p,n)).toBeCloseTo(1+6/24);
+         |                              ^
+      78 | });
+      79 |
+      80 | it("uses the measured meal timer and rejects a missing timer", () => {
+
+      at Object.<anonymous> (test/chat_availability.test.js:77:30)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 11 passed, 12 total
+Snapshots:   0 total
+Time:        1.337 s
+Ran all test suites matching test/chat_availability.test.js.

@@ -1,0 +1,7 @@
+Owned server PID: 107370
+Previously verified cwd: /home/cp/code/tk-busy9
+Previously verified command: python3 scripts/serve-frozen.py dist --port 8185
+Cleanup first found /proc/107370/cwd absent; no signal was sent.
+Server tool session 97608 returned exit code 143. Cause of earlier termination was not determined.
+PID absent; port 8185 connect_ex result: 111 (not listening).
+Chromium closed; Node observer session 25389 exited with code 0.

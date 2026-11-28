@@ -1,0 +1,171 @@
+{
+  "url": "http://127.0.0.1:8185/?seed=13",
+  "assistance": "Public UI actions for selection, orders and speed. Read-only observation of actual state; no state fixtures.",
+  "errors": [],
+  "observations": [
+    {
+      "id": "w5_3-social-66",
+      "internalName": "Hugh Seesi",
+      "at": 11.216666666666658,
+      "task": [
+        "trade_work",
+        "terrain5_3-3920"
+      ],
+      "readyAt": 17,
+      "message": "They are working. Try again around 5pm.",
+      "shot": "06-final-hugh-working.png"
+    },
+    {
+      "id": "w5_3-social-65",
+      "internalName": "Adam Thuson",
+      "at": 11.216666666666658,
+      "task": [
+        "walk_to",
+        "container_with_space"
+      ],
+      "readyAt": null,
+      "message": "They are walking.",
+      "shot": "07-final-adam-walking.png"
+    },
+    {
+      "id": "w5_3-social-69",
+      "internalName": "Margaret Seesi",
+      "at": 11.216666666666658,
+      "task": [
+        "walk_to",
+        "container_with_space"
+      ],
+      "readyAt": null,
+      "message": "They are walking.",
+      "shot": "08-final-margaret-walking.png"
+    }
+  ],
+  "continuedFromHours": 11.216666666666658,
+  "bundle": "http://127.0.0.1:8185/app.8375a6d0cff58280de88.js",
+  "watch": {
+    "ids": [
+      "w5_3-social-66",
+      "w5_3-social-65",
+      "w5_3-social-69"
+    ],
+    "firstFree": {
+      "w5_3-social-65": {
+        "id": "w5_3-social-65",
+        "day": 0.4729166666666663,
+        "task": null,
+        "feeling": {}
+      },
+      "w5_3-social-69": {
+        "id": "w5_3-social-69",
+        "day": 0.4729166666666663,
+        "task": null,
+        "feeling": {}
+      },
+      "w5_3-social-66": {
+        "id": "w5_3-social-66",
+        "day": 0.48680555555555516,
+        "task": null,
+        "feeling": {}
+      }
+    },
+    "trace": [
+      {
+        "id": "w5_3-social-66",
+        "day": 0.4680555555555552,
+        "task": [
+          "trade_work",
+          "terrain5_3-3920"
+        ],
+        "feeling": {}
+      },
+      {
+        "id": "w5_3-social-65",
+        "day": 0.4680555555555552,
+        "task": [
+          "walk_to",
+          "container_with_space"
+        ],
+        "feeling": {}
+      },
+      {
+        "id": "w5_3-social-69",
+        "day": 0.4680555555555552,
+        "task": [
+          "walk_to",
+          "container_with_space"
+        ],
+        "feeling": {}
+      },
+      {
+        "id": "w5_3-social-65",
+        "day": 0.4729166666666663,
+        "task": null,
+        "feeling": {}
+      },
+      {
+        "id": "w5_3-social-69",
+        "day": 0.4729166666666663,
+        "task": null,
+        "feeling": {}
+      },
+      {
+        "id": "w5_3-social-65",
+        "day": 0.4743055555555552,
+        "task": [
+          "walk_to",
+          "w5_3-store-2"
+        ],
+        "feeling": {}
+      },
+      {
+        "id": "w5_3-social-69",
+        "day": 0.4743055555555552,
+        "task": [
+          "walk_to",
+          "w5_3-store-2"
+        ],
+        "feeling": {}
+      },
+      {
+        "id": "w5_3-social-66",
+        "day": 0.48680555555555516,
+        "task": null,
+        "feeling": {}
+      }
+    ],
+    "last": {
+      "w5_3-social-66": "[null,{},false]",
+      "w5_3-social-65": "[[\"walk_to\",\"w5_3-store-2\"],{},false]",
+      "w5_3-social-69": "[[\"walk_to\",\"w5_3-store-2\"],{},false]"
+    },
+    "started": 0.4673611111111108,
+    "done": true
+  },
+  "checkedAt": 11.683333333333323,
+  "after": [
+    {
+      "id": "w5_3-social-66",
+      "firstFree": 11.683333333333323,
+      "reason": null,
+      "task": null
+    },
+    {
+      "id": "w5_3-social-65",
+      "firstFree": 11.34999999999999,
+      "reason": "They are walking.",
+      "task": [
+        "walk_to",
+        "w5_3-store-2"
+      ]
+    },
+    {
+      "id": "w5_3-social-69",
+      "firstFree": 11.34999999999999,
+      "reason": "They are walking.",
+      "task": [
+        "walk_to",
+        "w5_3-store-2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+FAIL test/chat_guidance.test.js
+  ● chooses the soonest reachable busy neighbour, including recovering patience
+
+    TypeError: (0 , _guidance.soonestChatNeighbour) is not a function
+
+      84 |   s.ecs.planner[sibling].task=["carry_home"]; // Unknown duration cannot win.
+      85 |   s.chat={pairs:{[p+":"+other]:{resting:4,credit:.9}}}; // 0.6 hours to recover.
+    > 86 |   expect(soonestChatNeighbour(s,p,[n,other,sibling])).toMatchObject({personId:other,readyAt:expect.closeTo(10.6/24)});
+         |                              ^
+      87 |   expect(openingGuidance(s)).toMatchObject({key:"neighbours_busy",targetId:other});
+      88 |   s.ecs.relationships[other].known[p]={ring:"public",goodwill:-3,base:0};
+      89 |   expect(soonestChatNeighbour(s,p,[n,other,sibling]).personId).toBe(n);
+
+      at Object.<anonymous> (test/chat_guidance.test.js:86:30)
+
+  ● keeps the short reachable-walk filter for a future chat hint
+
+    TypeError: (0 , _guidance.soonestChatNeighbour) is not a function
+
+      94 |   s.ecs.planner[n].task=["eat","grain"];s.ecs.planner[n].world.mealRemaining=.5/24;
+      95 |   for(const tile of tiles)s.ecs.walkable[tile].speed=.1;
+    > 96 |   expect(soonestChatNeighbour(s,p,[n])).toBeNull();
+         |                              ^
+      97 | });
+      98 |
+
+      at Object.<anonymous> (test/chat_guidance.test.js:96:30)
+
+FAIL test/chat_availability.test.js
+  ● Test suite failed to run
+
+    Configuration error:
+
+    Could not locate module game/chat_availability mapped as:
+    /home/cp/code/tk-busy9/src/game/$1.
+
+    Please check your configuration for these entries:
+    {
+      "moduleNameMapper": {
+        "/game\/(.*)/": "/home/cp/code/tk-busy9/src/game/$1"
+      },
+      "resolver": undefined
+    }
+
+      1 | /* global it, expect */
+      2 | import { peopleWorld } from "./support/people";
+    > 3 | import { chatReadyAt } from "game/chat_availability";
+        | ^
+      4 | import { patience, recoverSlots } from "game/chat_patience";
+      5 |
+      6 | it("estimates known remaining work in game hours without changing the state", () => {
+
+      at createNoMappedModuleFoundError (node_modules/jest-resolve/build/index.js:1322:17)
+      at Object.<anonymous> (test/chat_availability.test.js:3:1)
+
+Test Suites: 2 failed, 2 total
+Tests:       2 failed, 11 passed, 13 total
+Snapshots:   0 total
+Time:        3.816 s
+Ran all test suites matching test/chat_availability.test.js|test/chat_guidance.test.js.

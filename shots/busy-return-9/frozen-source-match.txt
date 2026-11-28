@@ -1,0 +1,4 @@
+src/game/guidance.js matches frozen artifact
+src/game/manager.js matches frozen artifact
+src/game/chat_availability.js matches frozen artifact
+src/game/time.js matches frozen artifact

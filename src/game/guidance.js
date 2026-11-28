@@ -1,6 +1,6 @@
 import { isAdult, LIFE_STAGES } from "game/life_stages";
 import { familyGoal, backstoryFor } from "game/mother_family";
-import { chatUnavailable, canReachTask, canChatSoon } from "game/manager";
+import { chatUnavailable, chatUnfriendly, canReachTask, canChatSoon } from "game/manager";
 import { ownsField } from "game/farming";
 import { householdAccess } from "game/playable";
 import { canPlaceField } from "game/land_use";
@@ -10,6 +10,19 @@ import { localDirection, worldDirection } from "game/chat_lands";
 import { visibleFavours, reasonGone } from "game/favours";
 import { Hex } from "game/hex";
 import { displayName } from "game/knowledge";
+import { chatReadyAt, chatReadyLabel } from "game/chat_availability";
+
+export function soonestChatNeighbour(state, actor, candidates) {
+  let soonest=null;
+  for(const id of candidates) {
+    if(!chatUnavailable(state,actor,id) || !canChatSoon(state,actor,id))continue;
+    // Hostility is not a timed obligation, even when the person also has work.
+    if(chatUnfriendly(state,actor,id))continue;
+    const readyAt=chatReadyAt(state,actor,id);
+    if(readyAt!=null && (!soonest || readyAt<soonest.readyAt))soonest={personId:id,readyAt};
+  }
+  return soonest;
+}
 
 // A season on the road ends at dawn on the edge of new country.
 export const HOP_NARRATIVE = "A season on the road. I reach new country at first light.";
@@ -92,7 +105,7 @@ export function openingGuidance(state) {
   }
   const player=ecs.spatial[actorId];
   const explored=new Set((ecs.playable?.[actorId]?.known||[]).map(h=>h.x+","+h.y));
-  const candidates=Object.keys(ecs.planner||{}).filter(id=>id!=actorId&&!ecs.personable[id]?.dead&&ecs.spatial[id]&&explored.has(String(Hex().fromPoint(ecs.spatial[id])))&&patience(state,actorId,id).free>=patience(state,actorId,id).minimum);
+  const candidates=Object.keys(ecs.planner||{}).filter(id=>id!=actorId&&!ecs.personable[id]?.dead&&ecs.spatial[id]&&explored.has(String(Hex().fromPoint(ecs.spatial[id]))));
   candidates.sort((a,b)=>Math.hypot(ecs.spatial[a].x-player.x,ecs.spatial[a].y-player.y)-Math.hypot(ecs.spatial[b].x-player.x,ecs.spatial[b].y-player.y));
   const available=candidates.filter(id=>!chatUnavailable(state,actorId,id)&&canChatSoon(state,actorId,id));
   const target=available.find(id=>!state.knowledge?.[actorId]?.people?.[id]?.conversation) || available.sort((a,b)=>(state.chat?.pairs?.[actorId+":"+a]?.encounters||0)-(state.chat?.pairs?.[actorId+":"+b]?.encounters||0))[0];
@@ -107,6 +120,11 @@ export function openingGuidance(state) {
     const relative=backstoryFor(state)?.relatives.find(r=>!familyGoal(state).met.includes(r.id));
     if(relative)text="Ask the neighbours whether they know your "+relative.term+" "+relative.name+".";
     return {actorId,key:"chat",targetId:target,relativeId:relative?.id,text,action:walking?null:"Chat with "+(n=="an unknown person"?"nearby neighbour":n)};
+  }
+  const soonest=soonestChatNeighbour(state,actorId,candidates);
+  if(soonest) {
+    const n=displayName(state,soonest.personId),name=n=="an unknown person"?"A nearby neighbour":n;
+    return {actorId,key:"neighbours_busy",personId:soonest.personId,text:name+" will be free "+chatReadyLabel(state,soonest.personId,soonest.readyAt)+"."};
   }
   const busy=candidates.length&&chatUnavailable(state,actorId,candidates[0]);
   if(busy)return {actorId,key:"neighbours_busy",text:busy};

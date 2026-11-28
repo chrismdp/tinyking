@@ -1,0 +1,55 @@
+FAIL test/chat_tiredness.test.js
+  ● uses occupied cells consistently for starting, hints and free-cell predicates: 0
+
+    expect(received).toBeUndefined()
+
+    Received: "8"
+
+      107 |   closeChat(s);chatRecord(s,p,n).resting=resting+1;
+      108 |   expect(chatUnavailable(s,p,n)).toBeTruthy();
+    > 109 |   expect(openingGuidance(s).targetId).toBeUndefined();
+          |                                       ^
+      110 |   expect(openChat(s,p,n)).toBe(false);
+      111 | });
+      112 |
+
+      at test/chat_tiredness.test.js:109:39
+
+  ● uses occupied cells consistently for starting, hints and free-cell predicates: 0.5
+
+    expect(received).toBeUndefined()
+
+    Received: "8"
+
+      107 |   closeChat(s);chatRecord(s,p,n).resting=resting+1;
+      108 |   expect(chatUnavailable(s,p,n)).toBeTruthy();
+    > 109 |   expect(openingGuidance(s).targetId).toBeUndefined();
+          |                                       ^
+      110 |   expect(openChat(s,p,n)).toBe(false);
+      111 | });
+      112 |
+
+      at test/chat_tiredness.test.js:109:39
+
+  ● uses occupied cells consistently for starting, hints and free-cell predicates: 0.8
+
+    expect(received).toBeUndefined()
+
+    Received: "8"
+
+      107 |   closeChat(s);chatRecord(s,p,n).resting=resting+1;
+      108 |   expect(chatUnavailable(s,p,n)).toBeTruthy();
+    > 109 |   expect(openingGuidance(s).targetId).toBeUndefined();
+          |                                       ^
+      110 |   expect(openChat(s,p,n)).toBe(false);
+      111 | });
+      112 |
+
+      at test/chat_tiredness.test.js:109:39
+
+
+Test Suites: 1 failed, 8 passed, 9 total
+Tests:       3 failed, 115 passed, 118 total
+Snapshots:   0 total
+Time:        25.169 s
+Ran all test suites matching test/chat_availability.test.js|test/chat_guidance.test.js|test/chat_visits.test.js|test/chat_tiredness.test.js|test/manager.test.js|test/replay_findings.test.js|test/replay2_findings.test.js|test/chat_acceptance.test.js|test/people_orders.test.js.

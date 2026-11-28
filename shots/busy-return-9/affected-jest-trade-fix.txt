@@ -1,0 +1,6 @@
+
+Test Suites: 6 passed, 6 total
+Tests:       84 passed, 84 total
+Snapshots:   0 total
+Time:        4.374 s
+Ran all test suites matching test/chat_availability.test.js|test/chat_guidance.test.js|test/chat_tiredness.test.js|test/chat_visits.test.js|test/manager.test.js|test/campfire_visits.test.js.

@@ -1,0 +1,247 @@
+{
+  "url": "http://127.0.0.1:8185/?seed=13",
+  "assistance": "Public UI actions for selection, orders and speed. Read-only observation of actual state; no state fixtures.",
+  "errors": [],
+  "observations": [
+    {
+      "id": "w5_3-social-66",
+      "internalName": "Hugh Seesi",
+      "at": 11.69999999999999,
+      "task": [
+        "trade_work",
+        "terrain5_3-3920"
+      ],
+      "readyAt": 12.183333333333325,
+      "message": "They are working. Try again around 12pm.",
+      "shot": "10-delivery-hugh-working.png",
+      "actualFreeAt": 12.183333333333323
+    },
+    {
+      "id": "w5_3-social-65",
+      "internalName": "Adam Thuson",
+      "at": 11.69999999999999,
+      "task": [
+        "walk_to",
+        "w5_3-store-2"
+      ],
+      "readyAt": null,
+      "message": "They are walking.",
+      "shot": "11-delivery-adam-walking.png",
+      "actualFreeAt": 13.71666666666665
+    },
+    {
+      "id": "w5_3-social-69",
+      "internalName": "Margaret Seesi",
+      "at": 11.69999999999999,
+      "task": [
+        "walk_to",
+        "w5_3-store-2"
+      ],
+      "readyAt": null,
+      "message": "They are walking.",
+      "shot": "12-delivery-margaret-walking.png",
+      "actualFreeAt": 13.71666666666665
+    },
+    {
+      "id": "w5_3-social-66",
+      "internalName": "Hugh Seesi",
+      "at": 13.71666666666665,
+      "task": [
+        "trade_work",
+        "terrain5_3-3920"
+      ],
+      "readyAt": 13.749999999999982,
+      "message": "They are working. Try again around 1pm.",
+      "shot": "16-hugh-return-check.png",
+      "actualFreeAt": 13.749999999999982
+    }
+  ],
+  "continuedFromHours": 11.683333333333323,
+  "bundle": "http://127.0.0.1:8185/app.8e025f26e3b689cf4cf2.js",
+  "seed": 13,
+  "watch": {
+    "ids": [
+      "w5_3-social-66",
+      "w5_3-social-65",
+      "w5_3-social-69"
+    ],
+    "firstFree": {
+      "w5_3-social-66": {
+        "id": "w5_3-social-66",
+        "day": 0.5076388888888884,
+        "task": null,
+        "feeling": {},
+        "tiredness": 0.125
+      },
+      "w5_3-social-65": {
+        "id": "w5_3-social-65",
+        "day": 0.5715277777777771,
+        "task": null,
+        "feeling": {},
+        "tiredness": 0.16666666666666666
+      },
+      "w5_3-social-69": {
+        "id": "w5_3-social-69",
+        "day": 0.5715277777777771,
+        "task": null,
+        "feeling": {},
+        "tiredness": 0.16666666666666666
+      }
+    },
+    "trace": [
+      {
+        "id": "w5_3-social-66",
+        "day": 0.4874999999999996,
+        "task": [
+          "trade_work",
+          "terrain5_3-3920"
+        ],
+        "feeling": {},
+        "tiredness": 0.08333333333333333
+      },
+      {
+        "id": "w5_3-social-65",
+        "day": 0.4874999999999996,
+        "task": [
+          "walk_to",
+          "w5_3-store-2"
+        ],
+        "feeling": {},
+        "tiredness": 0.08333333333333333
+      },
+      {
+        "id": "w5_3-social-69",
+        "day": 0.4874999999999996,
+        "task": [
+          "walk_to",
+          "w5_3-store-2"
+        ],
+        "feeling": {},
+        "tiredness": 0.08333333333333333
+      },
+      {
+        "id": "w5_3-social-66",
+        "day": 0.5076388888888884,
+        "task": null,
+        "feeling": {},
+        "tiredness": 0.125
+      },
+      {
+        "id": "w5_3-social-66",
+        "day": 0.5083333333333329,
+        "task": [
+          "trade_work",
+          "terrain5_3-3920"
+        ],
+        "feeling": {},
+        "tiredness": 0.125
+      },
+      {
+        "id": "w5_3-social-65",
+        "day": 0.5229166666666661,
+        "task": [
+          "walk_to",
+          "container_with_space"
+        ],
+        "feeling": {},
+        "tiredness": 0.125
+      },
+      {
+        "id": "w5_3-social-69",
+        "day": 0.5229166666666661,
+        "task": [
+          "walk_to",
+          "container_with_space"
+        ],
+        "feeling": {},
+        "tiredness": 0.125
+      },
+      {
+        "id": "w5_3-social-66",
+        "day": 0.5284722222222217,
+        "task": null,
+        "feeling": {},
+        "tiredness": 0.125
+      },
+      {
+        "id": "w5_3-social-66",
+        "day": 0.5291666666666661,
+        "task": [
+          "trade_work",
+          "terrain5_3-3920"
+        ],
+        "feeling": {},
+        "tiredness": 0.125
+      },
+      {
+        "id": "w5_3-social-66",
+        "day": 0.5493055555555549,
+        "task": null,
+        "feeling": {},
+        "tiredness": 0.16666666666666666
+      },
+      {
+        "id": "w5_3-social-66",
+        "day": 0.5527777777777771,
+        "task": [
+          "trade_work",
+          "terrain5_3-3920"
+        ],
+        "feeling": {},
+        "tiredness": 0.16666666666666666
+      },
+      {
+        "id": "w5_3-social-65",
+        "day": 0.5715277777777771,
+        "task": null,
+        "feeling": {},
+        "tiredness": 0.16666666666666666
+      },
+      {
+        "id": "w5_3-social-69",
+        "day": 0.5715277777777771,
+        "task": null,
+        "feeling": {},
+        "tiredness": 0.16666666666666666
+      }
+    ],
+    "last": {
+      "w5_3-social-66": "[[\"trade_work\",\"terrain5_3-3920\"],{},false]",
+      "w5_3-social-65": "[null,{},false]",
+      "w5_3-social-69": "[null,{},false]"
+    },
+    "started": 0.4874999999999996,
+    "done": true
+  },
+  "checkedAt": 13.71666666666665,
+  "after": [
+    {
+      "id": "w5_3-social-66",
+      "actualFreeAt": 12.183333333333323,
+      "reasonAtStop": "They are working. Try again around 1pm.",
+      "taskAtStop": [
+        "trade_work",
+        "terrain5_3-3920"
+      ]
+    },
+    {
+      "id": "w5_3-social-65",
+      "actualFreeAt": 13.71666666666665,
+      "reasonAtStop": null,
+      "taskAtStop": null
+    },
+    {
+      "id": "w5_3-social-69",
+      "actualFreeAt": 13.71666666666665,
+      "reasonAtStop": null,
+      "taskAtStop": null
+    }
+  ],
+  "repeatCheck": {
+    "done": true,
+    "day": 0.572916666666666,
+    "task": null,
+    "reason": null,
+    "domMessageCount": 0
+  }
+}

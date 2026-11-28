@@ -16,6 +16,8 @@ import { doorstep, speechPosition } from "game/conversation";
 import { HUMAN_SPEED } from "game/locomotion";
 import { HEX_SIZE } from "game/hex";
 import { careSpeed } from "game/hunger";
+import { chatReadyAt, chatReadyLabel } from "game/chat_availability";
+import { displayName } from "game/knowledge";
 
 export const CHAT_APPROACH_JOBS = ["chat"];
 const CHAT_APPROACH_HOURS = .5;
@@ -246,20 +248,26 @@ export function chatDestination(state, target) {
 }
 export function chatUnavailable(state, actor, target) {
   const reason=chatUnreachable(state,target) || chatUnfriendly(state,actor,target);
+  if(state.ecs.planner?.[target]?.task?.[0]=="sleep" && state.ecs.personable?.[target] && !state.ecs.personable[target].dead && state.ecs.spatial?.[target])return busyChatMessage(state,actor,target,"sleeping");
   if(reason)return reason;
   const p=state.ecs.planner[target],w=p.world;
-  if(w.feeling.hungry || p.task?.[0]=="eat")return "They need a meal. Try after they have eaten, or chat with another neighbour.";
-  if(w.feeling.tired)return "They need to rest. Try after they have rested, or chat with another neighbour.";
+  if(w.feeling.hungry || ["eat","eat_food"].includes(p.task?.[0]))return busyChatMessage(state,actor,target,["eat","eat_food"].includes(p.task?.[0])?"eating":"looking for a meal");
+  if(w.feeling.tired)return busyChatMessage(state,actor,target,"getting ready to rest");
   if(w.capturedBy && w.capturedBy!=actor)return "They are talking with someone else. Try after that conversation, or chat with another neighbour.";
   const slots=patience(state,actor,target);
-  if(slots.free<slots.minimum)return `They need a break from chatting. Try again in about ${Math.ceil(slots.readyIn)} game hours, or chat with another neighbour.`;
+  if(slots.free<slots.minimum)return busyChatMessage(state,actor,target,"taking a break from chatting");
   if(p.task && !["wait_for","socialise","home_downtime","festival_wait"].includes(p.task[0])) {
     const place=chatDestination(state,target);
-    if(place)return `They are walking to ${state.ecs.nameable[place].nickname}. Try there after they arrive, or chat with another neighbour.`;
-    if(["walk_to","carry_home"].includes(p.task[0]))return "They are on their way somewhere. Try after they arrive, or chat with another neighbour.";
-    return "They are busy with their work. Try after they have finished, or chat with another neighbour.";
+    if(place)return busyChatMessage(state,actor,target,"walking to "+state.ecs.nameable[place].nickname);
+    const activity={walk_to:"walking",carry_home:"carrying goods home",chop_tree:"chopping wood",forage:"gathering food",trade_work:"working",work_shelter:"building",build_shelter:"building",collect_log:"collecting wood",deliver_log:"delivering wood",perform_subtask_in_slot:"working in the field",tend_garden:"tending the garden",create_field:"clearing a field",create_stockpile:"clearing storage"}[p.task[0]] || "busy with work";
+    return busyChatMessage(state,actor,target,activity);
   }
   return null;
+}
+function busyChatMessage(state,actor,target,activity) {
+  const name=displayName(state,target),subject=name=="an unknown person"?"They are":name+" is";
+  const readyAt=chatReadyAt(state,actor,target);
+  return subject+" "+activity+"."+(readyAt==null?"":" Try again "+chatReadyLabel(state,target,readyAt)+".");
 }
 export function chatResultMessage(state,target) {
   const result=state.ui.talkResult;

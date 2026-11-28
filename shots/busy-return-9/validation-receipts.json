@@ -1,0 +1,116 @@
+[
+  {
+    "label": "Expected initial red",
+    "command": "set -o pipefail && flock -w 7200 /tmp/27agents-gate.lock npx jest --runInBand test/chat_availability.test.js test/chat_guidance.test.js 2>&1 | tee shots/busy-return-9/red.txt",
+    "exitCode": 1,
+    "outputFile": "red.txt"
+  },
+  {
+    "label": "Intermediate failure: new sleep fixture required correction",
+    "command": "set -o pipefail && flock -w 7200 /tmp/27agents-gate.lock npx jest --runInBand test/chat_availability.test.js test/chat_guidance.test.js 2>&1 | tee shots/busy-return-9/green.txt",
+    "exitCode": 1,
+    "outputFile": "green.txt"
+  },
+  {
+    "label": "Intermediate failure: preserve informational hint behavior",
+    "command": "set -o pipefail && flock -w 7200 /tmp/27agents-gate.lock npx jest --runInBand test/chat_availability.test.js test/chat_guidance.test.js test/chat_visits.test.js test/chat_tiredness.test.js test/manager.test.js test/replay_findings.test.js test/replay2_findings.test.js test/chat_acceptance.test.js test/people_orders.test.js 2>&1 | tee shots/busy-return-9/affected-jest.txt",
+    "exitCode": 1,
+    "outputFile": "affected-jest.txt"
+  },
+  {
+    "label": "Initial lint",
+    "command": "set -o pipefail && npx eslint src/game/chat_availability.js src/game/manager.js src/game/guidance.js src/game/time.js test/chat_availability.test.js test/chat_guidance.test.js 2>&1 | tee shots/busy-return-9/eslint.txt",
+    "exitCode": 0,
+    "outputFile": "eslint.txt"
+  },
+  {
+    "label": "Intermediate build before hint correction",
+    "command": "set -o pipefail && flock -w 7200 /tmp/27agents-gate-2.lock npm run build 2>&1 | tee shots/busy-return-9/build.txt",
+    "exitCode": 0,
+    "outputFile": "build.txt"
+  },
+  {
+    "label": "Wider affected checks; eight matched files, opening.test.js pattern matched no file",
+    "command": "set -o pipefail && flock -w 7200 /tmp/27agents-gate.lock npx jest --runInBand test/chat_availability.test.js test/chat_guidance.test.js test/chat_tiredness.test.js test/chat.test.js test/chat_row_rules.test.js test/chat_travel.test.js test/campfire_visits.test.js test/player_day.test.js test/opening.test.js 2>&1 | tee shots/busy-return-9/affected-jest-rerun.txt",
+    "exitCode": 0,
+    "outputFile": "affected-jest-rerun.txt"
+  },
+  {
+    "label": "Expected red: exhaustion crosses the next night",
+    "command": "set -o pipefail && flock -w 7200 /tmp/27agents-gate.lock npx jest --runInBand test/chat_availability.test.js 2>&1 | tee shots/busy-return-9/red-night-boundary.txt",
+    "exitCode": 1,
+    "outputFile": "red-night-boundary.txt"
+  },
+  {
+    "label": "Affected checks after night correction",
+    "command": "set -o pipefail && flock -w 7200 /tmp/27agents-gate.lock npx jest --runInBand test/chat_availability.test.js test/chat_guidance.test.js test/chat_tiredness.test.js test/intro.test.js test/first_run.test.js 2>&1 | tee shots/busy-return-9/affected-jest-final.txt",
+    "exitCode": 0,
+    "outputFile": "affected-jest-final.txt"
+  },
+  {
+    "label": "Lint after night correction",
+    "command": "set -o pipefail && npx eslint src/game/chat_availability.js src/game/manager.js src/game/guidance.js src/game/time.js test/chat_availability.test.js test/chat_guidance.test.js 2>&1 | tee shots/busy-return-9/eslint-final.txt",
+    "exitCode": 0,
+    "outputFile": "eslint-final.txt"
+  },
+  {
+    "label": "Build after night correction; runtime identical to delivery artifact",
+    "command": "set -o pipefail && flock -w 7200 /tmp/27agents-gate-2.lock npm run build 2>&1 | tee shots/busy-return-9/build-final.txt",
+    "exitCode": 0,
+    "outputFile": "build-final.txt"
+  },
+  {
+    "label": "Rejected shift-end assumption: this expected value is not a delivery requirement",
+    "command": "set -o pipefail && flock -w 7200 /tmp/27agents-gate.lock npx jest --runInBand test/chat_availability.test.js 2>&1 | tee shots/busy-return-9/red-trade-hours.txt",
+    "exitCode": 1,
+    "outputFile": "red-trade-hours.txt"
+  },
+  {
+    "label": "Intermediate shift experiment checks; browser later rejected the assumption",
+    "command": "set -o pipefail && flock -w 7200 /tmp/27agents-gate.lock npx jest --runInBand test/chat_availability.test.js test/chat_guidance.test.js test/chat_tiredness.test.js test/chat_visits.test.js test/manager.test.js test/campfire_visits.test.js 2>&1 | tee shots/busy-return-9/affected-jest-trade-fix.txt",
+    "exitCode": 0,
+    "outputFile": "affected-jest-trade-fix.txt"
+  },
+  {
+    "label": "Intermediate shift experiment lint",
+    "command": "set -o pipefail && npx eslint src/game/chat_availability.js src/game/manager.js src/game/guidance.js src/game/time.js test/chat_availability.test.js test/chat_guidance.test.js 2>&1 | tee shots/busy-return-9/eslint-candidate.txt",
+    "exitCode": 0,
+    "outputFile": "eslint-candidate.txt"
+  },
+  {
+    "label": "Intermediate shift experiment build, rejected",
+    "command": "set -o pipefail && flock -w 7200 /tmp/27agents-gate-2.lock npm run build 2>&1 | tee shots/busy-return-9/build-candidate.txt",
+    "exitCode": 0,
+    "outputFile": "build-candidate.txt"
+  },
+  {
+    "label": "Delivery affected checks",
+    "command": "set -o pipefail && flock -w 7200 /tmp/27agents-gate.lock npx jest --runInBand test/chat_availability.test.js test/chat_guidance.test.js test/chat_tiredness.test.js test/chat_visits.test.js test/manager.test.js test/campfire_visits.test.js 2>&1 | tee shots/busy-return-9/affected-jest-delivery.txt",
+    "exitCode": 0,
+    "outputFile": "affected-jest-delivery.txt"
+  },
+  {
+    "label": "Delivery lint",
+    "command": "set -o pipefail && npx eslint src/game/chat_availability.js src/game/manager.js src/game/guidance.js src/game/time.js test/chat_availability.test.js test/chat_guidance.test.js 2>&1 | tee shots/busy-return-9/eslint-delivery.txt",
+    "exitCode": 0,
+    "outputFile": "eslint-delivery.txt"
+  },
+  {
+    "label": "Delivery production build",
+    "command": "set -o pipefail && flock -w 7200 /tmp/27agents-gate-2.lock npm run build 2>&1 | tee shots/busy-return-9/build-delivery.txt",
+    "exitCode": 0,
+    "outputFile": "build-delivery.txt"
+  },
+  {
+    "label": "Final participant-ID fixture check",
+    "command": "set -o pipefail && flock -w 7200 /tmp/27agents-gate.lock npx jest --runInBand test/chat_availability.test.js 2>&1 | tee shots/busy-return-9/estimate-fixture-final.txt",
+    "exitCode": 0,
+    "outputFile": "estimate-fixture-final.txt"
+  },
+  {
+    "label": "Final fixture lint",
+    "command": "set -o pipefail && npx eslint test/chat_availability.test.js 2>&1 | tee shots/busy-return-9/estimate-fixture-eslint.txt",
+    "exitCode": 0,
+    "outputFile": "estimate-fixture-eslint.txt"
+  }
+]

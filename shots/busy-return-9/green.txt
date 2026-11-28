@@ -1,0 +1,27 @@
+FAIL test/chat_availability.test.js
+  ● estimates a sleeping neighbour's next morning from 2 o'clock
+
+    expect(received).toBeCloseTo(expected)
+
+    Expected: 0.25
+    Received: 0.35
+
+    Expected precision:    2
+    Expected difference: < 0.005
+    Received difference:   0.09999999999999998
+
+      40 |   s.ecs.planner[n].world.feeling.tired = true;
+      41 |   s.ecs.personable[n].tiredness = .9;
+    > 42 |   expect(chatReadyAt(s,p,n)).toBeCloseTo((hour>=21?1:0)+6/24);
+         |                              ^
+      43 | });
+      44 |
+      45 | it("combines a task with the actual patience cooldown, including fractional recovery", () => {
+
+      at test/chat_availability.test.js:42:30
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 20 passed, 21 total
+Snapshots:   0 total
+Time:        1.623 s, estimated 4 s
+Ran all test suites matching test/chat_availability.test.js|test/chat_guidance.test.js.

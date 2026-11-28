@@ -1,0 +1,27 @@
+FAIL test/chat_availability.test.js
+  ● estimates the end of working hours when a tradesperson repeats short work batches
+
+    expect(received).toBeCloseTo(expected)
+
+    Expected: 0.7083333333333334
+    Received: 0.42708333333333337
+
+    Expected precision:    2
+    Expected difference: < 0.005
+    Received difference:   0.28125
+
+      83 |   s.ecs.planner[n].world.profession={trade:"smith",workplaceId:"forge"};
+      84 |   s.ecs.planner[n].world.workRemaining=.25/24;
+    > 85 |   expect(chatReadyAt(s,p,n)).toBeCloseTo(17/24);
+         |                              ^
+      86 | });
+      87 |
+      88 | it("uses the measured meal timer and rejects a missing timer", () => {
+
+      at Object.<anonymous> (test/chat_availability.test.js:85:30)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 12 passed, 13 total
+Snapshots:   0 total
+Time:        0.889 s, estimated 1 s
+Ran all test suites matching test/chat_availability.test.js.

@@ -1,0 +1,71 @@
+{
+  "url": "http://127.0.0.1:8185/?seed=13",
+  "assistance": "Public UI actions for selection, orders and speed. Read-only observation of actual state; no state fixtures.",
+  "errors": [],
+  "observations": [
+    {
+      "id": "w5_3-social-66",
+      "internalName": "Hugh Seesi",
+      "at": 9.866666666666664,
+      "task": [
+        "trade_work",
+        "terrain5_3-3920"
+      ],
+      "readyAt": 10.18333333333333,
+      "message": "They are working. Try again around 10am.",
+      "shot": "02-hugh-working.png"
+    },
+    {
+      "id": "w5_3-social-65",
+      "internalName": "Adam Thuson",
+      "at": 9.866666666666664,
+      "task": [
+        "walk_to",
+        "w5_3-store-2"
+      ],
+      "readyAt": null,
+      "message": "They are walking.",
+      "shot": "03-adam-walking.png"
+    },
+    {
+      "id": "w5_3-social-69",
+      "internalName": "Margaret Seesi",
+      "at": 9.866666666666664,
+      "task": [
+        "walk_to",
+        "w5_3-store-2"
+      ],
+      "readyAt": null,
+      "message": "They are walking.",
+      "shot": "04-margaret-walking.png"
+    }
+  ],
+  "checkedAt": 11.216666666666658,
+  "after": [
+    {
+      "id": "w5_3-social-66",
+      "task": [
+        "trade_work",
+        "terrain5_3-3920"
+      ],
+      "reason": "They are working. Try again around 11am.",
+      "workRemaining": 0.01944444444444444
+    },
+    {
+      "id": "w5_3-social-65",
+      "task": [
+        "walk_to",
+        "container_with_space"
+      ],
+      "reason": "They are walking."
+    },
+    {
+      "id": "w5_3-social-69",
+      "task": [
+        "walk_to",
+        "container_with_space"
+      ],
+      "reason": "They are walking."
+    }
+  ]
+}

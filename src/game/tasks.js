@@ -6,7 +6,7 @@ import { FIELD_STATES, ownsField, harvestFits } from "game/farming";
 import { FOODS } from "game/goods";
 import { recordProduction, recordMeetingUse, completeTradeProduction, consumeStored, growthRecord } from "game/settlement_growth";
 import { resourcePermission, observeChop, customsVisitTarget, arriveCustoms, customsVisitFailed } from "game/village_customs";
-import { chatApproach, speechPosition, SPEECH_REACH } from "game/conversation";
+import { chatApproach, doorstep, speechPosition, SPEECH_REACH } from "game/conversation";
 import { goalEvidence } from "game/guidance";
 import { HUMAN_SPEED } from "game/locomotion";
 import { fenceFootprints, fenceRevision, fenceHandoffClear } from "game/fences";

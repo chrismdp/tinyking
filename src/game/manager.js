@@ -12,7 +12,7 @@ import { topController, householdAccess } from "game/playable";
 import { disposition } from "game/people";
 import { giftOptions } from "game/people";
 import { patience } from "game/chat_patience";
-import { chatApproach, SPEECH_REACH } from "game/conversation";
+import { chatApproach, doorstep, SPEECH_REACH } from "game/conversation";
 import { HUMAN_SPEED } from "game/locomotion";
 import { HEX_SIZE } from "game/hex";
 import { careSpeed } from "game/hunger";

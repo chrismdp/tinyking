@@ -1,0 +1,6 @@
+
+Test Suites: 2 passed, 2 total
+Tests:       27 passed, 27 total
+Snapshots:   0 total
+Time:        2.039 s
+Ran all test suites within paths "test/replay2_findings.test.js", "test/replay_findings.test.js".

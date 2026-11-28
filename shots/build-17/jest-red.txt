@@ -1,0 +1,104 @@
+FAIL test/construction_goal.test.js (5.585 s)
+  ● has no construction goal before placing a site or after finishing it
+
+    TypeError: (0 , _construction.constructionGoal) is not a function
+
+      15 |   const s = homeSite();
+      16 |   delete s.ecs.construction;
+    > 17 |   expect(constructionGoal(s)).toBeNull();
+         |                          ^
+      18 |   s.ecs.shelter = { site: { stage: "lean-to" } };
+      19 |   expect(constructionGoal(s)).toBeNull();
+      20 | });
+
+      at Object.<anonymous> (test/construction_goal.test.js:17:26)
+
+  ● keeps missing logs and all remaining work visible while another order runs
+
+    TypeError: (0 , _construction.constructionGoal) is not a function
+
+      23 |   const s = homeSite(3);
+      24 |   s.ecs.manager.player.jobs = [{ job: { key: "cut_tree_down" }, targetId: "tree", assignedId: "player" }];
+    > 25 |   expect(constructionGoal(s)).toEqual({
+         |                          ^
+      26 |     siteId: "site", title: "Your lean-to", phase: "needs_logs",
+      27 |     logsDelivered: 3, logsNeeded: 4, minutesRemaining: 120,
+      28 |     action: { key: "build_shelter", targetId: "site", label: "Resume building" }
+
+      at Object.<anonymous> (test/construction_goal.test.js:25:26)
+
+  ● offers building when all logs are delivered
+
+    TypeError: (0 , _construction.constructionGoal) is not a function
+
+      31 |
+      32 | it("offers building when all logs are delivered", () => {
+    > 33 |   expect(constructionGoal(homeSite(4))).toMatchObject({
+         |                          ^
+      34 |     phase: "ready", logsDelivered: 4, logsNeeded: 4, minutesRemaining: 120,
+      35 |     action: { key: "build_shelter", targetId: "site" }
+      36 |   });
+
+      at Object.<anonymous> (test/construction_goal.test.js:33:26)
+
+  ● retains work progress and resumes a paused build without offering to restart active work
+
+    TypeError: (0 , _construction.constructionGoal) is not a function
+
+      39 | it("retains work progress and resumes a paused build without offering to restart active work", () => {
+      40 |   const s = homeSite(4, 0.5);
+    > 41 |   expect(constructionGoal(s)).toMatchObject({ phase: "building", minutesRemaining: 90, action: { key: "build_shelter" } });
+         |                          ^
+      42 |   s.ecs.manager.player.jobs = [{ job: { key: "build_shelter" }, targetId: "site", assignedId: "player" }];
+      43 |   expect(constructionGoal(s).action).toBeNull();
+      44 | });
+
+      at Object.<anonymous> (test/construction_goal.test.js:41:26)
+
+  ● offers recovery for a waiting build, including after its timber arrives
+
+    TypeError: (0 , _construction.constructionGoal) is not a function
+
+      47 |   const s = homeSite(3);
+      48 |   s.ecs.manager.player.jobs = [{ job: { key: "build_shelter" }, targetId: "site", waiting: "Waiting for logs" }];
+    > 49 |   expect(constructionGoal(s).action).toMatchObject({ key: "build_shelter", targetId: "site" });
+         |                          ^
+      50 |   s.ecs.construction.site.delivered = 4;
+      51 |   expect(constructionGoal(s)).toMatchObject({ phase: "ready", action: { key: "build_shelter" } });
+      52 | });
+
+      at Object.<anonymous> (test/construction_goal.test.js:49:26)
+
+  ● tracks only the player's site and uses the requirements of an upgrade
+
+    TypeError: (0 , _construction.constructionGoal) is not a function
+
+      55 |   const s = homeSite(8, 2);
+      56 |   s.ecs.construction.site.stage = "hut";
+    > 57 |   expect(constructionGoal(s)).toMatchObject({ title: "Your hut", logsNeeded: 10, minutesRemaining: 180 });
+         |                          ^
+      58 |   s.ecs.controllable.site.controllerId = "neighbour";
+      59 |   s.ecs.controllable.neighbour = { controllerId: "neighbour" };
+      60 |   expect(constructionGoal(s)).toBeNull();
+
+      at Object.<anonymous> (test/construction_goal.test.js:57:26)
+
+  ● keeps the same site through timber and movement orders, then resumes its accumulated work
+
+    TypeError: (0 , _construction.constructionGoal) is not a function
+
+      68 |   enqueueTask(s, { key: "cut_tree_down" }, tiles[2]);
+      69 |   expect(s.ecs.manager[player].jobs.map(j => j.job.key)).toEqual(["cut_tree_down"]);
+    > 70 |   expect(constructionGoal(s)).toMatchObject({ siteId: site, logsDelivered: 3 });
+         |                          ^
+      71 |   enqueueTask(s, { key: "move_to_here" }, tiles[3]);
+      72 |   const action = constructionGoal(s).action;
+      73 |   enqueueTask(s, { key: action.key }, action.targetId);
+
+      at Object.<anonymous> (test/construction_goal.test.js:70:26)
+
+Test Suites: 1 failed, 1 total
+Tests:       7 failed, 7 total
+Snapshots:   0 total
+Time:        5.881 s
+Ran all test suites matching test/construction_goal.test.js.

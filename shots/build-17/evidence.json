@@ -1,0 +1,566 @@
+{
+  "url": "http://127.0.0.1:8203/?seed=13",
+  "frames": [
+    {
+      "file": "01-before-site.png",
+      "day": 0.375,
+      "seed": 13,
+      "playerId": "terrain5_3-person-4145",
+      "person": {
+        "type": "person",
+        "age": 24,
+        "size": 20,
+        "male": true,
+        "hair": 5,
+        "body": 5127984,
+        "tiredness": 0.35603153038677565,
+        "hunger": 0.6356813358691711,
+        "id": "terrain5_3-person-4145"
+      },
+      "position": {
+        "x": 2008,
+        "y": 227.84609690826525,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "shelters": {},
+      "strip": "Energy 75 / 100\nReady\nStop\nRest\nJournal · J",
+      "cards": []
+    },
+    {
+      "file": "02-site-needs-logs.png",
+      "day": 0.38055555555555554,
+      "seed": 13,
+      "playerId": "terrain5_3-person-4145",
+      "person": {
+        "type": "person",
+        "age": 24,
+        "size": 20,
+        "male": true,
+        "hair": 5,
+        "body": 5127984,
+        "tiredness": 0.35603153038677565,
+        "id": "terrain5_3-person-4145",
+        "energy": 74.57274656523316
+      },
+      "position": {
+        "x": 2008,
+        "y": 227.84609690826525,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "id": "task-1",
+          "job": {
+            "key": "build_shelter"
+          },
+          "targetId": "terrain5_3-4152",
+          "progress": 0,
+          "buildStage": "lean-to",
+          "waiting": "Waiting for logs",
+          "detail": "Waiting for logs · 0 of 4"
+        }
+      ],
+      "construction": {
+        "terrain5_3-4152": {
+          "id": "terrain5_3-4152",
+          "stage": "lean-to",
+          "delivered": 0,
+          "work": 0
+        }
+      },
+      "shelters": {
+        "terrain5_3-4152": {
+          "stage": null,
+          "id": "terrain5_3-4152"
+        }
+      },
+      "strip": "Energy 75 / 100\nWaiting · Build shelter\nStop\nRest\nJournal · J\nYour lean-to\nNeeds logs\n\n0/4 logs delivered · 120m work left\n\nResume building",
+      "journal": "Journal\nClose\nWilliam Clebasi\n\nYou · Stranger · Camp at the edge\n\nYour heir: an unknown person\n\nYour family\nYour lean-to\nNeeds logs\n\n0/4 logs delivered · 120m work left\n\nBring logs from your camp or stores. Cut an unclaimed tree if you need more.\n\nResume building\n\nDionisia Seesi sent you here to find family and work. Find your uncle Hugh Seesi, your aunt Margaret Seesi, your uncle Humphrey Seesi.\n\nSeedwake Fair\n\n6pm, day 7 of spring, year 1 · until 11pm\n\nMeet the neighbours at Village green.\n\nShow Village green\nLife here · 0/4\n\nChat with someone in your arrival village and earn their trust.\n\nBuild the lean-to\nYour work · at camp\nWaiting for logs · 0 of 4\nFor more wood, choose Move here at the edge of visible land. Explore beyond the gold village boundary. Select an unclaimed tree and choose Cut down. Carry the logs home.\nFavours · 0 requests",
+      "cards": [
+        "Your lean-to\nNeeds logs\n\n0/4 logs delivered · 120m work left\n\nResume building",
+        "Your lean-to\nNeeds logs\n\n0/4 logs delivered · 120m work left\n\nBring logs from your camp or stores. Cut an unclaimed tree if you need more.\n\nResume building"
+      ]
+    },
+    {
+      "file": "03-timber-order-keeps-home.png",
+      "day": 0.38055555555555554,
+      "seed": 13,
+      "playerId": "terrain5_3-person-4145",
+      "person": {
+        "type": "person",
+        "age": 24,
+        "size": 20,
+        "male": true,
+        "hair": 5,
+        "body": 5127984,
+        "tiredness": 0.35603153038677565,
+        "id": "terrain5_3-person-4145",
+        "energy": 74.57274656523316
+      },
+      "position": {
+        "x": 2008,
+        "y": 227.84609690826525,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "id": "task-2",
+          "job": {
+            "key": "cut_tree_down"
+          },
+          "targetId": "terrain5_3-2263",
+          "progress": 0
+        }
+      ],
+      "construction": {
+        "terrain5_3-4152": {
+          "id": "terrain5_3-4152",
+          "stage": "lean-to",
+          "delivered": 0,
+          "work": 0
+        }
+      },
+      "shelters": {
+        "terrain5_3-4152": {
+          "stage": null,
+          "id": "terrain5_3-4152"
+        }
+      },
+      "strip": "Energy 75 / 100\nChopping and delivery\nStop\nRest\nJournal · J\nYour lean-to\nNeeds logs\n\n0/4 logs delivered · 120m work left\n\nResume building",
+      "journal": "Journal\nClose\nWilliam Clebasi\n\nYou · Stranger · Camp at the edge\n\nYour heir: an unknown person\n\nYour family\nYour lean-to\nNeeds logs\n\n0/4 logs delivered · 120m work left\n\nBring logs from your camp or stores. Cut an unclaimed tree if you need more.\n\nResume building\n\nDionisia Seesi sent you here to find family and work. Find your uncle Hugh Seesi, your aunt Margaret Seesi, your uncle Humphrey Seesi.\n\nSeedwake Fair\n\n6pm, day 7 of spring, year 1 · until 11pm\n\nMeet the neighbours at Village green.\n\nShow Village green\nLife here · 0/4\n\nChat with someone in your arrival village and earn their trust.\n\nChop wood\nYour work · woods west of camp · 2 hexes · Chopping and delivery\nFavours · 0 requests",
+      "cards": [
+        "Your lean-to\nNeeds logs\n\n0/4 logs delivered · 120m work left\n\nResume building",
+        "Your lean-to\nNeeds logs\n\n0/4 logs delivered · 120m work left\n\nBring logs from your camp or stores. Cut an unclaimed tree if you need more.\n\nResume building"
+      ]
+    },
+    {
+      "file": "04-timber-delivered-resume.png",
+      "day": 0.4791666666666663,
+      "seed": 13,
+      "playerId": "terrain5_3-person-4145",
+      "person": {
+        "type": "person",
+        "age": 24,
+        "size": 20,
+        "male": true,
+        "hair": 5,
+        "body": 5127984,
+        "tiredness": 0.439364863720109,
+        "id": "terrain5_3-person-4145",
+        "energy": 66.50607989856653
+      },
+      "position": {
+        "x": 1976.6650346964143,
+        "y": 209.39733343210082,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "construction": {
+        "terrain5_3-4152": {
+          "id": "terrain5_3-4152",
+          "stage": "lean-to",
+          "delivered": 0,
+          "work": 0
+        }
+      },
+      "shelters": {
+        "terrain5_3-4152": {
+          "stage": null,
+          "id": "terrain5_3-4152"
+        }
+      },
+      "strip": "Energy 67 / 100\nReady\nStop\nRest\nJournal · J\nYour lean-to\nNeeds logs\n\n0/4 logs delivered · 120m work left\n\nResume building",
+      "journal": "Journal\nClose\nWilliam Clebasi\n\nYou · Stranger · Camp at the edge\n\nYour heir: an unknown person\n\nYour family\nYour lean-to\nNeeds logs\n\n0/4 logs delivered · 120m work left\n\nBring logs from your camp or stores. Cut an unclaimed tree if you need more.\n\nResume building\n\nDionisia Seesi sent you here to find family and work. Find your uncle Hugh Seesi, your aunt Margaret Seesi, your uncle Humphrey Seesi.\n\nSeedwake Fair\n\n6pm, day 7 of spring, year 1 · until 11pm\n\nMeet the neighbours at Village green.\n\nShow Village green\nLife here · 0/4\n\nChat with someone in your arrival village and earn their trust.\n\nFavours · 0 requests",
+      "cards": [
+        "Your lean-to\nNeeds logs\n\n0/4 logs delivered · 120m work left\n\nResume building",
+        "Your lean-to\nNeeds logs\n\n0/4 logs delivered · 120m work left\n\nBring logs from your camp or stores. Cut an unclaimed tree if you need more.\n\nResume building"
+      ]
+    },
+    {
+      "file": "05-partial-logs-next-action.png",
+      "day": 0.518055555555555,
+      "seed": 13,
+      "playerId": "terrain5_3-person-4145",
+      "person": {
+        "type": "person",
+        "age": 24,
+        "size": 20,
+        "male": true,
+        "hair": 5,
+        "body": 5127984,
+        "tiredness": 0.4810315303867757,
+        "id": "terrain5_3-person-4145",
+        "energy": 64.6227465652333
+      },
+      "position": {
+        "x": 1980.1216159283877,
+        "y": 305.95693548688143,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "id": "task-3",
+          "job": {
+            "key": "build_shelter"
+          },
+          "targetId": "terrain5_3-4152",
+          "progress": 0.375,
+          "buildStage": "lean-to",
+          "waiting": "Waiting for logs",
+          "assignedId": null,
+          "detail": "Waiting for logs · 3 of 4"
+        }
+      ],
+      "construction": {
+        "terrain5_3-4152": {
+          "id": "terrain5_3-4152",
+          "stage": "lean-to",
+          "delivered": 3,
+          "work": 0
+        }
+      },
+      "shelters": {
+        "terrain5_3-4152": {
+          "stage": null,
+          "id": "terrain5_3-4152"
+        }
+      },
+      "strip": "Energy 65 / 100\nWaiting · Build shelter\nStop\nRest\nJournal · J\nYour lean-to\nNeeds logs\n\n3/4 logs delivered · 120m work left\n\nResume building",
+      "journal": "Journal\nClose\nWilliam Clebasi\n\nYou · Stranger · Camp at the edge\n\nYour heir: an unknown person\n\nYour family\nYour lean-to\nNeeds logs\n\n3/4 logs delivered · 120m work left\n\nBring logs from your camp or stores. Cut an unclaimed tree if you need more.\n\nResume building\n\nDionisia Seesi sent you here to find family and work. Find your uncle Hugh Seesi, your aunt Margaret Seesi, your uncle Humphrey Seesi.\n\nSeedwake Fair\n\n6pm, day 7 of spring, year 1 · until 11pm\n\nMeet the neighbours at Village green.\n\nShow Village green\nLife here · 0/4\n\nChat with someone in your arrival village and earn their trust.\n\nBuild the lean-to\nYour work · at camp\nWaiting for logs · 3 of 4\nFor more wood, choose Move here at the edge of visible land. Explore beyond the gold village boundary. Select an unclaimed tree and choose Cut down. Carry the logs home.\nFavours · 0 requests",
+      "cards": [
+        "Your lean-to\nNeeds logs\n\n3/4 logs delivered · 120m work left\n\nResume building",
+        "Your lean-to\nNeeds logs\n\n3/4 logs delivered · 120m work left\n\nBring logs from your camp or stores. Cut an unclaimed tree if you need more.\n\nResume building"
+      ]
+    },
+    {
+      "file": "06-partial-logs-phone.png",
+      "day": 0.518055555555555,
+      "seed": 13,
+      "playerId": "terrain5_3-person-4145",
+      "person": {
+        "type": "person",
+        "age": 24,
+        "size": 20,
+        "male": true,
+        "hair": 5,
+        "body": 5127984,
+        "tiredness": 0.4810315303867757,
+        "id": "terrain5_3-person-4145",
+        "energy": 64.6227465652333
+      },
+      "position": {
+        "x": 1980.1216159283877,
+        "y": 305.95693548688143,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "id": "task-3",
+          "job": {
+            "key": "build_shelter"
+          },
+          "targetId": "terrain5_3-4152",
+          "progress": 0.375,
+          "buildStage": "lean-to",
+          "waiting": "Waiting for logs",
+          "assignedId": null,
+          "detail": "Waiting for logs · 3 of 4"
+        }
+      ],
+      "construction": {
+        "terrain5_3-4152": {
+          "id": "terrain5_3-4152",
+          "stage": "lean-to",
+          "delivered": 3,
+          "work": 0
+        }
+      },
+      "shelters": {
+        "terrain5_3-4152": {
+          "stage": null,
+          "id": "terrain5_3-4152"
+        }
+      },
+      "strip": "Energy 65 / 100\nWaiting · Build shelter\nStop\nRest\nJournal · J\nYour lean-to\nNeeds logs\n\n3/4 logs delivered · 120m work left\n\nResume building",
+      "journal": "Journal\nClose\nWilliam Clebasi\n\nYou · Stranger · Camp at the edge\n\nYour heir: an unknown person\n\nYour family\nYour lean-to\nNeeds logs\n\n3/4 logs delivered · 120m work left\n\nBring logs from your camp or stores. Cut an unclaimed tree if you need more.\n\nResume building\n\nDionisia Seesi sent you here to find family and work. Find your uncle Hugh Seesi, your aunt Margaret Seesi, your uncle Humphrey Seesi.\n\nSeedwake Fair\n\n6pm, day 7 of spring, year 1 · until 11pm\n\nMeet the neighbours at Village green.\n\nShow Village green\nLife here · 0/4\n\nChat with someone in your arrival village and earn their trust.\n\nBuild the lean-to\nYour work · at camp\nWaiting for logs · 3 of 4\nFor more wood, choose Move here at the edge of visible land. Explore beyond the gold village boundary. Select an unclaimed tree and choose Cut down. Carry the logs home.\nFavours · 0 requests",
+      "cards": [
+        "Your lean-to\nNeeds logs\n\n3/4 logs delivered · 120m work left\n\nResume building",
+        "Your lean-to\nNeeds logs\n\n3/4 logs delivered · 120m work left\n\nBring logs from your camp or stores. Cut an unclaimed tree if you need more.\n\nResume building"
+      ]
+    },
+    {
+      "file": "07-more-timber-delivered-resume.png",
+      "day": 0.5916666666666659,
+      "seed": 13,
+      "playerId": "terrain5_3-person-4145",
+      "person": {
+        "type": "person",
+        "age": 24,
+        "size": 20,
+        "male": true,
+        "hair": 5,
+        "body": 5127984,
+        "tiredness": 0.564364863720109,
+        "id": "terrain5_3-person-4145",
+        "energy": 57.872746565233456
+      },
+      "position": {
+        "x": 1980.1427373265556,
+        "y": 201.80766903141156,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "construction": {
+        "terrain5_3-4152": {
+          "id": "terrain5_3-4152",
+          "stage": "lean-to",
+          "delivered": 3,
+          "work": 0
+        }
+      },
+      "shelters": {
+        "terrain5_3-4152": {
+          "stage": null,
+          "id": "terrain5_3-4152"
+        }
+      },
+      "strip": "Energy 58 / 100\nReady\nStop\nRest\nJournal · J\nYour lean-to\nNeeds logs\n\n3/4 logs delivered · 120m work left\n\nResume building",
+      "journal": "Journal\nClose\nWilliam Clebasi\n\nYou · Stranger · Camp at the edge\n\nYour heir: an unknown person\n\nYour family\nYour lean-to\nNeeds logs\n\n3/4 logs delivered · 120m work left\n\nBring logs from your camp or stores. Cut an unclaimed tree if you need more.\n\nResume building\n\nDionisia Seesi sent you here to find family and work. Find your uncle Hugh Seesi, your aunt Margaret Seesi, your uncle Humphrey Seesi.\n\nSeedwake Fair\n\n6pm, day 7 of spring, year 1 · until 11pm\n\nMeet the neighbours at Village green.\n\nShow Village green\nLife here · 0/4\n\nChat with someone in your arrival village and earn their trust.\n\nFavours · 0 requests",
+      "cards": [
+        "Your lean-to\nNeeds logs\n\n3/4 logs delivered · 120m work left\n\nResume building",
+        "Your lean-to\nNeeds logs\n\n3/4 logs delivered · 120m work left\n\nBring logs from your camp or stores. Cut an unclaimed tree if you need more.\n\nResume building"
+      ]
+    },
+    {
+      "file": "08-all-logs-or-waiting.png",
+      "day": 0.6020833333333325,
+      "seed": 13,
+      "playerId": "terrain5_3-person-4145",
+      "person": {
+        "type": "person",
+        "age": 24,
+        "size": 20,
+        "male": true,
+        "hair": 5,
+        "body": 5127984,
+        "tiredness": 0.564364863720109,
+        "id": "terrain5_3-person-4145",
+        "energy": 57.289413231900156
+      },
+      "position": {
+        "x": 1980.1216159283877,
+        "y": 305.95693548688143,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "id": "task-5",
+          "job": {
+            "key": "build_shelter"
+          },
+          "targetId": "terrain5_3-4152",
+          "progress": 0.5,
+          "buildStage": "lean-to",
+          "waiting": null,
+          "assignedId": null,
+          "detail": "4 of 4 logs"
+        }
+      ],
+      "construction": {
+        "terrain5_3-4152": {
+          "id": "terrain5_3-4152",
+          "stage": "lean-to",
+          "delivered": 4,
+          "work": 0
+        }
+      },
+      "shelters": {
+        "terrain5_3-4152": {
+          "stage": null,
+          "id": "terrain5_3-4152"
+        }
+      },
+      "strip": "Energy 57 / 100\nBuild shelter\nStop\nRest\nJournal · J\nYour lean-to\nReady to build\n\n4/4 logs delivered · 120m work left\n\nResume building",
+      "journal": "Journal\nClose\nWilliam Clebasi\n\nYou · Stranger · Camp at the edge\n\nYour heir: an unknown person\n\nYour family\nYour lean-to\nReady to build\n\n4/4 logs delivered · 120m work left\n\nResume building\n\nDionisia Seesi sent you here to find family and work. Find your uncle Hugh Seesi, your aunt Margaret Seesi, your uncle Humphrey Seesi.\n\nSeedwake Fair\n\n6pm, day 7 of spring, year 1 · until 11pm\n\nMeet the neighbours at Village green.\n\nShow Village green\nLife here · 0/4\n\nChat with someone in your arrival village and earn their trust.\n\nBuild the lean-to\nYour work · at camp · ~121m\nFavours · 0 requests",
+      "cards": [
+        "Your lean-to\nReady to build\n\n4/4 logs delivered · 120m work left\n\nResume building",
+        "Your lean-to\nReady to build\n\n4/4 logs delivered · 120m work left\n\nResume building"
+      ]
+    },
+    {
+      "file": "09-work-in-progress.png",
+      "day": 0.602777777777777,
+      "seed": 13,
+      "playerId": "terrain5_3-person-4145",
+      "person": {
+        "type": "person",
+        "age": 24,
+        "size": 20,
+        "male": true,
+        "hair": 5,
+        "body": 5127984,
+        "tiredness": 0.564364863720109,
+        "id": "terrain5_3-person-4145",
+        "energy": 57.13941323190016
+      },
+      "position": {
+        "x": 1980.1216159283877,
+        "y": 305.95693548688143,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "id": "task-5",
+          "job": {
+            "key": "build_shelter"
+          },
+          "targetId": "terrain5_3-4152",
+          "progress": 0.5041666666666667,
+          "buildStage": "lean-to",
+          "waiting": null,
+          "assignedId": "terrain5_3-person-4145",
+          "detail": "Building"
+        }
+      ],
+      "construction": {
+        "terrain5_3-4152": {
+          "id": "terrain5_3-4152",
+          "stage": "lean-to",
+          "delivered": 4,
+          "work": 0.01666666666666667
+        }
+      },
+      "shelters": {
+        "terrain5_3-4152": {
+          "stage": null,
+          "id": "terrain5_3-4152"
+        }
+      },
+      "strip": "Energy 57 / 100\nBuild shelter\nStop\nRest\nJournal · J\nYour lean-to\nBuilding\n\n4/4 logs delivered · 119m work left",
+      "journal": "Journal\nClose\nWilliam Clebasi\n\nYou · Stranger · Camp at the edge\n\nYour heir: an unknown person\n\nYour family\nYour lean-to\nBuilding\n\n4/4 logs delivered · 119m work left\n\nDionisia Seesi sent you here to find family and work. Find your uncle Hugh Seesi, your aunt Margaret Seesi, your uncle Humphrey Seesi.\n\nSeedwake Fair\n\n6pm, day 7 of spring, year 1 · until 11pm\n\nMeet the neighbours at Village green.\n\nShow Village green\nLife here · 0/4\n\nChat with someone in your arrival village and earn their trust.\n\nBuild the lean-to\nYour work · at camp\nBuilding\n50% · ~120m left\nFavours · 0 requests",
+      "cards": [
+        "Your lean-to\nBuilding\n\n4/4 logs delivered · 119m work left",
+        "Your lean-to\nBuilding\n\n4/4 logs delivered · 119m work left"
+      ]
+    },
+    {
+      "file": "10-work-paused-keeps-progress.png",
+      "day": 0.602777777777777,
+      "seed": 13,
+      "playerId": "terrain5_3-person-4145",
+      "person": {
+        "type": "person",
+        "age": 24,
+        "size": 20,
+        "male": true,
+        "hair": 5,
+        "body": 5127984,
+        "tiredness": 0.564364863720109,
+        "id": "terrain5_3-person-4145",
+        "energy": 57.13941323190016
+      },
+      "position": {
+        "x": 1980.1216159283877,
+        "y": 305.95693548688143,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "id": "task-6",
+          "job": {
+            "key": "move_to_here"
+          },
+          "targetId": "terrain5_3-741",
+          "progress": 0
+        }
+      ],
+      "construction": {
+        "terrain5_3-4152": {
+          "id": "terrain5_3-4152",
+          "stage": "lean-to",
+          "delivered": 4,
+          "work": 0.01666666666666667
+        }
+      },
+      "shelters": {
+        "terrain5_3-4152": {
+          "stage": null,
+          "id": "terrain5_3-4152"
+        }
+      },
+      "strip": "Energy 57 / 100\nMove here\nStop\nRest\nJournal · J\nYour lean-to\nBuilding paused\n\n4/4 logs delivered · 119m work left\n\nResume building",
+      "journal": "Journal\nClose\nWilliam Clebasi\n\nYou · Stranger · Camp at the edge\n\nYour heir: an unknown person\n\nYour family\nYour lean-to\nBuilding paused\n\n4/4 logs delivered · 119m work left\n\nResume building\n\nDionisia Seesi sent you here to find family and work. Find your uncle Hugh Seesi, your aunt Margaret Seesi, your uncle Humphrey Seesi.\n\nSeedwake Fair\n\n6pm, day 7 of spring, year 1 · until 11pm\n\nMeet the neighbours at Village green.\n\nShow Village green\nLife here · 0/4\n\nChat with someone in your arrival village and earn their trust.\n\nMove here\nYour work · at camp · ~1m\nFavours · 0 requests",
+      "cards": [
+        "Your lean-to\nBuilding paused\n\n4/4 logs delivered · 119m work left\n\nResume building",
+        "Your lean-to\nBuilding paused\n\n4/4 logs delivered · 119m work left\n\nResume building"
+      ]
+    },
+    {
+      "file": "11-finished-home.png",
+      "day": 0.6868055555555544,
+      "seed": 13,
+      "playerId": "terrain5_3-person-4145",
+      "person": {
+        "type": "person",
+        "age": 24,
+        "size": 20,
+        "male": true,
+        "hair": 5,
+        "body": 5127984,
+        "tiredness": 0.6476981970534422,
+        "id": "terrain5_3-person-4145",
+        "energy": 38.98941323190033
+      },
+      "position": {
+        "x": 1980.1216159283877,
+        "y": 305.95693548688143,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "construction": {},
+      "shelters": {
+        "terrain5_3-4152": {
+          "stage": "lean-to",
+          "id": "terrain5_3-4152"
+        }
+      },
+      "strip": "Energy 39 / 100\nReady\nStop\nRest\nJournal · J",
+      "journal": "Journal\nClose\nWilliam Clebasi\n\nYou · Stranger · lean-to\n\nYour heir: an unknown person\n\nYour family\n\nDionisia Seesi sent you here to find family and work. Find your uncle Hugh Seesi, your aunt Margaret Seesi, your uncle Humphrey Seesi.\n\nSeedwake Fair\n\n6pm, day 7 of spring, year 1 · until 11pm\n\nMeet the neighbours at Village green.\n\nShow Village green\nMaking a life here\n\n✓ Your lean-to is finished. You have a bed of your own.\n\nRest in your lean-to\nLife here · 0/4\n\nChat with someone in your arrival village and earn their trust.\n\nFavours · 0 requests",
+      "cards": []
+    }
+  ],
+  "actions": [
+    {
+      "key": "build_shelter",
+      "target": "terrain5_3-741"
+    },
+    {
+      "key": "cut_tree_down",
+      "target": "terrain5_3-2263"
+    },
+    {
+      "clicked": "Resume building in strip"
+    },
+    {
+      "key": "cut_tree_down",
+      "target": "terrain5_3-3879"
+    },
+    {
+      "clicked": "Resume building in Journal"
+    },
+    {
+      "key": "move_to_here",
+      "target": "terrain5_3-741"
+    },
+    {
+      "clicked": "Resume building after movement"
+    }
+  ],
+  "assistance": "Read-only selection restricted to discovered ground, existing placement/path/permission rules. Orders use public ui.actions; Resume buttons are clicked. No fixtures, clock edits, speed acceleration or manual simulation.",
+  "firstTree": {
+    "id": "terrain5_3-2263",
+    "logs": 3
+  },
+  "complete": true
+}

@@ -1,0 +1,9 @@
+Supplementary phone scroll observation exited 1.
+locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#journal .construction-goal button')
+
+    at [stdin]:6:56
+
+The supplementary observer raced the main driver's Resume action. The active build no longer offered a Resume button. No additional phone screenshot was captured. The main driver's original 390x664 partial-log screenshot remains the phone evidence. Viewport restored to 1440x900 through Playwright. No retry of this optional observation.
+The failed supplementary observer left the game paused at day 0.5979166666666659. The existing public set_speed('normal') action resumed it. This observer pause is excluded from gameplay pacing observations.

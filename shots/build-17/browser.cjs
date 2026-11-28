@@ -1,0 +1,21 @@
+const fs = require('fs');
+const { chromium } = require('playwright-core');
+const { waitForStartMenu, waitForCharacter } = require('../../scripts/acceptance-selection');
+(async () => {
+  const browser = await chromium.launch({ executablePath: '/home/cp/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome', args: ['--remote-debugging-port=8204', '--use-gl=swiftshader', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const page = await browser.newPage({viewport:{width:1440,height:900}});
+  await page.addInitScript(() => { window.__TINYKING_PLAYTEST__ = true; });
+  const errors = [];
+  page.on('pageerror', e => { errors.push(e.message); fs.writeFileSync('shots/build-17/browser-errors.json', JSON.stringify(errors,null,2)); });
+  fs.writeFileSync('shots/build-17/browser-errors.json','[]');
+  await page.goto('http://127.0.0.1:8203/?seed=13');
+  await waitForStartMenu(page);
+  await page.getByText('Start new game',{exact:true}).click();
+  await waitForCharacter(page);
+  await page.getByRole('button',{name:'Start game',exact:true}).click();
+  await page.waitForFunction(() => !window.tinyking.intro.active, null, {timeout:30000});
+  await page.evaluate(() => window.tinyking.ui.actions.set_speed('paused'));
+  console.log('READY seed ' + await page.evaluate(() => window.tinyking.travel.seed));
+  await new Promise(resolve => { process.on('SIGTERM', resolve); process.on('SIGINT',resolve); });
+  await browser.close();
+})().catch(error => { console.error(error); process.exit(1); });

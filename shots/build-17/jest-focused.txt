@@ -1,0 +1,6 @@
+
+Test Suites: 6 passed, 6 total
+Tests:       70 passed, 70 total
+Snapshots:   0 total
+Time:        5.047 s
+Ran all test suites matching test/construction_goal.test.js|test/shelter_placement.test.js|test/manager.test.js|test/friend_help.test.js|test/journal_milestones.test.js|test/arrival_tasks.test.js.

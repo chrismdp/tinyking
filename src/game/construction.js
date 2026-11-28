@@ -22,6 +22,25 @@ export const STAGES = {
   house: { logs: 20, hours: 10, capacity: 40 }
 };
 
+// The site keeps the intention even when a gathering or movement order replaces
+// the build job. Read its delivered materials and shared effort, not job progress.
+export function constructionGoal(state) {
+  const ecs = state.ecs, player = state.ui.playerId;
+  const siteId = Object.keys(ecs.construction || {}).find(id =>
+    ecs.controllable[id] && topController(ecs, id) == player);
+  if (!siteId) return null;
+  const site = ecs.construction[siteId], stage = STAGES[site.stage];
+  const job = ecs.manager[player].jobs.find(j => j.job.key == "build_shelter" && j.targetId == siteId);
+  const active = job?.assignedId == player && !job.waiting;
+  return {
+    siteId, title: "Your " + site.stage,
+    phase: site.delivered < stage.logs ? "needs_logs" : site.work > 0 ? "building" : "ready",
+    logsDelivered: site.delivered, logsNeeded: stage.logs,
+    minutesRemaining: Math.max(0, Math.ceil((stage.hours - site.work) * 60 - 1e-9)),
+    action: active ? null : { key: "build_shelter", targetId: siteId, label: "Resume building" }
+  };
+}
+
 export function localHome(state, actorId) {
   const ecs=state.ecs,home=ecs.household?.[actorId]?.houseId;
   if(home && ecs.spatial[home] && (ecs.building?.[home] || ecs.camp?.[home] || ecs.shelter?.[home]?.stage))return home;

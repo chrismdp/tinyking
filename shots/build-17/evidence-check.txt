@@ -1,0 +1,3 @@
+Validated 11 real seed-13 frames, partial and full material delivery, unchanged work across movement, finished lean-to and removed cards.
+Validated 11 PNG headers at 1440x900 or 390x664.
+No uncaught browser page errors recorded.

@@ -1,0 +1,3 @@
+STARTUP menu ready after 0.515 seconds
+STARTUP character/world ready after 89.631 seconds
+READY seed 13

@@ -1,0 +1,3 @@
+src/game/construction.js: OK
+src/components/status_strip.js: OK
+src/style.scss: OK

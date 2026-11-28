@@ -1160,11 +1160,22 @@ button:focus-visible, a:focus-visible { outline: 2px solid #e2c879; outline-offs
   .current-activity { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .daily-actions { display: flex; align-items: center; flex-wrap: wrap; border-top: 1px solid #82775c66; padding: 0 4px; }
   .journal-toggle { margin-left: auto; }
+  .construction-goal { padding: 8px 12px; }
+  .construction-hint { display: none; }
 }
+.construction-goal {
+  border-top: 1px solid #82775c66; padding: 12px 0;
+  .construction-summary { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  strong { color: #e2c879; font-size: 17px; font-weight: 500; }
+  small, p { font-size: 13px; color: #d2c5c2; }
+  p { margin: 5px 0; line-height: 1.4; }
+  button { border: 1px solid #82775c; border-radius: 4px; }
+}
+#ui:has(#status-strip .construction-goal) { --construction-space: 116px; }
 #journal {
   background: #302e2b;
   position: absolute; left: calc(25px + var(--safe-left)); top: calc(23px + var(--safe-top)); width: 342px;
-  max-height: calc(100svh - 170px - var(--safe-top) - var(--safe-bottom)); display: flex; flex-direction: column; font-size: 16px; z-index: 9;
+  max-height: calc(100svh - 170px - var(--construction-space, 0px) - var(--safe-top) - var(--safe-bottom)); display: flex; flex-direction: column; font-size: 16px; z-index: 9;
   header { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 4px 15px; border-bottom: 1px solid #82775c; }
   h2 { font-size: 24px; margin: 0; }
   h3 { font-size: 19px; }
@@ -1186,7 +1197,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #e2c879; outline-offs
 @media (max-width: 700px), (max-height: 500px) {
   #status-strip { bottom: calc(74px + var(--news-space, 0px) + var(--safe-bottom)); left: calc(10px + var(--safe-left)); width: calc(100% - 22px - var(--safe-left) - var(--safe-right)); }
   #status-strip .status-line { gap: 8px; }
-  #journal { top: calc(76px + var(--safe-top)); left: calc(10px + var(--safe-left)); width: calc(100% - 22px - var(--safe-left) - var(--safe-right)); max-height: calc(100svh - 260px - var(--news-space, 0px) - var(--safe-top) - var(--safe-bottom)); }
+  #journal { top: calc(76px + var(--safe-top)); left: calc(10px + var(--safe-left)); width: calc(100% - 22px - var(--safe-left) - var(--safe-right)); max-height: calc(100svh - 260px - var(--construction-space, 0px) - var(--news-space, 0px) - var(--safe-top) - var(--safe-bottom)); }
 }
 
 

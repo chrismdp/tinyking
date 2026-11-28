@@ -4,7 +4,7 @@ import { TALK_MINUTES } from "game/player";
 import { isDependent } from "game/life_stages";
 import { foodChoices } from "game/energy";
 import { FOOD_ENERGY } from "game/goods";
-import { enqueueTask, wakePlayer } from "game/manager";
+import { enqueueTask, wakePlayer, playerOrderAllowed } from "game/manager";
 import { journeyText } from "game/travel";
 import { canFoundHousehold } from "game/family";
 import { heirFor } from "game/possessions";
@@ -22,7 +22,7 @@ import { GameState } from "components/contexts";
 import { name } from "game/name";
 import { careSpeed } from "game/hunger";
 import { HEX_SIZE } from "game/hex";
-import { STAGES } from "game/construction";
+import { STAGES, constructionGoal } from "game/construction";
 import { taskPlace } from "game/task_places";
 import { FIELD_STATES } from "game/farming";
 import { woodTask } from "game/wood_task";
@@ -32,8 +32,22 @@ export const TASK_TITLES = {
   plough_field: "Plough field", sow_field: "Sow field", tend_field: "Tend field", harvest_field: "Harvest field",
   eat_food: "Eat", rest: "Rest", travel: "Travel", cut_tree_down: "Chop wood", forage: "Forage", move_to_here: "Move here",
   chat: "Chat", play: "Play together", invite_home: "Invite to household", tend_garden: "Help at home", ask_about: "Ask about someone", give_gift: "Give a gift",
-  create_field: "Create Field", create_stockpile: "Create Stockpile"
+  create_field: "Create Field", create_stockpile: "Create Stockpile", build_shelter: "Build shelter"
 };
+
+function ConstructionCard() {
+  const state = React.useContext(GameState), id = state.ui.playerId;
+  const goal = constructionGoal(state);
+  if (!goal || state.ecs.personable[id].dead) return null;
+  const phase = goal.phase == "needs_logs" ? goal.action ? "Needs logs" : "Delivering logs" :
+    goal.action ? goal.phase == "building" ? "Building paused" : "Ready to build" : "Building";
+  return <article className="construction-goal" aria-label={goal.title}>
+    <div className="construction-summary"><strong>{goal.title}</strong><small>{phase}</small></div>
+    <p>{goal.logsDelivered}/{goal.logsNeeded} logs delivered · {goal.minutesRemaining}m work left</p>
+    {goal.phase == "needs_logs" && <p className="construction-hint">Bring logs from your camp or stores. Cut an unclaimed tree if you need more.</p>}
+    {goal.action && <button disabled={!playerOrderAllowed(state,goal.action.key)} onClick={()=>state.ui.actions.choose_job(id,{key:goal.action.key},goal.action.targetId)}>{goal.action.label}</button>}
+  </article>;
+}
 
 function estimatedMinutes(ecs, playerId, job) {
   const point = ecs.spatial[job.targetId];
@@ -119,6 +133,7 @@ export function StatusStrip() {
       {meals.map(meal=><button key={meal.type} onClick={()=>{enqueueTask(state,{key:"eat_food"},meal.sourceId,{foodType:meal.type});state.ui.actions.end_turn();}} title={"Restores " + FOOD_ENERGY[meal.type] + " energy"}>Eat {meal.type}</button>)}
       <button className="journal-toggle" aria-expanded={!!state.ui.show?.journal} onClick={()=>{state.ui.show.journal=!state.ui.show.journal;state.ui.actions.end_turn();}}>Journal · J</button>
     </div>
+    <ConstructionCard/>
   </aside>;
 }
 
@@ -135,6 +150,7 @@ export function Journal() {
       <p>You · {member ? "Village member" : "Stranger"} · {ecs.shelter?.[homeId]?.stage || (ecs.building?.[homeId] ? "Family household" : "Camp at the edge")}</p>
       <p>Your heir: {heir ? displayName(state,heir) : "No living heir"}</p>
       <button className="your-family" onClick={()=>state.ui.actions.show_family(id)}>Your family</button>
+      <ConstructionCard/>
       {goals.family && <p className="family-goal" role="status">{goals.family.text}</p>}
       <FamilyLeads leads={goals.family?.leads}/>
       <ComingFair/>

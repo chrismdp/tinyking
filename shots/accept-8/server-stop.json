@@ -1,0 +1,7 @@
+{
+  "pid": 67137,
+  "cwd": "/home/cp/code/tk-accept8",
+  "command": "python3 scripts/serve-frozen.py dist --port 8186",
+  "signal": "SIGTERM",
+  "ownedProcessVerified": true
+}

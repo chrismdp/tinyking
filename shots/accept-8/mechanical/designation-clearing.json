@@ -1,0 +1,54 @@
+{
+  "site": {
+    "id": "terrain5_3-694",
+    "trees": [
+      "terrain5_3-2309"
+    ],
+    "eligible": true,
+    "distance": 211.80033736339502
+  },
+  "after": [
+    {
+      "id": "terrain5_3-739",
+      "trees": [],
+      "eligible": true,
+      "distance": 96.18618445634972
+    },
+    {
+      "id": "terrain5_3-695",
+      "trees": [],
+      "eligible": true,
+      "distance": 100.01252583764267
+    },
+    {
+      "id": "terrain5_3-784",
+      "trees": [],
+      "eligible": true,
+      "distance": 100.5446705613693
+    },
+    {
+      "id": "terrain5_3-694",
+      "trees": [],
+      "eligible": true,
+      "distance": 173.18872186793104
+    },
+    {
+      "id": "terrain5_3-568",
+      "trees": [],
+      "eligible": true,
+      "distance": 359.786746719095
+    },
+    {
+      "id": "terrain5_3-569",
+      "trees": [],
+      "eligible": true,
+      "distance": 376.6359980895185
+    },
+    {
+      "id": "terrain5_3-613",
+      "trees": [],
+      "eligible": true,
+      "distance": 459.05170475586533
+    }
+  ]
+}

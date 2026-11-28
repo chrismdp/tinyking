@@ -1,0 +1,12 @@
+
+> tinyking@1.0.0 playtest
+> node scripts/playtest.js http://localhost:8186/?seed=13
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8186/?seed=13
+Call log:
+[2m  - navigating to "http://localhost:8186/?seed=13", waiting until "load"[22m
+
+    at opening (/home/cp/code/tk-accept8/scripts/playtest.js:101:14)
+    at /home/cp/code/tk-accept8/scripts/playtest.js:76:40
+FAIL the playtest ran to the end - "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8186/?seed=13"
+PASS no console errors - []

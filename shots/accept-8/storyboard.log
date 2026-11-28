@@ -1,0 +1,11 @@
+
+> tinyking@1.0.0 storyboard
+> node scripts/storyboard.js http://localhost:8186/ shots/accept-8/storyboard
+
+STARTUP menu ready after 2.856 seconds
+page.waitForFunction: Timeout 300000ms exceeded.
+    at waitForCharacter (/home/cp/code/tk-accept8/scripts/acceptance-selection.js:443:14)
+    at async /home/cp/code/tk-accept8/scripts/storyboard.js:66:5 {
+  log: [],
+  name: 'TimeoutError'
+}

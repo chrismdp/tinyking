@@ -1,0 +1,15 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "name": "the playtest ran to the end",
+      "ok": false,
+      "detail": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8186/?seed=13"
+    },
+    {
+      "name": "no console errors",
+      "ok": true,
+      "detail": []
+    }
+  ]
+}

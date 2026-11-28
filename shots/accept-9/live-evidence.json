@@ -1,0 +1,803 @@
+{
+  "source": "b0106bc",
+  "seed": 13,
+  "assistance": "Select/focus with public ui.actions; click Chat in the person sheet. Advance via unchanged normal simulation quanta, using existing advanceTime helper. No fixture or state/result edits.",
+  "attempts": [
+    {
+      "id": "w5_3-social-66",
+      "label": "02-day1-working",
+      "day": 0.4826388888888885,
+      "name": "an unknown person",
+      "rawName": {
+        "type": "person",
+        "male": true,
+        "familySeed": 1834638987,
+        "seed": 2736679551,
+        "id": "w5_3-social-66"
+      },
+      "task": [
+        "trade_work",
+        "terrain5_3-3920"
+      ],
+      "plan": [],
+      "readyAt": 0.48680555555555516,
+      "message": "They are working. Try again around 12pm.",
+      "shot": "02-day1-working.png",
+      "transitions": [
+        {
+          "day": 0.48333333333333295,
+          "free": false,
+          "task": [
+            "trade_work",
+            "terrain5_3-3920"
+          ]
+        },
+        {
+          "day": 0.48680555555555516,
+          "free": true,
+          "task": null
+        }
+      ],
+      "firstFree": {
+        "day": 0.48680555555555516,
+        "previousMinute": 0.4861111111111107,
+        "task": null
+      }
+    },
+    {
+      "id": "w5_3-social-74",
+      "label": "03-day1-walking",
+      "day": 0.4826388888888885,
+      "name": "an unknown person",
+      "rawName": {
+        "type": "person",
+        "male": true,
+        "familySeed": 2058426777,
+        "seed": 2871172627,
+        "id": "w5_3-social-74"
+      },
+      "task": [
+        "walk_to",
+        "container_with_space"
+      ],
+      "plan": [
+        [
+          "drop_entity_into_container",
+          "container_with_space",
+          "grain"
+        ],
+        [
+          "forget_place",
+          "container_with_space"
+        ]
+      ],
+      "readyAt": null,
+      "message": "They are walking.",
+      "shot": "03-day1-walking.png",
+      "transitions": [
+        {
+          "day": 0.48333333333333295,
+          "free": false,
+          "task": [
+            "walk_to",
+            "container_with_space"
+          ]
+        },
+        {
+          "day": 0.494444444444444,
+          "free": true,
+          "task": null
+        }
+      ],
+      "firstFree": {
+        "day": 0.494444444444444,
+        "previousMinute": 0.4937499999999996,
+        "task": null
+      }
+    },
+    {
+      "id": "w5_3-social-76",
+      "label": "05-day1-in-conversation",
+      "day": 0.5833333333333326,
+      "name": "an unknown person",
+      "rawName": {
+        "type": "person",
+        "male": false,
+        "familySeed": 3307863350,
+        "seed": 3897328484,
+        "id": "w5_3-social-76"
+      },
+      "task": [
+        "socialise",
+        "w5_3-social-74"
+      ],
+      "plan": [
+        [
+          "end_visit"
+        ]
+      ],
+      "readyAt": 0.5833333333333326,
+      "message": null,
+      "shot": "05-day1-in-conversation.png",
+      "transitions": [
+        {
+          "day": 0.584027777777777,
+          "free": true,
+          "task": [
+            "socialise",
+            "w5_3-social-74"
+          ]
+        }
+      ],
+      "firstFree": {
+        "day": 0.584027777777777,
+        "previousMinute": 0.5833333333333326,
+        "task": [
+          "socialise",
+          "w5_3-social-74"
+        ]
+      },
+      "observedThrough": 0.584027777777777,
+      "excluded": "No immediate refusal. This was a queued approach, not a busy-person sample."
+    },
+    {
+      "id": "terrain5_3-person-4147",
+      "label": "06-day1-eating",
+      "day": 0.7388888888888876,
+      "name": "an unknown person",
+      "rawName": {
+        "type": "person",
+        "familySeed": 1834638987,
+        "male": true,
+        "seed": 1675375800,
+        "firstName": "Humphrey",
+        "id": "terrain5_3-person-4147"
+      },
+      "task": [
+        "eat",
+        "meal"
+      ],
+      "plan": [],
+      "readyAt": 0.7798611111111098,
+      "message": "They are eating. Try again around 7pm.",
+      "shot": "06-day1-eating.png",
+      "transitions": [
+        {
+          "day": 0.739583333333332,
+          "free": false,
+          "task": [
+            "eat",
+            "meal"
+          ]
+        },
+        {
+          "day": 1.2618055555555943,
+          "free": true,
+          "task": null
+        }
+      ],
+      "observedThrough": 1.2618055555555943,
+      "limit": "Observed busy through 18:29, then advanced to 20:40 without availability samples. Actual first-free time was missed; do not infer it from the estimate.",
+      "firstObservedFreeAfterGap": {
+        "day": 1.2618055555555943,
+        "previousMinute": 1.2611111111111497,
+        "task": null
+      }
+    },
+    {
+      "id": "terrain5_3-person-4147",
+      "label": "07-night-sleeping",
+      "day": 0.8819444444444426,
+      "name": "an unknown person",
+      "rawName": {
+        "type": "person",
+        "familySeed": 1834638987,
+        "male": true,
+        "seed": 1675375800,
+        "firstName": "Humphrey",
+        "id": "terrain5_3-person-4147"
+      },
+      "task": [
+        "sleep"
+      ],
+      "plan": [],
+      "readyAt": 1.25,
+      "message": "They are sleeping. Try again tomorrow morning.",
+      "shot": "07-night-sleeping.png",
+      "transitions": [
+        {
+          "day": 0.8826388888888871,
+          "free": false,
+          "task": [
+            "sleep"
+          ]
+        },
+        {
+          "day": 1.2611111111111497,
+          "free": true,
+          "task": null
+        }
+      ],
+      "observedThrough": 1.2611111111111497,
+      "firstFree": {
+        "day": 1.2611111111111497,
+        "previousMinute": 1.2604166666667052,
+        "task": null
+      }
+    },
+    {
+      "id": "w5_3-social-76",
+      "label": "08-day2-eating-mabel",
+      "day": 1.3402777777778287,
+      "name": "an unknown person",
+      "rawName": {
+        "type": "person",
+        "male": false,
+        "familySeed": 3307863350,
+        "seed": 3897328484,
+        "id": "w5_3-social-76"
+      },
+      "task": [
+        "eat",
+        "meal"
+      ],
+      "plan": [],
+      "readyAt": 1.3513888888889398,
+      "message": "They are eating. Try again around 9am.",
+      "shot": "08-day2-eating-mabel.png",
+      "transitions": [
+        {
+          "day": 1.3409722222222733,
+          "free": false,
+          "task": [
+            "eat",
+            "meal"
+          ]
+        },
+        {
+          "day": 1.3513888888889416,
+          "free": true,
+          "task": null
+        }
+      ],
+      "observedThrough": 1.3513888888889416,
+      "firstFree": {
+        "day": 1.3513888888889416,
+        "previousMinute": 1.350694444444497,
+        "task": null
+      }
+    },
+    {
+      "id": "w6_3-social-89",
+      "label": "09-day2-eating-joan",
+      "day": 1.3402777777778287,
+      "name": "an unknown person",
+      "rawName": {
+        "type": "person",
+        "male": false,
+        "familySeed": 2633977028,
+        "seed": 1974439044,
+        "firstName": "Joan",
+        "id": "w6_3-social-89"
+      },
+      "task": [
+        "eat",
+        "meal"
+      ],
+      "plan": [],
+      "readyAt": 1.356250000000051,
+      "message": "They are eating. Try again around 9am.",
+      "shot": "09-day2-eating-joan.png",
+      "transitions": [
+        {
+          "day": 1.3409722222222733,
+          "free": false,
+          "task": [
+            "eat",
+            "meal"
+          ]
+        },
+        {
+          "day": 1.3562500000000535,
+          "free": true,
+          "task": null
+        }
+      ],
+      "observedThrough": 1.3562500000000535,
+      "firstFree": {
+        "day": 1.3562500000000535,
+        "previousMinute": 1.355555555555609,
+        "task": null
+      }
+    },
+    {
+      "id": "w5_3-social-79",
+      "label": "10-day2-eating-andrew",
+      "day": 1.3402777777778287,
+      "name": "an unknown person",
+      "rawName": {
+        "type": "person",
+        "male": true,
+        "familySeed": 2058426777,
+        "seed": 2507514324,
+        "id": "w5_3-social-79"
+      },
+      "task": [
+        "eat",
+        "meal"
+      ],
+      "plan": [],
+      "readyAt": 1.350000000000051,
+      "message": "They are eating. Try again around 9am.",
+      "shot": "10-day2-eating-andrew.png",
+      "transitions": [
+        {
+          "day": 1.3409722222222733,
+          "free": false,
+          "task": [
+            "eat",
+            "meal"
+          ]
+        },
+        {
+          "day": 1.3500000000000525,
+          "free": true,
+          "task": null
+        }
+      ],
+      "observedThrough": 1.3500000000000525,
+      "firstFree": {
+        "day": 1.3500000000000525,
+        "previousMinute": 1.349305555555608,
+        "task": null
+      }
+    }
+  ],
+  "hints": [
+    {
+      "days": 0.4826388888888885,
+      "player": "terrain5_3-person-4145",
+      "needs": {
+        "type": "person",
+        "age": 24,
+        "size": 20,
+        "male": true,
+        "hair": 5,
+        "body": 5127984,
+        "tiredness": 0.439364863720109,
+        "id": "terrain5_3-person-4145",
+        "energy": 73.72274656523321
+      },
+      "hint": "A nearby neighbour will be free around 12pm.",
+      "people": [
+        {
+          "id": "w5_3-social-74",
+          "name": "an unknown person",
+          "rawName": {
+            "type": "person",
+            "male": true,
+            "familySeed": 2058426777,
+            "seed": 2871172627,
+            "id": "w5_3-social-74"
+          },
+          "task": [
+            "walk_to",
+            "container_with_space"
+          ],
+          "plan": [
+            [
+              "drop_entity_into_container",
+              "container_with_space",
+              "grain"
+            ],
+            [
+              "forget_place",
+              "container_with_space"
+            ]
+          ],
+          "feeling": {},
+          "unavailable": "They are walking.",
+          "readyAt": null,
+          "canSoon": true,
+          "unfriendly": null,
+          "distance": 23.47320815324057
+        },
+        {
+          "id": "w5_3-social-76",
+          "name": "an unknown person",
+          "rawName": {
+            "type": "person",
+            "male": false,
+            "familySeed": 3307863350,
+            "seed": 3897328484,
+            "id": "w5_3-social-76"
+          },
+          "task": [
+            "walk_to",
+            "container_with_space"
+          ],
+          "plan": [
+            [
+              "drop_entity_into_container",
+              "container_with_space",
+              "grain"
+            ],
+            [
+              "forget_place",
+              "container_with_space"
+            ]
+          ],
+          "feeling": {},
+          "unavailable": "They are walking.",
+          "readyAt": null,
+          "canSoon": true,
+          "unfriendly": null,
+          "distance": 23.47320815324057
+        },
+        {
+          "id": "w5_3-social-79",
+          "name": "an unknown person",
+          "rawName": {
+            "type": "person",
+            "male": true,
+            "familySeed": 2058426777,
+            "seed": 2507514324,
+            "id": "w5_3-social-79"
+          },
+          "task": [
+            "walk_to",
+            "container_with_space"
+          ],
+          "plan": [
+            [
+              "drop_entity_into_container",
+              "container_with_space",
+              "grain"
+            ],
+            [
+              "forget_place",
+              "container_with_space"
+            ]
+          ],
+          "feeling": {},
+          "unavailable": "They are walking.",
+          "readyAt": null,
+          "canSoon": true,
+          "unfriendly": null,
+          "distance": 23.47320815324057
+        },
+        {
+          "id": "w6_3-social-89",
+          "name": "an unknown person",
+          "rawName": {
+            "type": "person",
+            "male": false,
+            "familySeed": 2633977028,
+            "seed": 1974439044,
+            "firstName": "Joan",
+            "id": "w6_3-social-89"
+          },
+          "task": [
+            "walk_to",
+            "container_with_space"
+          ],
+          "plan": [
+            [
+              "drop_entity_into_container",
+              "container_with_space",
+              "grain"
+            ],
+            [
+              "forget_place",
+              "container_with_space"
+            ]
+          ],
+          "feeling": {},
+          "unavailable": "They are walking.",
+          "readyAt": null,
+          "canSoon": true,
+          "unfriendly": null,
+          "distance": 23.47320815324057
+        },
+        {
+          "id": "terrain5_3-person-4147",
+          "name": "an unknown person",
+          "rawName": {
+            "type": "person",
+            "familySeed": 1834638987,
+            "male": true,
+            "seed": 1675375800,
+            "firstName": "Humphrey",
+            "id": "terrain5_3-person-4147"
+          },
+          "task": [
+            "walk_to",
+            "meet"
+          ],
+          "plan": [
+            [
+              "forget_place",
+              "meet"
+            ],
+            [
+              "wait_for",
+              0.038732252694899216
+            ]
+          ],
+          "feeling": {},
+          "unavailable": "They are walking.",
+          "readyAt": null,
+          "canSoon": true,
+          "unfriendly": null,
+          "distance": 45.924055708581754
+        },
+        {
+          "id": "w5_3-social-66",
+          "name": "an unknown person",
+          "rawName": {
+            "type": "person",
+            "male": true,
+            "familySeed": 1834638987,
+            "seed": 2736679551,
+            "id": "w5_3-social-66"
+          },
+          "task": [
+            "trade_work",
+            "terrain5_3-3920"
+          ],
+          "plan": [],
+          "feeling": {},
+          "workRemaining": 0.004166666666666666,
+          "unavailable": "They are working. Try again around 12pm.",
+          "readyAt": 0.48680555555555516,
+          "canSoon": true,
+          "unfriendly": null,
+          "distance": 95.39392014169457
+        }
+      ],
+      "shot": "04-day1-all-busy.png",
+      "selectedPersonId": "w5_3-social-66",
+      "limit": "Worker and one walker were followed continuously. The other four original neighbours were not, so earliest among all six is unproved."
+    },
+    {
+      "days": 1.4861111111111849,
+      "player": "terrain5_3-person-4145",
+      "needs": {
+        "type": "person",
+        "age": 24,
+        "size": 20,
+        "male": true,
+        "hair": 5,
+        "body": 5127984,
+        "tiredness": 0.35000000000000003,
+        "id": "terrain5_3-person-4145",
+        "energy": 89.9500000000004
+      },
+      "hint": "They are walking.",
+      "people": [
+        {
+          "id": "w6_3-social-89",
+          "name": "an unknown person",
+          "rawName": {
+            "type": "person",
+            "male": false,
+            "familySeed": 2633977028,
+            "seed": 1974439044,
+            "firstName": "Joan",
+            "id": "w6_3-social-89"
+          },
+          "task": [
+            "walk_to",
+            "w5_3-store-22"
+          ],
+          "plan": [
+            [
+              "collect_household_food",
+              {
+                "source": "w5_3-store-22",
+                "type": "grain"
+              }
+            ],
+            [
+              "find_place",
+              "container_with_space",
+              "container_with_space",
+              "grain"
+            ],
+            [
+              "walk_to",
+              "container_with_space"
+            ],
+            [
+              "drop_entity_into_container",
+              "container_with_space",
+              "grain"
+            ],
+            [
+              "forget_place",
+              "container_with_space"
+            ]
+          ],
+          "feeling": {
+            "tired": false,
+            "hungry": false
+          },
+          "mealRemaining": 1.929879867024198e-17,
+          "unavailable": "They are walking.",
+          "readyAt": null,
+          "canSoon": true,
+          "unfriendly": null,
+          "distance": 102.42084479378082
+        },
+        {
+          "id": "w5_3-social-66",
+          "name": "an unknown person",
+          "rawName": {
+            "type": "person",
+            "male": true,
+            "familySeed": 1834638987,
+            "seed": 2736679551,
+            "id": "w5_3-social-66"
+          },
+          "task": [
+            "walk_to",
+            "w5_3-store-2"
+          ],
+          "plan": [
+            [
+              "collect_household_food",
+              {
+                "source": "w5_3-store-2",
+                "type": "grain"
+              }
+            ],
+            [
+              "walk_to",
+              "container_with_space"
+            ],
+            [
+              "drop_entity_into_container",
+              "container_with_space",
+              "grain"
+            ],
+            [
+              "forget_place",
+              "container_with_space"
+            ]
+          ],
+          "feeling": {
+            "tired": false,
+            "hungry": false
+          },
+          "workRemaining": -1.5178830414797062e-18,
+          "mealRemaining": 1.929879867024198e-17,
+          "unavailable": "They are walking.",
+          "readyAt": null,
+          "canSoon": true,
+          "unfriendly": null,
+          "distance": 206.1251631925576
+        },
+        {
+          "id": "w5_3-social-96",
+          "name": "an unknown person",
+          "rawName": {
+            "type": "person",
+            "male": true,
+            "familySeed": 1834638987,
+            "seed": 3706232579,
+            "id": "w5_3-social-96"
+          },
+          "task": [
+            "wait_for",
+            0.03779057767436218
+          ],
+          "plan": [],
+          "feeling": {
+            "tired": false,
+            "hungry": false
+          },
+          "mealRemaining": 1.929879867024198e-17,
+          "unavailable": null,
+          "readyAt": 1.4861111111111849,
+          "canSoon": false,
+          "unfriendly": null,
+          "distance": 470.54888585048025
+        }
+      ],
+      "shot": "11-day2-all-busy-no-estimate.png"
+    }
+  ],
+  "errors": [],
+  "start": {
+    "day": 0.375,
+    "seed": 13
+  },
+  "lastObservedDay": 1.736111111111224,
+  "hintProbes": [
+    {
+      "id": "w6_3-social-89",
+      "day": 1.4861111111111849,
+      "transitions": [
+        {
+          "day": 1.4868055555556294,
+          "free": false,
+          "task": [
+            "walk_to",
+            "w5_3-store-22"
+          ]
+        },
+        {
+          "day": 1.6006944444445361,
+          "free": true,
+          "task": null
+        }
+      ],
+      "observedThrough": 1.6006944444445361,
+      "firstFree": {
+        "day": 1.6006944444445361,
+        "previousMinute": 1.6000000000000916,
+        "task": null
+      }
+    },
+    {
+      "id": "w5_3-social-66",
+      "day": 1.4861111111111849,
+      "transitions": [
+        {
+          "day": 1.4868055555556294,
+          "free": false,
+          "task": [
+            "walk_to",
+            "w5_3-store-2"
+          ]
+        },
+        {
+          "day": 1.5041666666667433,
+          "free": true,
+          "task": null
+        }
+      ],
+      "observedThrough": 1.5041666666667433,
+      "firstFree": {
+        "day": 1.5041666666667433,
+        "previousMinute": 1.5034722222222987,
+        "task": null
+      }
+    }
+  ],
+  "end": {
+    "day": 1.736111111111224,
+    "errors": []
+  },
+  "actions": [
+    "Start seed 13 through Start new game and Start game; normal arrival.",
+    "Advance 15 normal minutes, then Move here to terrain5_3-700 and advance 115 minutes.",
+    "Move here to discovered terrain5_3-790, advance 25 minutes, then click Chat on the worker and walker at day 1 11:35.",
+    "Follow worker and walker every minute until both are free at 11:41 and 11:52.",
+    "At noon the worker is working again. At 12:11 issue Chat, then observe its refusal during approach.",
+    "At 14:00 try Mabel; no immediate refusal, and the real approach later times out. Exclude this from busy counts.",
+    "Reach the first visible evening meal at 17:44. Observe only until 18:29; the later gap invalidates its first-free timing.",
+    "Reach visible sleep at 20:40; try Chat at 21:10. Observe every minute through day 2 08:10.",
+    "At day 2 08:10 click Chat on Mabel, Joan and Andrew while eating. Observe each minute for 90 minutes.",
+    "Move here towards terrain5_3-790 and observe the no-estimate busy hint at day 2 11:40. Track both eligible walkers until their first free times. Finish at day 2 17:40."
+  ],
+  "planningRevisits": [
+    {
+      "day": 0.49999999999999956,
+      "observerUnavailable": "They are working. Try again around 1pm.",
+      "readyAt": 0.5076388888888884,
+      "source": "Full detached live snapshot returned by the focused REPL at noon."
+    },
+    {
+      "orderedAt": 0.5076388888888884,
+      "observedAt": 0.5284722222222217,
+      "chatActive": false,
+      "result": {
+        "personId": "w5_3-social-66",
+        "message": "They are working. Try again around 1pm.",
+        "availability": true
+      },
+      "source": "Real Chat ordered at the measured free boundary; normal approach was refused as work resumed."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "command": "node --check shots/accept-9/live-session.cjs",
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "826ba3",
+      "wall_time_seconds": 0.063410633,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  {
+    "command": "node --check shots/accept-9/follow-live.cjs",
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "5ed93b",
+      "wall_time_seconds": 0.00001538,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  {
+    "command": "node --check shots/accept-9/observe-live.cjs",
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "3de569",
+      "wall_time_seconds": 0.0000012,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  {
+    "command": "node --check shots/accept-9/seek-care.cjs",
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "3697f9",
+      "wall_time_seconds": 0.086303805,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  {
+    "command": "node --check shots/accept-9/hint-pass.cjs",
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "76b071",
+      "wall_time_seconds": 0.00000451,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  {
+    "command": "git diff --check",
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "34b0d7",
+      "wall_time_seconds": 0.00000357,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  {
+    "command": "git diff --exit-code b0106bc -- src package.json package-lock.json scripts docs",
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "ec9923",
+      "wall_time_seconds": 0.00000523,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  {
+    "command": "git diff --cached --check -- shots/accept-9-report.md 'shots/accept-9/*.cjs' 'shots/accept-9/*.json'",
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "ce4f6f",
+      "wall_time_seconds": 0.00000581,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  {
+    "command": "git diff --cached --exit-code b0106bc -- src package.json package-lock.json scripts docs",
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "d67387",
+      "wall_time_seconds": 0.000007779,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  {
+    "command": "python3 - <<'PY'\nimport json,re\nfrom pathlib import Path\np=Path('shots/accept-9-report.md');s=p.read_text();targets=re.findall(r'\\]\\(([^)]+)\\)',s)\nmissing=[t for t in targets if not (p.parent/t).is_file()]\nassert not missing,missing\nassert 'RUNNING' not in s and 'will be added' not in s\nfor p in Path('shots/accept-9').rglob('*.json'):json.loads(p.read_text())\nprint(f'{len(targets)} report links resolve; all archived JSON parses; no pending report markers.')\nPY",
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "4eec2d",
+      "wall_time_seconds": 0.00000764,
+      "exit_code": 0,
+      "original_token_count": 20,
+      "output": "29 report links resolve; all archived JSON parses; no pending report markers.\n"
+    }
+  }
+]

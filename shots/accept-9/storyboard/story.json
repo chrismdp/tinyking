@@ -1,0 +1,8 @@
+{
+  "assistance": "Command-assisted: selection, orders and speed use public ui.actions. Chat, news and family controls are clicked. No state/results shortcuts.",
+  "url": "http://localhost:8188/?seed=13",
+  "actions": [],
+  "frames": [],
+  "errors": [],
+  "failure": "TimeoutError: page.waitForFunction: Timeout 300000ms exceeded."
+}

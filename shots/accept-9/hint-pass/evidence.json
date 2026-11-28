@@ -1,0 +1,206 @@
+{
+  "purpose": "Fill missing visible timed hint and actual earliest-neighbour evidence. Preserve original incomplete pass.",
+  "attempts": [],
+  "hintProbes": [
+    {
+      "id": "w5_3-social-66",
+      "day": 0.4826388888888885,
+      "transitions": [
+        {
+          "day": 0.48333333333333295,
+          "free": false,
+          "task": [
+            "trade_work",
+            "terrain5_3-3920"
+          ]
+        },
+        {
+          "day": 0.48680555555555516,
+          "free": true,
+          "task": null
+        }
+      ],
+      "observedThrough": 0.48680555555555516,
+      "firstFree": {
+        "day": 0.48680555555555516,
+        "previousMinute": 0.4861111111111107,
+        "task": null
+      }
+    },
+    {
+      "id": "w5_3-social-74",
+      "day": 0.4826388888888885,
+      "transitions": [
+        {
+          "day": 0.48333333333333295,
+          "free": false,
+          "task": [
+            "walk_to",
+            "container_with_space"
+          ]
+        },
+        {
+          "day": 0.494444444444444,
+          "free": true,
+          "task": null
+        }
+      ],
+      "observedThrough": 0.494444444444444,
+      "firstFree": {
+        "day": 0.494444444444444,
+        "previousMinute": 0.4937499999999996,
+        "task": null
+      }
+    },
+    {
+      "id": "w5_3-social-76",
+      "day": 0.4826388888888885,
+      "transitions": [
+        {
+          "day": 0.48333333333333295,
+          "free": false,
+          "task": [
+            "walk_to",
+            "container_with_space"
+          ]
+        },
+        {
+          "day": 0.494444444444444,
+          "free": true,
+          "task": null
+        }
+      ],
+      "observedThrough": 0.494444444444444,
+      "firstFree": {
+        "day": 0.494444444444444,
+        "previousMinute": 0.4937499999999996,
+        "task": null
+      }
+    },
+    {
+      "id": "w5_3-social-79",
+      "day": 0.4826388888888885,
+      "transitions": [
+        {
+          "day": 0.48333333333333295,
+          "free": false,
+          "task": [
+            "walk_to",
+            "container_with_space"
+          ]
+        },
+        {
+          "day": 0.494444444444444,
+          "free": true,
+          "task": null
+        }
+      ],
+      "observedThrough": 0.494444444444444,
+      "firstFree": {
+        "day": 0.494444444444444,
+        "previousMinute": 0.4937499999999996,
+        "task": null
+      }
+    },
+    {
+      "id": "w6_3-social-89",
+      "day": 0.4826388888888885,
+      "transitions": [
+        {
+          "day": 0.48333333333333295,
+          "free": false,
+          "task": [
+            "walk_to",
+            "container_with_space"
+          ]
+        },
+        {
+          "day": 0.494444444444444,
+          "free": true,
+          "task": null
+        }
+      ],
+      "observedThrough": 0.494444444444444,
+      "firstFree": {
+        "day": 0.494444444444444,
+        "previousMinute": 0.4937499999999996,
+        "task": null
+      }
+    },
+    {
+      "id": "terrain5_3-person-4147",
+      "day": 0.4826388888888885,
+      "transitions": [
+        {
+          "day": 0.48333333333333295,
+          "free": false,
+          "task": [
+            "walk_to",
+            "meet"
+          ]
+        },
+        {
+          "day": 0.49513888888888846,
+          "free": true,
+          "task": [
+            "wait_for",
+            0.038732252694899216
+          ]
+        }
+      ],
+      "observedThrough": 0.49513888888888846,
+      "firstFree": {
+        "day": 0.49513888888888846,
+        "previousMinute": 0.494444444444444,
+        "task": [
+          "wait_for",
+          0.038732252694899216
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "seed": 13,
+  "day": 0.4826388888888885,
+  "hint": "A nearby neighbour will be free around 12pm.",
+  "hintVisible": true,
+  "neighbours": [
+    {
+      "id": "w5_3-social-66",
+      "unavailable": "They are working. Try again around 12pm.",
+      "readyAt": 0.48680555555555516,
+      "canSoon": true
+    },
+    {
+      "id": "w5_3-social-74",
+      "unavailable": "They are walking.",
+      "readyAt": null,
+      "canSoon": true
+    },
+    {
+      "id": "w5_3-social-76",
+      "unavailable": "They are walking.",
+      "readyAt": null,
+      "canSoon": true
+    },
+    {
+      "id": "w5_3-social-79",
+      "unavailable": "They are walking.",
+      "readyAt": null,
+      "canSoon": true
+    },
+    {
+      "id": "w6_3-social-89",
+      "unavailable": "They are walking.",
+      "readyAt": null,
+      "canSoon": true
+    },
+    {
+      "id": "terrain5_3-person-4147",
+      "unavailable": "They are walking.",
+      "readyAt": null,
+      "canSoon": true
+    }
+  ],
+  "lastObservedDay": 0.6493055555555546
+}

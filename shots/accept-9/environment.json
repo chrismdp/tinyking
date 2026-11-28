@@ -1,0 +1,12 @@
+{
+  "candidate": "b0106bcd2e2da7638cddb47475eafd308dc0a0f9",
+  "branch": "busy-accept-9",
+  "url": "http://localhost:8188/",
+  "server_pid": 113843,
+  "server_cwd": "/home/cp/code/tk-accept9",
+  "server_command": "python3 scripts/serve-frozen.py dist --port 8188",
+  "served_commit": "b0106bcd2e2da7638cddb47475eafd308dc0a0f9",
+  "node": "v22.23.4",
+  "chrome": "Google Chrome 148.0.7778.178",
+  "hashes": "9319021e6732dcd465d1a78dcb00e214e1a34239dc5cbbf9e091e4a4104b303a  dist/app.a758e523c7ec1d67fea6.js\nd793d8a5c309165daeeb8df3b48f6e82d52c7b9eb5224c069e49a454b4587e89  dist/runtime.42ef496b93112205a055.js\n1771d063b5b2ca8cd9af234cc82827ddd4e72a477ecb649c31be2e2c1678ca65  dist/save-worker.js\n7b737c2e7e2a692385aa9937ea91c1afeff9498ed486b430ccd4a49b963bb18d  dist/vendors.735462fcf6f21438b365.js\n43fc68e5e53f128804a556be8788f1d66f9a7593dedb5aa650e104311b718338  worlds/v1/2026-W48.json.gz\n"
+}

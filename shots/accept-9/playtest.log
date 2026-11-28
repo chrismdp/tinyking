@@ -1,0 +1,71 @@
+
+> tinyking@1.0.0 playtest
+> node scripts/playtest.js http://localhost:8188/
+
+STARTUP menu ready after 2.609 seconds
+STARTUP character/world ready after 8.268 seconds
+STARTUP click Start new game to standing: 19.190 seconds (includes character screen and arrival)
+PASS the world loads and reports the seed requested by the URL or served world - {"loaded":true,"seed":13,"expectedSeed":13,"source":"served world","matches":true}
+PASS the arrival starts without camp, walks two hexes, makes camp and hands over standing in 4–6 seconds - {"seconds":5.493900000002235,"noCamp":true,"steps":2,"walked":true,"nearCamp":true,"standing":true,"bundle":true,"locked":true,"gameDays":0}
+PASS the player starts at a camp with a bedroll and no house
+PASS a waiting build is replaced by explicit chopping and finishes on a new build order
+STARTUP menu ready after 6.84 seconds
+STARTUP character/world ready after 9.036 seconds
+PASS clicking a villager selects it - {"selected":"terrain5_3-person-4145"}
+PASS explicit Cut down work makes natural terrain eligible for designation - {"site":{"id":"terrain5_3-694","trees":["terrain5_3-2309"],"eligible":true,"distance":211.80033736339502},"after":[{"id":"terrain5_3-739","trees":[],"eligible":true,"distance":96.18618445634972},{"id":"terrain5_3-695","trees":[],"eligible":true,"distance":100.01252583764267},{"id":"terrain5_3-784","trees":[],"eligible":true,"distance":100.5446705613693},{"id":"terrain5_3-694","trees":[],"eligible":true,"distance":173.18872186793104},{"id":"terrain5_3-568","trees":[],"eligible":true,"distance":359.786746719095},{"id":"terrain5_3-569","trees":[],"eligible":true,"distance":376.6359980895185},{"id":"terrain5_3-613","trees":[],"eligible":true,"distance":459.05170475586533}]}
+EXPLORE neighbour {"care":"Wait half an hour","before":0.42847222222222203,"after":0.44999999999999973}
+EXPLORE neighbour {"person":"w5_3-social-77","moved":"terrain5_3-700","beforeKnown":91,"afterKnown":99}
+EXPLORE neighbour {"person":"w6_3-social-116","moved":"terrain5_3-702","beforeKnown":99,"afterKnown":109}
+EXPLORE neighbour {"person":"w6_3-social-82","moved":"terrain5_3-704","beforeKnown":109,"afterKnown":119}
+EXPLORE neighbour {"person":"w6_3-social-82","moved":"terrain5_3-750","beforeKnown":119,"afterKnown":129}
+EXPLORE neighbour {"person":"w6_3-social-82","moved":"terrain5_3-839","beforeKnown":129,"afterKnown":139}
+PASS clicking a tile opens its job menu, and Move here starts an order - {"target":"terrain5_3-794"}
+PASS the current order appears in the status strip
+PASS Chat starts a personal order from the person panel - {"person":"w6_3-social-82"}
+PASS the person panel has no Recruit order
+PASS Create Field, Create Stockpile and Cut down can be ordered from the popups - {"fieldTile":"terrain5_3-796","stockpileTile":"terrain5_3-694","tree":"terrain5_3-2263"}
+PASS the player walks to the ordered tile - {"walker":"terrain5_3-person-4145","from":149,"to":4}
+PASS the completed task leaves the panel
+CHAT approach w6_3-social-82
+CHAT declined during approach {"personId":"w6_3-social-82","message":"They are walking to Family cottage.","availability":true}
+EXPLORE neighbour {"person":"w5_3-social-68","moved":"terrain5_3-924","beforeKnown":141,"afterKnown":151}
+EXPLORE neighbour {"person":"w5_3-social-77","moved":"terrain5_3-926","beforeKnown":151,"afterKnown":165}
+EXPLORE neighbour {"person":"w5_3-social-77","moved":"terrain5_3-1007","beforeKnown":165,"afterKnown":175}
+EXPLORE neighbour {"person":"w5_3-social-102","moved":"terrain5_3-1045","beforeKnown":175,"afterKnown":180}
+CHAT approach w5_3-social-61
+CHAT declined during approach {"personId":"w5_3-social-61","message":"They are walking to weaver workshop.","availability":true}
+EXPLORE neighbour {"person":"w6_3-social-116","moved":"terrain5_3-1081","beforeKnown":180,"afterKnown":189}
+EXPLORE neighbour {"person":"w5_3-social-86","moved":"terrain5_3-1042","beforeKnown":189,"afterKnown":194}
+CHAT approach w6_3-social-116
+CHAT panel open w6_3-social-116
+CHAT line player.introduction.player_name.base.03
+PASS Chat pauses the world, chosen lines make contact and End chat releases the panel - {"person":"w6_3-social-116","lines":[{"id":"player.introduction.player_name.base.03","family":"introduction","disabled":false,"matches":0,"score":0}],"pops":[{"kind":"person","personId":"terrain5_3-person-4145","score":-1,"amount":0,"listenerId":"w6_3-social-116"}],"contact":{"day":0.620138888888888,"position":{"x":2566.884826173783,"y":1428.0196398910978},"otherPosition":{"x":2514.7641439056797,"y":1451.8811684185957}}}
+RESTART Create Field {"previous":"terrain5_3-796","selected":"terrain5_3-796","candidates":["terrain5_3-796","terrain5_3-797","terrain5_3-969","terrain5_3-1009","terrain5_3-752","terrain5_3-751","terrain5_3-753","terrain5_3-663","terrain5_3-613","terrain5_3-784","terrain5_3-695","terrain5_3-569","terrain5_3-568"]}
+RESTART Create Stockpile {"previous":"terrain5_3-694","selected":"terrain5_3-694","candidates":["terrain5_3-694","terrain5_3-751","terrain5_3-752","terrain5_3-795","terrain5_3-797","terrain5_3-707","terrain5_3-750","terrain5_3-753","terrain5_3-706","terrain5_3-708","terrain5_3-663","terrain5_3-969","terrain5_3-1009","terrain5_3-613","terrain5_3-569","terrain5_3-784","terrain5_3-695","terrain5_3-568","terrain5_3-739"]}
+RESTART Cut down {"previous":"terrain5_3-2263","selected":"terrain5_3-2263","candidates":["terrain5_3-2263","terrain5_3-3879","terrain5_3-2407","terrain5_3-3881","terrain5_3-2238","terrain5_3-2239","terrain5_3-2366","terrain5_3-2330","terrain5_3-2419","terrain5_3-2420","terrain5_3-2406","terrain5_3-2418","terrain5_3-2379","terrain5_3-2329","terrain5_3-2405","terrain5_3-2365","terrain5_3-2214","terrain5_3-2213","terrain5_3-2429","terrain5_3-2342","terrain5_3-3882","terrain5_3-2417","terrain5_3-2328","terrain5_3-2442","terrain5_3-2178","terrain5_3-3883","terrain5_3-2443","terrain5_3-2143","terrain5_3-2456","terrain5_3-2177","terrain5_3-2457","terrain5_3-3886","terrain5_3-2458","terrain5_3-2144","terrain5_3-2454","terrain5_3-3884","terrain5_3-2142","terrain5_3-3885","terrain5_3-3887","terrain5_3-2455","terrain5_3-2459","terrain5_3-2100","terrain5_3-2471","terrain5_3-2145","terrain5_3-2060","terrain5_3-2488","terrain5_3-3890","terrain5_3-2489","terrain5_3-2101","terrain5_3-2507","terrain5_3-3891","terrain5_3-3892","terrain5_3-2061","terrain5_3-2102","terrain5_3-2508","terrain5_3-3893","terrain5_3-2017","terrain5_3-2557","terrain5_3-2558","terrain5_3-2559","terrain5_3-2583","terrain5_3-2584","terrain5_3-2146","terrain5_3-2062","terrain5_3-2065","terrain5_3-2103","terrain5_3-2066","terrain5_3-2104","terrain5_3-2067","terrain5_3-2314","terrain5_3-2295","terrain5_3-2241","terrain5_3-2105","terrain5_3-2068","terrain5_3-2147","terrain5_3-2106","terrain5_3-2357","terrain5_3-2069","terrain5_3-2242","terrain5_3-2185","terrain5_3-2358","terrain5_3-2385","terrain5_3-2107","terrain5_3-2186","terrain5_3-2386","terrain5_3-2271","terrain5_3-2343","terrain5_3-2370","terrain5_3-2410","terrain5_3-2359","terrain5_3-2071","terrain5_3-2344","terrain5_3-2315","terrain5_3-2108","terrain5_3-2434","terrain5_3-2187","terrain5_3-2371","terrain5_3-2296","terrain5_3-2297","terrain5_3-2335","terrain5_3-2109","terrain5_3-2220","terrain5_3-2072","terrain5_3-2272","terrain5_3-2073","terrain5_3-2221","terrain5_3-2222","terrain5_3-2110","terrain5_3-2074","terrain5_3-2111","terrain5_3-2345","terrain5_3-2399","terrain5_3-2387","terrain5_3-2336","terrain5_3-2346","terrain5_3-2388","terrain5_3-2337","terrain5_3-2400","terrain5_3-2389","terrain5_3-2401","terrain5_3-2423","terrain5_3-2449","terrain5_3-2411","terrain5_3-2466","terrain5_3-2499"]}
+EXPLORE neighbour {"person":"w5_3-social-66","moved":"terrain5_3-744","beforeKnown":206,"afterKnown":207}
+PASS Gift chooser queues a real item for delivery
+PASS the player walks over and gives the gift - {"itemId":"terrain5_3-4171","type":"wood","owner":"w5_3-social-96","personId":"w5_3-social-96","distance":6.914912106540115,"receiptDay":1.4916666666667413,"observedDay":1.4923611111111859}
+SIMULATION observation 1/12 {"day":1.515277777777856,"speed":"normal","worldBusy":false,"chatActive":false,"seasonTurn":false,"simulationClock":{"hour":0.015277777777777208,"requestsStarted":true,"winter":false,"frames":3.2739999999872573}}
+SIMULATION observation 2/12 {"day":1.5361111111111927,"speed":"normal","worldBusy":false,"chatActive":false,"seasonTurn":false,"simulationClock":{"hour":0.036111111111110546,"requestsStarted":true,"winter":false,"frames":5.229999999964896}}
+SIMULATION observation 3/12 {"day":1.5569444444445293,"speed":"normal","worldBusy":false,"chatActive":false,"seasonTurn":false,"simulationClock":{"hour":0.015277777777777187,"requestsStarted":true,"winter":false,"frames":1.2159999999704798}}
+SIMULATION observation 4/12 {"day":1.5777777777778659,"speed":"normal","worldBusy":false,"chatActive":false,"seasonTurn":false,"simulationClock":{"hour":0.036111111111110525,"requestsStarted":true,"winter":false,"frames":3.2079999999956215}}
+SIMULATION observation 5/12 {"day":1.5986111111112025,"speed":"normal","worldBusy":false,"chatActive":false,"seasonTurn":false,"simulationClock":{"hour":0.015277777777777167,"requestsStarted":true,"winter":false,"frames":0.1720000000039974}}
+SIMULATION observation 6/12 {"day":1.619444444444539,"speed":"normal","worldBusy":false,"chatActive":false,"seasonTurn":false,"simulationClock":{"hour":0.036111111111110504,"requestsStarted":true,"winter":false,"frames":0.1659999999564974}}
+SIMULATION observation 7/12 {"day":1.6402777777778756,"speed":"normal","worldBusy":false,"chatActive":false,"seasonTurn":false,"simulationClock":{"hour":0.015277777777777146,"requestsStarted":true,"winter":false,"frames":3.1539999999592894}}
+SIMULATION observation 8/12 {"day":1.6611111111112122,"speed":"normal","worldBusy":false,"chatActive":false,"seasonTurn":false,"simulationClock":{"hour":0.03611111111111048,"requestsStarted":true,"winter":false,"frames":4.13199999996208}}
+SIMULATION observation 9/12 {"day":1.6819444444445488,"speed":"normal","worldBusy":false,"chatActive":false,"seasonTurn":false,"simulationClock":{"hour":0.015277777777777125,"requestsStarted":true,"winter":false,"frames":0.10599999995648801}}
+SIMULATION observation 10/12 {"day":1.7027777777778854,"speed":"normal","worldBusy":false,"chatActive":false,"seasonTurn":false,"simulationClock":{"hour":0.03611111111111046,"requestsStarted":true,"winter":false,"frames":0.06400000000118311}}
+SIMULATION observation 11/12 {"day":1.723611111111222,"speed":"normal","worldBusy":false,"chatActive":false,"seasonTurn":false,"simulationClock":{"hour":0.015277777777777104,"requestsStarted":true,"winter":false,"frames":2.0620000000039767}}
+SIMULATION observation 12/12 {"day":1.7444444444445586,"speed":"normal","worldBusy":false,"chatActive":false,"seasonTurn":false,"simulationClock":{"hour":0.03611111111111044,"requestsStarted":true,"winter":false,"frames":3.039999999992798}}
+PASS villagers move about - {"moved":40,"of":83,"gameHours":6}
+PASS villagers are drawn on the ground - {"worstOffGround":0}
+ground heights seen under villagers: 112 115 126 130 139 144 146 147 148 149 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 209 210 211 212 214 215 217 220
+PASS the orders are carried out (or still waiting their turn) - {"fields":1,"fieldWaiting":false,"stockpiles":1,"stockpileWaiting":false,"chatted":true,"chatWaiting":false,"treeGone":true,"treeWaiting":false}
+PASS at least one of those orders is done - {"fields":1,"fieldWaiting":false,"stockpiles":1,"stockpileWaiting":false,"chatted":true,"chatWaiting":false,"treeGone":true,"treeWaiting":false}
+PASS a lean-to site can be placed from the popup
+FAIL logs are delivered and a lean-to finishes - {"seconds":301.031,"gameHours":27}
+PASS the view follows a window resize - {"width":960,"height":640}
+PASS the real debug deep link serves the SPA entry
+PASS the targeted playtest ran to the end
+PASS no console errors - []

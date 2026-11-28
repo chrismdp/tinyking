@@ -1,0 +1,17 @@
+{
+  "pid": 113843,
+  "cwd": "/home/cp/code/tk-accept9",
+  "command": [
+    "python3",
+    "scripts/serve-frozen.py",
+    "dist",
+    "--port",
+    "8188"
+  ],
+  "signal": "SIGTERM",
+  "sentAt": "2026-11-28T19:57:52.310016+00:00",
+  "protectedPortsTouched": [],
+  "port8188Closed": true,
+  "serverProcessAbsent": true,
+  "serverExitCode": 143
+}

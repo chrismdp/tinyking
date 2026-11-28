@@ -125,3 +125,15 @@ it("meets a person on an unreachable hex from reachable ground in speech range",
   expect(result).toBe(Task.FINISH);
   expect(distance(s,p,n)).toBeLessThanOrEqual(SPEECH_REACH);
 });
+
+it("leaves the player's interior before meeting an outdoor neighbour already in range",()=>{
+  const w=freeVisit(),{state:s,player:p,person:n}=w;
+  s.ecs.spatial[p]={...s.ecs.spatial[n],x:s.ecs.spatial[n].x-45};
+  const [home]=newEntities(s,[{spatial:{...s.ecs.spatial[p]},building:{entrance:3},household:{}}]);
+  s.ecs.household[p].houseId=home;
+  s.ecs.interior={[p]:{buildingId:home}};
+  enqueueTask(s,{key:"chat"},n);
+  for(let i=0;i<100&&!s.chat?.active&&s.ecs.manager[p].jobs.length;i++)w.step(.005);
+  expect(s.chat?.active?.npcId).toBe(n);
+  expect(s.ecs.interior[p]).toBeUndefined();
+});

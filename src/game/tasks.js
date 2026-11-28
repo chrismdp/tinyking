@@ -976,6 +976,7 @@ export function approach_chat(state, actorId, world, dt, firstRun, targetId) {
     if(world.doorCall && world.doorCall.home!=home && !world.doorCall.coming)delete world.doorCall;
   }
   if(!world.chatRoute)return Task.ABORT;
+  if(e.interior?.[actorId] && e.interior[actorId].buildingId!=home)leaveHome(state,actorId);
   if(home&&home!=e.interior?.[actorId]?.buildingId || world.doorCall?.targetId==targetId) {
     if(!world.doorCall||world.doorCall.targetId!=targetId) {
       const {point,outside}=world.chatRoute;

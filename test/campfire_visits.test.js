@@ -23,6 +23,12 @@ function setup({journey=false}={}) {
   return {...w,fire};
 }
 const visitor=s=>Object.keys(s.ecs.planner).filter(id=>s.ecs.planner[id].world.chatVisit?.context?.campfire);
+it("uses the same two-cell minimum for a tired but available evening caller",()=>{
+  const {state:s,person:n,parent,sibling}=setup();
+  s.ecs.personable[n].tiredness=1.9;
+  for(const id of [parent,sibling])s.ecs.planner[id].world.ordered=true;
+  socialHour(s);expect(visitor(s)).toEqual([n]);
+});
 it.each([false,true])("walks one evening visitor to the player's fire and opens villager-started chat (journey %s)",journey=>{
   const w=setup({journey}),{state:s}=w;
   socialHour(s);expect(visitor(s)).toHaveLength(1);

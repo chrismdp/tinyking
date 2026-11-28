@@ -311,15 +311,15 @@ it.each(["timid","proud","generous"])("has no early-help penalty after introduct
   expect(s.ecs.relationships[n].known[p].goodwill).toBe(before+pops);
   expect(s.chat.active.transcript.at(-1).family).not.toBe("help_refusal");
 });
-it.each([[1.2,9],[1.2001,4],[1.8,4],[1.8001,2]])("caps tired-player slots at %s tiredness",(tiredness,max)=>{
+it.each([1.2,1.2001,1.8,1.8001,2.5])("keeps the full row and conversation at %s player tiredness",tiredness=>{
   const {state:s,player:p,person:n}=contact();s.ecs.relationships[n].known[p]={ring:"personal",goodwill:45,base:45};s.ecs.personable[p].tiredness=tiredness;
-  expect(patience(s,p,n).max).toBe(max);
+  expect(patience(s,p,n)).toMatchObject({max:9,minimum:3,free:9});
   expect(openChat(s,p,n)).toBe(true);
   expect(s.chat.active.endReason).toBeUndefined();
   const choices=chatChoices(s).filter(l=>previewLine(s,l).fits);expect(choices.length).toBeGreaterThan(0);
 
   expect(chooseLine(s,choices[0].key)).toBe(true);
-  if(max==2)expect(s.chat.active.endReason).toBeDefined();
+  expect(s.chat.active.endReason).toBeUndefined();
 });
 it("does not describe close kin as passing acquaintances even with a public bond",()=>{
   const {state:s,player:p,person:n,parent}=contact();s.ecs.relationships[n].known[p]={ring:"social",goodwill:16,base:16};s.ecs.relationships[n].known[parent]={ring:"public",goodwill:0,base:0};

@@ -152,11 +152,12 @@ export function goalEvidence(s,actor) {
   return k.peopleGoals ||= {villageId:arrivalVillage(s,actor),earned:{}};
 }
 export function recogniseTrust(s,actor=s.ui.playerId) {
-  const g=goalEvidence(s,actor);
-  if(!g.earned.trust)for(const [id,p] of Object.entries(s.knowledge[actor].people||{}))if(p.conversation && s.ecs.village?.[id]?.villageId==g.villageId && ["social","personal","intimate"].includes(s.ecs.relationships[id]?.known[actor]?.ring)) {
+  // Read-only until trust is actually earned, so a plain tick adds no record.
+  const g=s.knowledge?.[actor]?.peopleGoals || {villageId:arrivalVillage(s,actor),earned:{}};
+  if(!g.earned.trust)for(const [id,p] of Object.entries(s.knowledge?.[actor]?.people||{}))if(p.conversation && s.ecs.village?.[id]?.villageId==g.villageId && ["social","personal","intimate"].includes(s.ecs.relationships[id]?.known[actor]?.ring)) {
     earnTrust(s,actor,id);break;
   }
-  return g;
+  return s.knowledge?.[actor]?.peopleGoals || g;
 }
 export function peopleGoals(s) {
   const actor=s.ui.playerId,g=recogniseTrust(s,actor);

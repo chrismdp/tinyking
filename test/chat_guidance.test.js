@@ -1,6 +1,6 @@
 /* global it, expect, require */
 import { peopleWorld } from "./support/people";
-import { openingGuidance, soonestChatNeighbour } from "game/guidance";
+import { openingGuidance, soonestChatNeighbour, nearbyChatTarget } from "game/guidance";
 it("keeps one concrete conversation hint after the first contact and after opening progress is dismissed",()=>{
   const {state:s,player,person,tiles}=peopleWorld();s.intro={active:false};s.ui.show={};
   s.ecs.playable[player].known=tiles.map(id=>require("game/hex").Hex().fromPoint(s.ecs.spatial[id]));
@@ -94,4 +94,35 @@ it("keeps the short reachable-walk filter for a future chat hint", () => {
   s.ecs.planner[n].task=["eat","grain"];s.ecs.planner[n].world.mealRemaining=.5/24;
   for(const tile of tiles)s.ecs.walkable[tile].speed=.1;
   expect(soonestChatNeighbour(s,p,[n])).toBeNull();
+});
+
+
+it("offers an available alternative to the intended person, keeping the guidance preference for new neighbours",()=>{
+  const {state:s,player:p,person:n,parent,sibling,tiles}=peopleWorld();
+  s.ecs.playable[p].known=tiles.map(id=>require("game/hex").Hex().fromPoint(s.ecs.spatial[id]));
+  s.knowledge={[p]:{people:{[parent]:{conversation:{day:s.days}}}}};
+  expect(nearbyChatTarget(s,p,n)).toBe(sibling);
+  s.ecs.planner[sibling].world.feeling.hungry=true;
+  expect(nearbyChatTarget(s,p,n)).toBe(parent);
+  s.ecs.relationships[parent].known[p]={ring:"public",goodwill:-3,base:0};
+  expect(nearbyChatTarget(s,p,n)).toBeNull();
+});
+
+it("offers the least visited known alternative when everyone nearby is acquainted",()=>{
+  const {state:s,player:p,person:n,parent,sibling,tiles}=peopleWorld();
+  s.ecs.playable[p].known=tiles.map(id=>require("game/hex").Hex().fromPoint(s.ecs.spatial[id]));
+  s.knowledge={[p]:{people:Object.fromEntries([n,parent,sibling].map(id=>[id,{conversation:{day:s.days}}]))}};
+  s.chat={pairs:{[p+":"+parent]:{encounters:3},[p+":"+sibling]:{encounters:1}}};
+  expect(nearbyChatTarget(s,p,n)).toBe(sibling);
+});
+
+it.each(["unexplored","dead","blocked","slow"])("does not offer an alternative who is %s",reason=>{
+  const {state:s,player:p,person:n,parent,sibling,tiles}=peopleWorld();
+  s.ecs.playable[p].known=reason=="unexplored"?[]:tiles.map(id=>require("game/hex").Hex().fromPoint(s.ecs.spatial[id]));
+  if(reason=="dead")for(const id of [parent,sibling])s.ecs.personable[id].dead=true;
+  for(const tile of tiles) {
+    if(reason=="blocked")s.ecs.walkable[tile].neighbours={};
+    if(reason=="slow")s.ecs.walkable[tile].speed=.1;
+  }
+  expect(nearbyChatTarget(s,p,n)).toBeNull();
 });

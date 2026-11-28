@@ -1245,3 +1245,16 @@ button:focus-visible, a:focus-visible { outline: 2px solid #e2c879; outline-offs
 .journal-leads, .journal-fair, .journal-milestones { border-top: 1px solid #78686b; padding: 8px 0; }
 .journal-leads h3, .journal-fair h3, .journal-milestones h3 { margin: 4px 0; }
 .milestone-notice { border-color: #d0b873; color: #ffe6a8; }
+
+// The activity strip remains usable while a person's details scroll above it.
+#status-strip { z-index: 13; }
+.person-window, #ui:has(#opening-guidance) .person-window {
+  bottom: calc(100svh - var(--activity-top, calc(100svh - 190px)) + 12px);
+  max-height: none;
+}
+.person-window .talk-result { display: flex; flex-direction: column; gap: 8px; }
+.talk-result button { align-self: flex-start; }
+#status-strip .return-to-person { flex-basis: 100%; text-align: left; }
+@media (max-width: 700px) and (min-height: 501px) {
+  .popper:has(.building-history) { max-height: 28svh !important; }
+}

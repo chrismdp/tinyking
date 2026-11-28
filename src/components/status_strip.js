@@ -105,6 +105,15 @@ export function handleJournalKey(event, state) {
 
 export function StatusStrip() {
   const state = React.useContext(GameState), ecs = state.ecs, id = state.ui.playerId;
+  const strip = React.useRef(null);
+  React.useLayoutEffect(()=>{
+    const el=strip.current,ui=el.closest("#ui");
+    const measure=()=>ui.style.setProperty("--activity-top",el.getBoundingClientRect().top+"px");
+    measure();
+    const observer=new ResizeObserver(measure);observer.observe(el);
+    window.addEventListener("resize",measure);
+    return ()=>{observer.disconnect();window.removeEventListener("resize",measure);};
+  },[]);
   const person = ecs.personable[id], planner = ecs.planner[id], job = ecs.manager[id].jobs[0];
   const energy = Math.round(person.energy ?? Math.max(0,100-(person.hunger || 0)*40));
   const sleeping = planner.task?.[0] == "sleep";
@@ -120,7 +129,8 @@ export function StatusStrip() {
     window.addEventListener("keydown",key);
     return ()=>window.removeEventListener("keydown",key);
   },[state]);
-  return <aside id="status-strip" aria-label="Your activity">
+  const back=state.ui.returnToPerson;
+  return <aside ref={strip} id="status-strip" aria-label="Your activity">
     <div className="status-line">
       <div className="energy-readout" title={energy<40 ? "Low energy · work is slower" : "Energy"}>
         <span>Energy {energy} / 100</span><div className="meter" role="meter" aria-label="Energy" aria-valuenow={energy} aria-valuemin={0} aria-valuemax={100}><span style={{width:energy+"%"}}/></div>
@@ -129,6 +139,10 @@ export function StatusStrip() {
       <button disabled={!job && !sleeping || person.dead} onClick={()=>{if(job)state.ui.actions.cancel_task(job.id);else {wakePlayer(state);state.ui.actions.end_turn();}}}>Stop</button>
     </div>
     <div className="daily-actions">
+      {back?.actorId==id && back.personId!=state.ui.show.selected_person && !state.chat?.active && <button className="return-to-person" onClick={()=>{
+        delete state.ui.returnToPerson;
+        state.ui.actions.select_entity(back.personId,false);
+      }}>Back to {displayName(state,back.personId)}</button>}
       {!person.dead && <button disabled={sleeping} onClick={()=>state.ui.actions.choose_job(id,{key:"rest"},id)}>Rest</button>}
       {meals.map(meal=><button key={meal.type} onClick={()=>{enqueueTask(state,{key:"eat_food"},meal.sourceId,{foodType:meal.type});state.ui.actions.end_turn();}} title={"Restores " + FOOD_ENERGY[meal.type] + " energy"}>Eat {meal.type}</button>)}
       <button className="journal-toggle" aria-expanded={!!state.ui.show?.journal} onClick={()=>{state.ui.show.journal=!state.ui.show.journal;state.ui.actions.end_turn();}}>Journal · J</button>

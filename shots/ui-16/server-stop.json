@@ -1,0 +1,7 @@
+{
+  "pid": 187440,
+  "command": "python3 scripts/serve-frozen.py dist --port 8202 ",
+  "cwd": "/home/cp/code/tk-ui-16",
+  "signal": "SIGTERM",
+  "absentAfterStop": true
+}

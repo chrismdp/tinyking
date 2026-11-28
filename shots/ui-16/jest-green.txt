@@ -1,0 +1,5 @@
+Test Suites: 1 passed, 1 total
+Tests:       19 passed, 19 total
+Snapshots:   0 total
+Time:        1.138 s, estimated 4 s
+Ran all test suites matching test/chat_guidance.test.js.

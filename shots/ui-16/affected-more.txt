@@ -1,0 +1,6 @@
+
+Test Suites: 9 passed, 9 total
+Tests:       146 passed, 146 total
+Snapshots:   0 total
+Time:        20.618 s
+Ran all test suites matching test/play_session_feedback.test.js|test/week_fixes_2.test.js|test/mother_family.test.js|test/chat_tiredness.test.js|test/fireside.test.js|test/world_journeys.test.js|test/week_fixes_3.test.js|test/succession_knowledge.test.js|test/chat.test.js.

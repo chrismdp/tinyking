@@ -461,18 +461,24 @@ export function createWorldView(renderer, state, { t, onSelect }) {
     followTarget: () => revealAll ? null : state.ecs.spatial[state.ui.playerId],
     usableRect: () => {
       const width = canvas.clientWidth, height = canvas.clientHeight;
-      const rect = { left: 0, top: 65, right: width, bottom: height - 85 };
-      // Read actual panels: phone task drawers cover the bottom, desktop the left.
+      const rect = { left: 12, top: 65, right: width - 12, bottom: height - 85 };
+      let spaces=[rect];
+      // Split around visible UI and aim into the largest remaining map area.
+      // Use notice children: their stack also contains empty, transparent space.
       if (typeof document != "undefined") {
-        for (const selector of ["#status-strip", "#journal", ".panel", "#opening-guidance"]) {
-          const panel = document.querySelector(selector)?.getBoundingClientRect();
-          if (!panel || !panel.width || !panel.height) continue;
-          if (panel.width > width * .65 && panel.top > height * .4) rect.bottom = Math.min(rect.bottom, panel.top - 12);
-          else if (panel.width < width * .5 && panel.left < width * .25) rect.left = Math.max(rect.left, panel.right + 12);
-          else if (selector == "#opening-guidance") rect.top = Math.max(rect.top,panel.bottom + 12);
+        for (const el of document.querySelectorAll("#status-strip, #journal, .panel, .people-sheet, .popper, #day-notices > *, #camera-actions, #village-news")) {
+          const panel=el.getBoundingClientRect();
+          if(!panel.width || !panel.height || getComputedStyle(el).visibility=="hidden")continue;
+          const block={left:panel.left-16,top:panel.top-16,right:panel.right+16,bottom:panel.bottom+16};
+          spaces=spaces.flatMap(r=>{
+            if(block.right<=r.left || block.left>=r.right || block.bottom<=r.top || block.top>=r.bottom)return [r];
+            return [{...r,right:Math.min(r.right,block.left)},{...r,left:Math.max(r.left,block.right)},
+              {...r,bottom:Math.min(r.bottom,block.top)},{...r,top:Math.max(r.top,block.bottom)}]
+              .filter(r=>r.right>r.left && r.bottom>r.top);
+          });
         }
       }
-      return rect;
+      return spaces.sort((a,b)=>(b.right-b.left)*(b.bottom-b.top)-(a.right-a.left)*(a.bottom-a.top))[0] || rect;
     },
     maxDistance: () => revealAll ? Math.max(MAX_GAMEPLAY_DISTANCE, wholeMapDistance() * 1.5) : MAX_GAMEPLAY_DISTANCE,
     groundHeight: (x, z) => ground.heightAt(x, z),
@@ -537,8 +543,7 @@ export function createWorldView(renderer, state, { t, onSelect }) {
     get terrain() { return terrain; },
     // Observer control for reproducible village inspection and captures.
     focusOn(point, distance = 1000) {
-      rig.suspendFollow();
-      rig.shot({ x: point.x, z: point.y, y: ground.heightAt(point.x, point.y), distance, yaw: 0, pitch: 0.8 });
+      rig.focusOn(point,distance);
     },
     frame() {
       const now = performance.now();

@@ -1,0 +1,131 @@
+FAIL test/chat_reply_findings.test.js
+  ● does not punish a topic invited by the opener when the player matches it
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "amount": -1,
+    +     "key": "season",
+    +     "kind": "topic",
+    +     "listenerId": "8",
+    +     "score": -1,
+    +   },
+    + ]
+
+      30 |   const before=s.ecs.relationships[n].known[p].goodwill;
+      31 |   const spoken=answer(s,c,[topic("season")],"season_talk",{family:"season_talk",situation:"clear"});
+    > 32 |   expect(c.lastPops.filter(p=>p.amount<0)).toEqual([]);
+         |                                            ^
+      33 |   expect(s.ecs.relationships[n].known[p].goodwill).toBe(before);
+      34 |   expect(spoken.displeasure).toBeUndefined();
+      35 |   expect(s.knowledge[p].people[n].topicTastes?.season).toBeUndefined();
+
+      at test/chat_reply_findings.test.js:32:44
+
+  ● does not punish a topic invited by the opener when the npc matches it
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "amount": -1,
+    +     "key": "season",
+    +     "kind": "topic",
+    +     "listenerId": "8",
+    +     "score": -1,
+    +   },
+    + ]
+
+      30 |   const before=s.ecs.relationships[n].known[p].goodwill;
+      31 |   const spoken=answer(s,c,[topic("season")],"season_talk",{family:"season_talk",situation:"clear"});
+    > 32 |   expect(c.lastPops.filter(p=>p.amount<0)).toEqual([]);
+         |                                            ^
+      33 |   expect(s.ecs.relationships[n].known[p].goodwill).toBe(before);
+      34 |   expect(spoken.displeasure).toBeUndefined();
+      35 |   expect(s.knowledge[p].people[n].topicTastes?.season).toBeUndefined();
+
+      at test/chat_reply_findings.test.js:32:44
+
+  ● volunteers real own news after a open answer
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "own_news"
+    Received: "answer_acknowledged"
+
+      66 |   (s.knowledge[n].events ||= []).push(event.id);
+      67 |   const spoken=answer(s,c,[],purpose,{family:"direct_answer",situation:"fallback_answer_wellbeing"});
+    > 68 |   expect(spoken.family).toBe("own_news");
+         |                         ^
+      69 |   expect(spoken.id).toContain(event.id);
+      70 | });
+      71 |
+
+      at test/chat_reply_findings.test.js:68:25
+
+  ● volunteers real own news after a practical answer
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "own_news"
+    Received: "answer_acknowledged"
+
+      66 |   (s.knowledge[n].events ||= []).push(event.id);
+      67 |   const spoken=answer(s,c,[],purpose,{family:"direct_answer",situation:"fallback_answer_wellbeing"});
+    > 68 |   expect(spoken.family).toBe("own_news");
+         |                         ^
+      69 |   expect(spoken.id).toContain(event.id);
+      70 | });
+      71 |
+
+      at test/chat_reply_findings.test.js:68:25
+
+  ● volunteers real own news after a answer_acknowledged answer
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "own_news"
+    Received: "answer_acknowledged"
+
+      66 |   (s.knowledge[n].events ||= []).push(event.id);
+      67 |   const spoken=answer(s,c,[],purpose,{family:"direct_answer",situation:"fallback_answer_wellbeing"});
+    > 68 |   expect(spoken.family).toBe("own_news");
+         |                         ^
+      69 |   expect(spoken.id).toContain(event.id);
+      70 | });
+      71 |
+
+      at test/chat_reply_findings.test.js:68:25
+
+  ● combines two negative matches into one objection sentence
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 2
+    Received array:  [". ", "."]
+
+       99 |   expect(c.lastPops.filter(p=>p.amount<0)).toHaveLength(2);
+      100 |   expect(spoken.displeasure).toEqual(expect.arrayContaining(["person:"+p,"topic:work"]));
+    > 101 |   expect(spoken.text.match(/[.!?](?:\s|$)/g)).toHaveLength(1);
+          |                                               ^
+      102 | });
+      103 |
+      104 | it("has a real eligible own-news row before the routing check",()=>{
+
+      at Object.<anonymous> (test/chat_reply_findings.test.js:101:47)
+
+Test Suites: 1 failed, 1 total
+Tests:       6 failed, 7 passed, 13 total
+Snapshots:   0 total
+Time:        2.871 s
+Ran all test suites within paths "test/chat_reply_findings.test.js".

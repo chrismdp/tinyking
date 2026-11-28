@@ -1,0 +1,14 @@
+{
+  "pid": 168273,
+  "verifiedCwd": "/home/cp/code/tk-reply-12",
+  "verifiedCommand": [
+    "python3",
+    "scripts/serve-frozen.py",
+    "dist",
+    "--port",
+    "8192"
+  ],
+  "signal": "SIGTERM",
+  "port": 8192,
+  "portClosed": true
+}

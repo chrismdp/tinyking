@@ -1,0 +1,11 @@
+{
+  "command": [
+    "npx",
+    "eslint",
+    "src/game/chat.js",
+    "test/chat_replies.test.js",
+    "test/week_fixes_2.test.js"
+  ],
+  "exitCode": 0,
+  "output": "\n/home/cp/code/tk-reply-12/test/chat_replies.test.js\n  119:36  warning  'c' is assigned a value but never used  no-unused-vars\n\n\u2716 1 problem (0 errors, 1 warning)\n\n"
+}

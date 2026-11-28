@@ -1,0 +1,5 @@
+{
+  "command": "python3 shots/reply-12/run-command.py affected-initial flock -w 7200 /tmp/27agents-gate.lock npx jest --changedSince=f071396 --runInBand --passWithNoTests",
+  "status": "The tool session ended with 143 before the wrapper wrote a receipt. No completed Jest result or stdout was captured. The cause is unknown.",
+  "recovery": "Run an explicit affected list under the shared lock. Do not treat the session status as a Jest child exit code."
+}

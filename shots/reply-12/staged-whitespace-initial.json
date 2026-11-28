@@ -1,0 +1,5 @@
+{
+  "command": "git diff --cached --check",
+  "exitCode": 2,
+  "output": "shots/reply-12-report.md:179: trailing whitespace.\n+  Assets: \nshots/reply-12-report.md:192: trailing whitespace.\n+  WARNING in webpack performance recommendations: \nshots/reply-12/build.log:32: trailing whitespace.\n+  Assets: \nshots/reply-12/build.log:45: trailing whitespace.\n+  WARNING in webpack performance recommendations: \nshots/reply-12/eslint.log:6: new blank line at EOF.\n"
+}

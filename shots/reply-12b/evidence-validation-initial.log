@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/cp/code/tk-reply-12/shots/reply-12b/validate.py", line 10, in <module>
+    assert (report.parent/link).is_file(),link
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ?:\s|$

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "flock",
+    "-w",
+    "7200",
+    "/tmp/27agents-gate.lock",
+    "npx",
+    "jest",
+    "--runInBand",
+    "--runTestsByPath",
+    "test/chat_replies.test.js"
+  ],
+  "exitCode": -15,
+  "output": ""
+}

@@ -1,0 +1,10 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--check",
+    "f071396"
+  ],
+  "exitCode": 0,
+  "output": ""
+}

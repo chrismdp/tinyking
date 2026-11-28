@@ -1,0 +1,6 @@
+
+Test Suites: 11 passed, 11 total
+Tests:       73 passed, 73 total
+Snapshots:   0 total
+Time:        4.48 s
+Ran all test suites matching test/chat_guidance.test.js|test/people_goals.test.js|test/replay_findings.test.js|test/replay2_findings.test.js|test/ask_journal_view.test.js|test/ask_journal.test.js|test/wood_task_estimates.test.js|test/journal_fair.test.js|test/journal_milestones.test.js|test/family_leads.test.js|test/season_polish.test.js.

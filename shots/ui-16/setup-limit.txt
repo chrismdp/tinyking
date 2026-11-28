@@ -1,0 +1,2 @@
+First frozen server was started in a shell background job. The command runner ended that job on shell exit. Browser navigation failed with page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8202/?seed=13. No game started. Restarted the same frozen server as a persistent tool session, PID 187440, and opened a fresh browser. No source or artifact changed.
+Dependency install: node_modules was missing. npm ci exited 0, added 1056 packages in 25s, reported peer/engine/deprecation warnings and 18 moderate vulnerabilities. Manifests unchanged.

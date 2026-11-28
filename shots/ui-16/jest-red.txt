@@ -1,0 +1,86 @@
+FAIL test/chat_guidance.test.js
+  ● offers an available alternative to the intended person, keeping the guidance preference for new neighbours
+
+    TypeError: (0 , _guidance.nearbyChatTarget) is not a function
+
+      102 |   s.ecs.playable[p].known=tiles.map(id=>require("game/hex").Hex().fromPoint(s.ecs.spatial[id]));
+      103 |   s.knowledge={[p]:{people:{[parent]:{conversation:{day:s.days}}}}};
+    > 104 |   expect(nearbyChatTarget(s,p,n)).toBe(sibling);
+          |                          ^
+      105 |   s.ecs.planner[sibling].world.feeling.hungry=true;
+      106 |   expect(nearbyChatTarget(s,p,n)).toBe(parent);
+      107 |   s.ecs.relationships[parent].known[p]={ring:"public",goodwill:-3,base:0};
+
+      at Object.<anonymous> (test/chat_guidance.test.js:104:26)
+
+  ● offers the least visited known alternative when everyone nearby is acquainted
+
+    TypeError: (0 , _guidance.nearbyChatTarget) is not a function
+
+      114 |   s.knowledge={[p]:{people:Object.fromEntries([n,parent,sibling].map(id=>[id,{conversation:{day:s.days}}]))}};
+      115 |   s.chat={pairs:{[p+":"+parent]:{encounters:3},[p+":"+sibling]:{encounters:1}}};
+    > 116 |   expect(nearbyChatTarget(s,p,n)).toBe(sibling);
+          |                          ^
+      117 | });
+      118 |
+      119 | it.each(["unexplored","dead","blocked","slow"])("does not offer an alternative who is %s",reason=>{
+
+      at Object.<anonymous> (test/chat_guidance.test.js:116:26)
+
+  ● does not offer an alternative who is unexplored
+
+    TypeError: (0 , _guidance.nearbyChatTarget) is not a function
+
+      125 |     if(reason=="slow")s.ecs.walkable[tile].speed=.1;
+      126 |   }
+    > 127 |   expect(nearbyChatTarget(s,p,n)).toBeNull();
+          |                          ^
+      128 | });
+      129 |
+
+      at test/chat_guidance.test.js:127:26
+
+  ● does not offer an alternative who is dead
+
+    TypeError: (0 , _guidance.nearbyChatTarget) is not a function
+
+      125 |     if(reason=="slow")s.ecs.walkable[tile].speed=.1;
+      126 |   }
+    > 127 |   expect(nearbyChatTarget(s,p,n)).toBeNull();
+          |                          ^
+      128 | });
+      129 |
+
+      at test/chat_guidance.test.js:127:26
+
+  ● does not offer an alternative who is blocked
+
+    TypeError: (0 , _guidance.nearbyChatTarget) is not a function
+
+      125 |     if(reason=="slow")s.ecs.walkable[tile].speed=.1;
+      126 |   }
+    > 127 |   expect(nearbyChatTarget(s,p,n)).toBeNull();
+          |                          ^
+      128 | });
+      129 |
+
+      at test/chat_guidance.test.js:127:26
+
+  ● does not offer an alternative who is slow
+
+    TypeError: (0 , _guidance.nearbyChatTarget) is not a function
+
+      125 |     if(reason=="slow")s.ecs.walkable[tile].speed=.1;
+      126 |   }
+    > 127 |   expect(nearbyChatTarget(s,p,n)).toBeNull();
+          |                          ^
+      128 | });
+      129 |
+
+      at test/chat_guidance.test.js:127:26
+
+Test Suites: 1 failed, 1 total
+Tests:       6 failed, 13 passed, 19 total
+Snapshots:   0 total
+Time:        3.973 s
+Ran all test suites matching test/chat_guidance.test.js.

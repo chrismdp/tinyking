@@ -1,0 +1,6 @@
+
+/home/cp/code/tk-ui-16/test/chat_guidance.test.js
+  61:25  warning  'p' is assigned a value but never used  no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+

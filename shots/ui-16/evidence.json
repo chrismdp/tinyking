@@ -1,0 +1,3950 @@
+{
+  "url": "http://127.0.0.1:8202/?seed=13",
+  "commands": [
+    {
+      "command": "await page.goto('http://127.0.0.1:8202/?seed=13'); await page.getByText('Start new game',{exact:true}).click(); return 'generating seed 13';",
+      "result": "generating seed 13"
+    },
+    {
+      "command": "return {text:(await page.locator('body').innerText()).slice(0,1700)};",
+      "result": {
+        "text": "A life among people\nTiny King\n\n12 years of world history: year 1\n\n7%"
+      }
+    },
+    {
+      "command": "return {generation:await page.locator('body').innerText()};",
+      "result": {
+        "generation": "A life among people\nTiny King\n\n12 years of world history: year 4\n\n22%"
+      }
+    },
+    {
+      "command": "await page.locator('.character canvas').waitFor({timeout:300000}); await page.waitForFunction(()=>window.tinyking?.renderer && !window.tinyking.generating && window.tinyking.redraws.length===0,null,{timeout:300000}); return {ready:true,seed:await page.evaluate(()=>window.tinyking.travel.seed)};",
+      "result": {
+        "ready": true,
+        "seed": 13
+      }
+    },
+    {
+      "command": "await page.getByRole('button',{name:'Start game',exact:true}).click(); await page.waitForFunction(()=>!window.tinyking.intro.active); await page.evaluate(()=>window.tinyking.ui.actions.set_speed('paused')); return await shot('01-arrival-desktop');",
+      "result": {
+        "frame": "01-arrival-desktop",
+        "day": 0.375,
+        "stop": {
+          "disabled": true,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "opening-guidance": {
+            "x": 505,
+            "y": 104,
+            "width": 430,
+            "height": 59.1875
+          },
+          "camera-actions": {
+            "x": 1226.21875,
+            "y": 100,
+            "width": 189.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 25,
+            "y": 787,
+            "width": 442,
+            "height": 91
+          }
+        }
+      }
+    },
+    {
+      "command": "return await page.evaluate(()=>{const s=window.tinyking,p=s.ui.playerId,at=s.ecs.spatial[p];return {day:s.days,at,people:Object.keys(s.ecs.planner).filter(id=>id!=p&&s.ecs.spatial[id]&&!s.ecs.personable[id]?.dead).map(id=>({id,name:s.ecs.nameable[id]?.nickname,d:Math.round(Math.hypot(s.ecs.spatial[id].x-at.x,s.ecs.spatial[id].y-at.y)),task:s.ecs.planner[id].task,feeling:s.ecs.planner[id].world.feeling})).sort((a,b)=>a.d-b.d).slice(0,15)}});",
+      "result": {
+        "day": 0.375,
+        "at": {
+          "x": 2008,
+          "y": 227.84609690826525,
+          "id": "terrain5_3-person-4145"
+        },
+        "people": [
+          {
+            "id": "w5_3-social-74",
+            "d": 424,
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-76",
+            "d": 424,
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-79",
+            "d": 424,
+            "feeling": {}
+          },
+          {
+            "id": "w6_3-social-89",
+            "d": 424,
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-66",
+            "d": 555,
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-91",
+            "d": 555,
+            "feeling": {}
+          },
+          {
+            "id": "terrain5_3-person-4147",
+            "d": 555,
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-65",
+            "d": 1049,
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-69",
+            "d": 1049,
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-90",
+            "d": 1049,
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-95",
+            "d": 1049,
+            "feeling": {}
+          },
+          {
+            "id": "w6_3-social-107",
+            "d": 1049,
+            "feeling": {}
+          },
+          {
+            "id": "w6_3-social-108",
+            "d": 1049,
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-104",
+            "d": 1049,
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-49",
+            "d": 1147,
+            "feeling": {}
+          }
+        ]
+      }
+    },
+    {
+      "command": "await page.evaluate(()=>window.tinyking.ui.actions.select_entity('w5_3-social-74',false)); await page.locator('.person-window .talk-actions').getByRole('button',{name:'Chat',exact:true}).click(); return await shot('02-stop-available-desktop');",
+      "result": {
+        "frame": "02-stop-available-desktop",
+        "day": 0.375,
+        "stop": {
+          "disabled": false,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "people-sheet person-window": {
+            "x": 392,
+            "y": 23,
+            "width": 366,
+            "height": 752
+          },
+          "camera-actions": {
+            "x": 1226.21875,
+            "y": 100,
+            "width": 189.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 25,
+            "y": 787,
+            "width": 442,
+            "height": 91
+          }
+        }
+      }
+    },
+    {
+      "command": "await page.locator('#status-strip').getByRole('button',{name:'Stop',exact:true}).click(); return await shot('03-stopped-with-panel-open');",
+      "result": {
+        "frame": "03-stopped-with-panel-open",
+        "day": 0.375,
+        "stop": {
+          "disabled": true,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "people-sheet person-window": {
+            "x": 392,
+            "y": 23,
+            "width": 366,
+            "height": 752
+          },
+          "camera-actions": {
+            "x": 1226.21875,
+            "y": 100,
+            "width": 189.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 25,
+            "y": 787,
+            "width": 442,
+            "height": 91
+          }
+        }
+      }
+    },
+    {
+      "command": "await page.setViewportSize({width:390,height:844}); await page.locator('.person-window .talk-actions').getByRole('button',{name:'Chat',exact:true}).click(); await shot('04-stop-available-phone'); await page.locator('#status-strip').getByRole('button',{name:'Stop',exact:true}).click(); await shot('05-stopped-phone'); await page.locator('.person-window .talk-actions').getByRole('button',{name:'Chat',exact:true}).click(); await page.evaluate(()=>window.tinyking.ui.actions.set_speed('normal')); return 'walking to Geoffrey';",
+      "result": "walking to Geoffrey"
+    },
+    {
+      "command": "return await page.evaluate(()=>({day:window.tinyking.days,result:window.tinyking.ui.talkResult,chat:window.tinyking.chat?.active?.npcId,jobs:window.tinyking.ecs.manager[window.tinyking.ui.playerId].jobs.map(j=>({id:j.id,key:j.job.key,target:j.targetId,waiting:j.waiting})),body:document.body.innerText.slice(0,1500)}));",
+      "result": {
+        "day": 0.3881944444444444,
+        "result": {
+          "personId": "w5_3-social-74",
+          "message": "They are walking.",
+          "availability": true
+        },
+        "jobs": [],
+        "body": "This region\n9am, Day 1 Of Spring, Year 1 · Rain\nan unknown person\n\nIdentity and household not yet known\nFarming household\n\n×\n\nThey are walking.\n\nChat\nGive a gift\nOffer help · 0 requests\n\nThey need to trust you before sharing gossip\n\nPatience: 6 / 6 slots free\n\nTOPIC TASTES · DISCOVER THEM IN CONVERSATION\n\nTRAITS YOU KNOW\n\n?\n?\n?\n\nTHEIR STORY\n\nTheir story is not yet known. Talk together to get to know them.\n\nYou have not spoken together yet. Their feelings about you are unknown.\n\nPEOPLE SEEN WITH HIM\n\n?\nOthers not yet known\n\nWHAT YOU'VE HEARD\n\nNo news yet. Ask someone who knows them.\n\nPERSONAL POSSESSIONS\n\nOpen family tree »\n0 names known · the rest show as ?\n◇ World map · M\n◎ You\nEnergy 75 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1"
+      }
+    },
+    {
+      "command": "await page.evaluate(()=>window.tinyking.ui.actions.set_speed('paused')); return await page.evaluate(()=>{const s=window.tinyking,p=s.ui.playerId,at=s.ecs.spatial[p];return {day:s.days,at,people:Object.keys(s.ecs.planner).filter(id=>id!=p&&s.ecs.spatial[id]&&!s.ecs.personable[id]?.dead).map(id=>({id,d:Math.round(Math.hypot(s.ecs.spatial[id].x-at.x,s.ecs.spatial[id].y-at.y)),task:s.ecs.planner[id].task,feeling:s.ecs.planner[id].world.feeling})).sort((a,b)=>a.d-b.d).slice(0,12)}});",
+      "result": {
+        "day": 0.42222222222222205,
+        "at": {
+          "x": 2008,
+          "y": 227.84609690826525,
+          "id": "terrain5_3-person-4145"
+        },
+        "people": [
+          {
+            "id": "w5_3-social-65",
+            "d": 329,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-69",
+            "d": 329,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-90",
+            "d": 329,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-95",
+            "d": 329,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w6_3-social-107",
+            "d": 329,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w6_3-social-108",
+            "d": 329,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-78",
+            "d": 600,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-80",
+            "d": 600,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-96",
+            "d": 600,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-97",
+            "d": 600,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-98",
+            "d": 600,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-91",
+            "d": 607,
+            "task": [
+              "walk_to",
+              "socialDestination"
+            ],
+            "feeling": {}
+          }
+        ]
+      }
+    },
+    {
+      "command": "await page.evaluate(()=>{const s=window.tinyking;s.ui.actions.talk_to('w5_3-social-74','chat',{approachOnly:true});s.ui.actions.set_speed('normal');}); return 'Move closer to Geoffrey via public talk action';",
+      "result": "Move closer to Geoffrey via public talk action"
+    },
+    {
+      "command": "await page.evaluate(()=>window.tinyking.ui.actions.set_speed('paused')); return await page.evaluate(()=>{const s=window.tinyking,p=s.ui.playerId,g=s.ecs.spatial['w5_3-social-74'],H=window.tinykingGeography.Hex,known=new Set(s.ecs.playable[p].known.map(h=>String(H(h))));return {day:s.days,g,at:s.ecs.spatial[p],tiles:Object.keys(s.ecs.walkable).filter(id=>known.has(String(H().fromPoint(s.ecs.spatial[id])))&&!s.ecs.mappable[id]?.buildingPlot).map(id=>({id,point:s.ecs.spatial[id],d:Math.hypot(s.ecs.spatial[id].x-g.x,s.ecs.spatial[id].y-g.y)})).sort((a,b)=>a.d-b.d).slice(0,4),result:s.ui.talkResult}});",
+      "result": {
+        "day": 0.45555555555555527,
+        "g": {
+          "id": "w5_3-social-74",
+          "x": 2399.4106249883457,
+          "y": 1177.46143727412
+        },
+        "at": {
+          "x": 2008,
+          "y": 227.84609690826525,
+          "id": "terrain5_3-person-4145"
+        },
+        "tiles": [
+          {
+            "id": "terrain5_3-789",
+            "point": {
+              "x": 2070,
+              "y": 675.499814951862,
+              "immovable": true,
+              "id": "terrain5_3-789"
+            },
+            "d": 600.3972269586243
+          },
+          {
+            "id": "terrain5_3-832",
+            "point": {
+              "x": 2160,
+              "y": 623.5382907247957,
+              "immovable": true,
+              "id": "terrain5_3-832"
+            },
+            "d": 603.4470147746317
+          },
+          {
+            "id": "terrain5_3-745",
+            "point": {
+              "x": 1980,
+              "y": 727.4613391789284,
+              "immovable": true,
+              "id": "terrain5_3-745"
+            },
+            "d": 615.1466171887779
+          },
+          {
+            "id": "terrain5_3-915",
+            "point": {
+              "x": 2340,
+              "y": 519.6152422706631,
+              "immovable": true,
+              "id": "terrain5_3-915"
+            },
+            "d": 660.5234580558301
+          }
+        ],
+        "result": {
+          "personId": "w5_3-social-74",
+          "message": "They are walking.",
+          "availability": true
+        }
+      }
+    },
+    {
+      "command": "await page.evaluate(()=>{const s=window.tinyking;s.ui.actions.choose_job(s.ui.playerId,{key:'move_to_here'},'terrain5_3-789');s.ui.actions.set_speed('normal')}); await page.waitForFunction(()=>window.tinyking.ecs.manager[window.tinyking.ui.playerId].jobs.length==0,null,{timeout:60000}); await page.evaluate(()=>window.tinyking.ui.actions.set_speed('paused')); return await shot('06-walked-towards-village');",
+      "result": {
+        "frame": "06-walked-towards-village",
+        "day": 0.48680555555555516,
+        "stop": {
+          "disabled": true,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "people-sheet person-window": {
+            "x": 0,
+            "y": 202,
+            "width": 390,
+            "height": 413
+          },
+          "camera-actions": {
+            "x": 200.21875,
+            "y": 99,
+            "width": 177.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91
+          }
+        }
+      }
+    },
+    {
+      "command": "return await page.evaluate(()=>{const s=window.tinyking,p=s.ui.playerId,at=s.ecs.spatial[p],H=window.tinykingGeography.Hex,known=new Set(s.ecs.playable[p].known.map(h=>String(H(h))));return {day:s.days,people:Object.keys(s.ecs.planner).filter(id=>id!=p&&s.ecs.spatial[id]&&known.has(String(H().fromPoint(s.ecs.spatial[id])))&&!s.ecs.personable[id]?.dead).map(id=>({id,d:Math.round(Math.hypot(s.ecs.spatial[id].x-at.x,s.ecs.spatial[id].y-at.y)),task:s.ecs.planner[id].task,feeling:s.ecs.planner[id].world.feeling})).sort((a,b)=>a.d-b.d).slice(0,15),text:document.querySelector('.talk-result')?.innerText}});",
+      "result": {
+        "day": 0.48680555555555516,
+        "people": [
+          {
+            "id": "w5_3-social-74",
+            "d": 54,
+            "task": [
+              "walk_to",
+              "container_with_space"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-76",
+            "d": 54,
+            "task": [
+              "walk_to",
+              "container_with_space"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-79",
+            "d": 54,
+            "task": [
+              "walk_to",
+              "container_with_space"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w6_3-social-89",
+            "d": 54,
+            "task": [
+              "walk_to",
+              "container_with_space"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "terrain5_3-person-4147",
+            "d": 161,
+            "task": [
+              "walk_to",
+              "meet"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-66",
+            "d": 179,
+            "task": null,
+            "feeling": {}
+          }
+        ]
+      }
+    },
+    {
+      "command": "await page.locator('.person-window .talk-actions').getByRole('button',{name:'Chat',exact:true}).click(); await page.evaluate(()=>window.tinyking.ui.actions.set_speed('normal')); await page.waitForFunction(()=>!!window.tinyking.chat?.active||!!window.tinyking.ui.talkResult,null,{timeout:30000}); return await shot('07-geoffrey-chat-or-refusal');",
+      "result": {
+        "frame": "07-geoffrey-chat-or-refusal",
+        "day": 0.4874999999999996,
+        "stop": {
+          "disabled": true,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "people-sheet person-window": {
+            "x": 0,
+            "y": 202,
+            "width": 390,
+            "height": 413
+          },
+          "camera-actions": {
+            "x": 200.21875,
+            "y": 99,
+            "width": 177.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91
+          }
+        }
+      }
+    },
+    {
+      "command": "await page.evaluate(()=>window.tinyking.ui.actions.set_speed('paused')); await shot('08-refusal-with-nearby-chat'); return await page.evaluate(()=>({text:document.querySelector('.talk-result')?.innerText,day:window.tinyking.days}));",
+      "result": {
+        "text": "They are walking.",
+        "day": 0.5194444444444439
+      }
+    },
+    {
+      "command": "return await page.evaluate(()=>{const s=window.tinyking,H=window.tinykingGeography.Hex,p=s.ui.playerId,at=s.ecs.spatial[p],known=new Set(s.ecs.playable[p].known.map(h=>String(H(h))));return {day:s.days,at,people:Object.keys(s.ecs.planner).filter(id=>id!=p&&s.ecs.spatial[id]&&known.has(String(H().fromPoint(s.ecs.spatial[id])))).map(id=>({id,name:s.ecs.nameable[id],point:s.ecs.spatial[id],d:Math.round(Math.hypot(s.ecs.spatial[id].x-at.x,s.ecs.spatial[id].y-at.y)),task:s.ecs.planner[id].task,feeling:s.ecs.planner[id].world.feeling})).sort((a,b)=>a.d-b.d).slice(0,10)}});",
+      "result": {
+        "day": 0.5194444444444439,
+        "at": {
+          "x": 2065.969904734361,
+          "y": 673.1698937979999,
+          "id": "terrain5_3-person-4145"
+        },
+        "people": [
+          {
+            "id": "w5_3-social-74",
+            "name": {
+              "type": "person",
+              "male": true,
+              "familySeed": 2058426777,
+              "seed": 2871172627,
+              "id": "w5_3-social-74"
+            },
+            "point": {
+              "id": "w5_3-social-74",
+              "x": 2073,
+              "y": 649.5190528383289
+            },
+            "d": 25,
+            "task": [
+              "walk_to",
+              "container_with_space"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-61",
+            "name": {
+              "type": "person",
+              "male": true,
+              "familySeed": 3307863350,
+              "seed": 1193193059,
+              "id": "w5_3-social-61"
+            },
+            "point": {
+              "id": "w5_3-social-61",
+              "x": 2070.03080354727,
+              "y": 728.1549321949476
+            },
+            "d": 55,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-79",
+            "name": {
+              "type": "person",
+              "male": true,
+              "familySeed": 2058426777,
+              "seed": 2507514324,
+              "id": "w5_3-social-79"
+            },
+            "point": {
+              "id": "w5_3-social-79",
+              "x": 2010.8180343363392,
+              "y": 623.7066744118041
+            },
+            "d": 74,
+            "task": [
+              "walk_to",
+              "meet"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w6_3-social-89",
+            "name": {
+              "type": "person",
+              "male": false,
+              "familySeed": 2633977028,
+              "seed": 1974439044,
+              "firstName": "Joan",
+              "id": "w6_3-social-89"
+            },
+            "point": {
+              "id": "w6_3-social-89",
+              "x": 2010.8180343363392,
+              "y": 623.7066744118041
+            },
+            "d": 74,
+            "task": [
+              "walk_to",
+              "meet"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-65",
+            "name": {
+              "type": "person",
+              "male": true,
+              "familySeed": 1133633200,
+              "seed": 211133276,
+              "firstName": "Adam",
+              "id": "w5_3-social-65"
+            },
+            "point": {
+              "id": "w5_3-social-65",
+              "x": 1980,
+              "y": 571.5767664977294
+            },
+            "d": 133,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-69",
+            "name": {
+              "type": "person",
+              "male": false,
+              "familySeed": 1834638987,
+              "seed": 3447945017,
+              "id": "w5_3-social-69"
+            },
+            "point": {
+              "id": "w5_3-social-69",
+              "x": 1980,
+              "y": 571.5767664977294
+            },
+            "d": 133,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-90",
+            "name": {
+              "type": "person",
+              "male": true,
+              "familySeed": 1133633200,
+              "seed": 2347215030,
+              "id": "w5_3-social-90"
+            },
+            "point": {
+              "id": "w5_3-social-90",
+              "x": 1980,
+              "y": 571.5767664977294
+            },
+            "d": 133,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w5_3-social-95",
+            "name": {
+              "type": "person",
+              "male": false,
+              "familySeed": 1133633200,
+              "seed": 3391474401,
+              "id": "w5_3-social-95"
+            },
+            "point": {
+              "id": "w5_3-social-95",
+              "x": 1980,
+              "y": 571.5767664977294
+            },
+            "d": 133,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w6_3-social-107",
+            "name": {
+              "type": "person",
+              "male": true,
+              "familySeed": 2633977028,
+              "seed": 3761495340,
+              "id": "w6_3-social-107"
+            },
+            "point": {
+              "id": "w6_3-social-107",
+              "x": 1980,
+              "y": 571.5767664977294
+            },
+            "d": 133,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          },
+          {
+            "id": "w6_3-social-108",
+            "name": {
+              "type": "person",
+              "male": true,
+              "familySeed": 2492726210,
+              "seed": 3419301295,
+              "id": "w6_3-social-108"
+            },
+            "point": {
+              "id": "w6_3-social-108",
+              "x": 1980,
+              "y": 571.5767664977294
+            },
+            "d": 133,
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ],
+            "feeling": {}
+          }
+        ]
+      }
+    },
+    {
+      "command": "await page.evaluate(()=>window.tinyking.ui.actions.set_speed('normal')); await page.locator('.talk-result button').waitFor({timeout:60000}); await page.evaluate(()=>window.tinyking.ui.actions.set_speed('paused')); await shot('09-nearby-action-in-refusal-phone'); return await page.locator('.talk-result').innerText();",
+      "result": "They are walking.\n\nChat with nearby neighbour"
+    },
+    {
+      "command": "await page.locator('.talk-result button').click(); await page.evaluate(()=>{if(!window.tinyking.chat?.active)window.tinyking.ui.actions.set_speed('normal')}); await page.waitForFunction(()=>!!window.tinyking.chat?.active||(!window.tinyking.ecs.manager[window.tinyking.ui.playerId].jobs.some(j=>j.job.key=='chat')&&!!window.tinyking.ui.talkResult),null,{timeout:60000}); await shot('10-nearby-conversation'); return await page.evaluate(()=>({chat:window.tinyking.chat?.active?.npcId,result:window.tinyking.ui.talkResult,returnTo:window.tinyking.ui.returnToPerson,day:window.tinyking.days,text:document.querySelector('.chat-panel')?.innerText.slice(0,1600)}));",
+      "result": {
+        "chat": "w5_3-social-79",
+        "returnTo": {
+          "actorId": "terrain5_3-person-4145",
+          "personId": "w5_3-social-74"
+        },
+        "day": 0.524305555555555,
+        "text": "A\nWorld paused\nAndrew Jobari\nMiddle-aged · Reedbrook\nRegard\n0\nANDREW JOBARI\nI'm Andrew. Not much to tell. Another spring wearing on.\nWhat you know:\nnothing yet\nAndrew adds\nSeason\nA\nAndrew\nThe row · match two of the same to clear them\n6 of 6 slots free\nOther subjects\nKnown tastes and spoken lines\nEnd chat\n0 occupied · 0 resting · 6 patience slots"
+      }
+    },
+    {
+      "command": "return await page.evaluate(()=>({day:window.tinyking.days,chat:window.tinyking.chat?.active?.npcId,body:document.querySelector('.chat-panel')?.innerText.slice(0,2300)}));",
+      "result": {
+        "day": 0.524305555555555,
+        "chat": "w5_3-social-79",
+        "body": "A\nWorld paused\nAndrew Jobari\nMiddle-aged · Reedbrook\nRegard\n0\nANDREW JOBARI\nI'm Andrew. Not much to tell. Another spring wearing on.\nWhat you know:\nnothing yet\nIcons spoken appear here, then drop into the row.\nThe row · match two of the same to clear them\n4 of 6 slots free\nSeason\nA\nAndrew\nDo you know my uncle, Hugh Seesi?\nFamily\n?\n1 icon · 0 matches\nIt's coming down.\nSeason\n◆\nMatches row\n?\n1 icon · 1 match\nWhat's the country like hereabouts?\nSeason\n◆\nMatches row\n?\n1 icon · 1 match\nI've nothing on just now. Anyone need help?\nHelp\n?\n⚠ Risk: Introduce yourself first · rebuff and lost regard\n1 icon · 0 matches\nOther subjects\nKnown tastes and spoken lines\nEnd chat\n2 occupied · 0 resting · 6 patience slots"
+      }
+    },
+    {
+      "command": "await page.getByRole('button',{name:'Do you know my uncle, Hugh Seesi?',exact:true}).click(); await page.waitForTimeout(6500); await shot('11-spoken-family-directions'); return await page.locator('.chat-panel').innerText();",
+      "result": "A\nWorld paused\nAndrew Jobari\nMiddle-aged · Reedbrook\nRegard\n-2\nANDREW JOBARI\nI know Hugh Seesi. The household lives in Reedbrook, at Hugh Seesi’s door (Family cottage), to the south. I would rather not talk about family just now.\nWhat you know:\nFamily\n✕\nIcons spoken appear here, then drop into the row.\nThe row · match two of the same to clear them\n4 of 6 slots free\nSeason\nA\nAndrew\nFamily matched · Andrew’s regard -2\nRain. Well, it would.\nSeason\n◆\nMatches row\n?\n1 icon · 1 match\nWhat's the country like hereabouts?\nSeason\n◆\nMatches row\n?\n1 icon · 1 match\nWho could use a hand round here?\nHelp\n?\n⚠ Risk: Introduce yourself first · rebuff and lost regard\n1 icon · 0 matches\nMy name's William Clebasi.\nY\nYou\n?\n1 icon · 0 matches\nOther subjects\nKnown tastes and spoken lines\nEnd chat\n2 occupied · 0 resting · 6 patience slots"
+    },
+    {
+      "command": "await page.getByRole('button',{name:'End chat',exact:true}).click(); await page.evaluate(()=>window.tinyking.ui.actions.set_speed('paused')); await shot('12-return-link-after-nearby-chat'); await page.locator('.return-to-person').click(); await shot('13-returned-to-intended-person'); await page.locator('.person-window .talk-actions').getByRole('button',{name:'Chat',exact:true}).click(); return await page.evaluate(()=>({day:window.tinyking.days,text:document.querySelector('.talk-result')?.innerText,known:window.tinyking.knowledge[window.tinyking.ui.playerId].people,body:document.body.innerText.slice(0,1000)}));",
+      "result": {
+        "day": 0.5256944444444439,
+        "known": {
+          "terrain5_3-backstory-4146": {
+            "traits": []
+          },
+          "w5_3-social-66": {
+            "traits": [],
+            "nameOnly": true
+          },
+          "w5_3-social-69": {
+            "traits": [],
+            "nameOnly": true
+          },
+          "terrain5_3-person-4147": {
+            "traits": [],
+            "nameOnly": true
+          },
+          "w5_3-social-79": {
+            "traits": [],
+            "conversation": {
+              "day": 0.524305555555555,
+              "position": {
+                "x": 2065.969904734361,
+                "y": 673.1698937979999
+              },
+              "otherPosition": {
+                "x": 2066.569219381653,
+                "y": 673.5190528383289
+              }
+            },
+            "topicTastes": {
+              "family": -2
+            }
+          }
+        },
+        "body": "This region\n12pm, Day 1 Of Spring, Year 1 · Rain\nan unknown person\n\nIdentity and household not yet known\nFarming household\n\n×\nChat\nGive a gift\nOffer help · 0 requests\n\nThey need to trust you before sharing gossip\n\nPatience: 6 / 6 slots free\n\nTOPIC TASTES · DISCOVER THEM IN CONVERSATION\n\nTRAITS YOU KNOW\n\n?\n?\n?\n\nTHEIR STORY\n\nTheir story is not yet known. Talk together to get to know them.\n\nYou have not spoken together yet. Their feelings about you are unknown.\n\nPEOPLE SEEN WITH HIM\n\n?\nOthers not yet known\n\nWHAT YOU'VE HEARD\n\nNo news yet. Ask someone who knows them.\n\nPERSONAL POSSESSIONS\n\nOpen family tree »\n0 names known · the rest show as ?\n◇ World map · M\n◎ You\nEnergy 74 / 100\nChat\nStop\nRest\nJournal · J\nVillage news 1"
+      }
+    },
+    {
+      "command": "await page.locator('.person-window .sheet-close').click(); await page.getByRole('button',{name:'Journal · J',exact:true}).click(); await shot('14-family-lead-journal-phone'); await page.getByRole('button',{name:'Show Hugh Seesi’s door',exact:true}).click(); await page.waitForTimeout(3500); return await shot('15-door-framed-with-place-panel-phone');",
+      "result": {
+        "frame": "15-door-framed-with-place-panel-phone",
+        "day": 0.5256944444444439,
+        "stop": {
+          "disabled": false,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "camera-actions": {
+            "x": 200.21875,
+            "y": 99,
+            "width": 177.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91
+          },
+          "popper": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 355
+          }
+        }
+      }
+    },
+    {
+      "command": "await page.locator('.popper').getByRole('button',{name:'Close menu',exact:true}).click(); await page.waitForTimeout(3500); return await shot('16-door-clear-of-notices-phone');",
+      "result": {
+        "frame": "16-door-clear-of-notices-phone",
+        "day": 0.5256944444444439,
+        "stop": {
+          "disabled": false,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "opening-guidance": {
+            "x": 10,
+            "y": 155,
+            "width": 368,
+            "height": 59.1875
+          },
+          "camera-actions": {
+            "x": 200.21875,
+            "y": 99,
+            "width": 177.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91
+          }
+        }
+      }
+    },
+    {
+      "command": "await page.locator('#status-strip').getByRole('button',{name:'Stop',exact:true}).click(); return await shot('17-door-after-close-paused');",
+      "result": {
+        "frame": "17-door-after-close-paused",
+        "day": 0.5256944444444439,
+        "stop": {
+          "disabled": true,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "opening-guidance": {
+            "x": 10,
+            "y": 155,
+            "width": 368,
+            "height": 60
+          },
+          "camera-actions": {
+            "x": 200.21875,
+            "y": 99,
+            "width": 177.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91
+          }
+        }
+      }
+    },
+    {
+      "command": "return await page.evaluate(()=>({actions:Object.keys(window.tinyking.ui.actions).filter(k=>/save|menu|load/.test(k)),day:window.tinyking.days,save:window.tinyking.persistence}));",
+      "result": {
+        "actions": [],
+        "day": 0.5256944444444439,
+        "save": {
+          "ready": true,
+          "hasSave": true,
+          "error": null,
+          "lastSave": {
+            "milliseconds": 1350,
+            "bytes": null,
+            "hexBytes": 1473304,
+            "manifestEncoding": "structuredClone",
+            "hexRecords": {
+              "6,3": "hex:mx0z15hv:1:6,3",
+              "5,2": "hex:mx0z15mc:2:5,2",
+              "6,2": "hex:mx0z15tj:3:6,2",
+              "5,3": "hex:mx0z161k:4:5,3"
+            },
+            "hexWrites": 4,
+            "trace": {
+              "received": 1795904264589.1,
+              "decoded": 1795904267441.9001,
+              "workStarted": 1795904267442,
+              "hexes": [
+                {
+                  "key": "6,3",
+                  "jsonStarted": 1795904267442.1,
+                  "jsonDone": 1795904267518,
+                  "hashDone": 1795904267539,
+                  "readDone": 1795904267539.1,
+                  "gzipDone": 1795904267613.5
+                },
+                {
+                  "key": "5,2",
+                  "jsonStarted": 1795904267613.6,
+                  "jsonDone": 1795904267673.9001,
+                  "hashDone": 1795904267701,
+                  "readDone": 1795904267701,
+                  "gzipDone": 1795904267798.6
+                },
+                {
+                  "key": "6,2",
+                  "jsonStarted": 1795904267798.7002,
+                  "jsonDone": 1795904267926.7002,
+                  "hashDone": 1795904267959.4001,
+                  "readDone": 1795904267959.5,
+                  "gzipDone": 1795904268042.6
+                },
+                {
+                  "key": "5,3",
+                  "jsonStarted": 1795904268042.6,
+                  "jsonDone": 1795904268218.1,
+                  "hashDone": 1795904268248.2002,
+                  "readDone": 1795904268248.3,
+                  "gzipDone": 1795904268343.7002
+                }
+              ],
+              "encoded": 1795904268343.8,
+              "putStarted": 1795904268343.8,
+              "putReturned": 1795904268604.7002,
+              "transactionDone": 1795904268792,
+              "ackPosted": 1795904268792,
+              "postStarted": 1795904263998.2,
+              "postReturned": 1795904264357.4001,
+              "acknowledged": 1795904268807.8,
+              "packetStarted": 1795904263976.5,
+              "packetBuilt": 1795904263998.1
+            },
+            "snapshotMilliseconds": 381.1000000014901,
+            "totalMilliseconds": 4831.79999999702,
+            "day": 0.4131944444444443
+          }
+        }
+      }
+    },
+    {
+      "command": "await page.locator('#status-strip').getByRole('button',{name:'Rest',exact:true}).click(); await page.evaluate(()=>window.tinyking.ui.actions.set_speed('normal')); return {resting:true};",
+      "result": {
+        "resting": true
+      }
+    },
+    {
+      "command": "return await page.evaluate(()=>({day:window.tinyking.days,task:window.tinyking.ecs.planner[window.tinyking.ui.playerId].task,saveDay:window.tinyking.persistence.lastSave?.day,dayMessage:window.tinyking.ui.dayMessage}));",
+      "result": {
+        "day": 0.5736111111111104,
+        "task": [
+          "sleep"
+        ],
+        "saveDay": 0.4131944444444443
+      }
+    },
+    {
+      "command": "return await page.evaluate(()=>({day:window.tinyking.days,sleep:window.tinyking.nightSleep,task:window.tinyking.ecs.planner[window.tinyking.ui.playerId].task,saveDay:window.tinyking.persistence.lastSave?.day}));",
+      "result": {
+        "day": 0.6416666666666657,
+        "task": [
+          "sleep"
+        ],
+        "saveDay": 0.4131944444444443
+      }
+    },
+    {
+      "command": "await page.waitForFunction(()=>window.tinyking.days>=1.25,null,{timeout:60000}); await page.evaluate(()=>window.tinyking.ui.actions.set_speed('paused')); await shot('18-natural-morning-before-reload'); return await page.evaluate(()=>({day:window.tinyking.days,saveDay:window.tinyking.persistence.lastSave?.day,message:window.tinyking.ui.dayMessage}));",
+      "result": {
+        "day": 1.2500000000000369,
+        "saveDay": 0.4131944444444443,
+        "message": "Morning. The village stirs in the first light. You slept rough. Energy 100."
+      }
+    },
+    {
+      "command": "return await page.evaluate(()=>({day:window.tinyking.days,sleep:window.tinyking.nightSleep,task:window.tinyking.ecs.planner[window.tinyking.ui.playerId].task,saveDay:window.tinyking.persistence.lastSave?.day}));",
+      "result": {
+        "day": 1.2500000000000369,
+        "task": null,
+        "saveDay": 0.4131944444444443
+      }
+    },
+    {
+      "command": "await page.waitForFunction(()=>window.tinyking.persistence.lastSave?.day>=1,null,{timeout:30000}); return await page.evaluate(()=>({day:window.tinyking.days,saved:window.tinyking.persistence.lastSave.day}));",
+      "result": {
+        "day": 1.2500000000000369,
+        "saved": 1.0006944444444423
+      }
+    },
+    {
+      "command": "await page.reload(); await page.getByRole('button',{name:'Continue',exact:true}).click(); await page.waitForFunction(()=>window.tinyking?.renderer&&!window.tinyking.generating&&!window.tinyking.ui.show.main_menu,null,{timeout:60000}); return await page.evaluate(()=>({day:window.tinyking.days,seed:window.tinyking.travel.seed,actor:window.tinyking.ui.playerId,scripts:[...document.scripts].map(e=>e.src),message:window.tinyking.ui.dayMessage}));",
+      "result": {
+        "day": 1.2500000000000369,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "scripts": [
+          "http://127.0.0.1:8202/runtime.42ef496b93112205a055.js",
+          "http://127.0.0.1:8202/vendors.735462fcf6f21438b365.js",
+          "http://127.0.0.1:8202/app.e0051474b1fc6bc2ec02.js"
+        ],
+        "message": "Morning. The village stirs in the first light. You slept rough. Energy 100."
+      }
+    },
+    {
+      "command": "await page.waitForFunction(()=>!window.tinyking.nightSleep,null,{timeout:30000}); await page.evaluate(()=>window.tinyking.ui.actions.set_speed('paused')); await page.getByRole('button',{name:'Journal · J',exact:true}).click(); await page.getByRole('button',{name:'Show Hugh Seesi’s door',exact:true}).click(); await page.waitForTimeout(3500); return await shot('19-final-door-framed-with-place-panel-phone');",
+      "result": {
+        "frame": "19-final-door-framed-with-place-panel-phone",
+        "day": 1.251388888888926,
+        "stop": {
+          "disabled": true,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "camera-actions": {
+            "x": 200.21875,
+            "y": 99,
+            "width": 177.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91
+          },
+          "popper": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 236.3125
+          }
+        }
+      }
+    },
+    {
+      "command": "return {body:await page.locator('body').innerText()};",
+      "result": {
+        "body": "This region\n6am, Day 2 Of Spring, Year 1 · Rain\n◇ World map · M\n◎ You\nEnergy 100 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1\nFamily Cottage\n\nReedbrook · 3 homes · 19 plots and access tiles\n\nBuilt Spring, year 1 · Original building\n\nResidents, productive work and food reserves: 0 seasons towards the next addition.\n\nNext addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.\n\nRooms:\na rough floor space for up to 8 adultsOccupied by:an unknown person, an unknown person, an unknown person\na storage container for up to 180 items. Contents: grain: 8, wood: 14\nControlled by: an unknown person"
+      }
+    },
+    {
+      "command": "await page.locator('.popper').getByRole('button',{name:'Close menu',exact:true}).click(); await page.waitForTimeout(3500); return await shot('20-final-door-clear-of-morning-notices-phone');",
+      "result": {
+        "frame": "20-final-door-clear-of-morning-notices-phone",
+        "day": 1.251388888888926,
+        "stop": {
+          "disabled": true,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "morning-line": {
+            "x": 10,
+            "y": 155,
+            "width": 368,
+            "height": 62
+          },
+          "opening-guidance": {
+            "x": 10,
+            "y": 225,
+            "width": 368,
+            "height": 60
+          },
+          "camera-actions": {
+            "x": 200.21875,
+            "y": 99,
+            "width": 177.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91
+          }
+        }
+      }
+    },
+    {
+      "command": "await page.setViewportSize({width:1280,height:720}); await page.getByRole('button',{name:'Journal · J',exact:true}).click(); await page.getByRole('button',{name:'Show Hugh Seesi’s door',exact:true}).click(); await page.waitForTimeout(3500); return await shot('21-final-door-framed-desktop');",
+      "result": {
+        "frame": "21-final-door-framed-desktop",
+        "day": 1.251388888888926,
+        "stop": {
+          "disabled": true,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "morning-line": {
+            "x": 425,
+            "y": 104,
+            "width": 430,
+            "height": 62
+          },
+          "opening-guidance": {
+            "x": 425,
+            "y": 174,
+            "width": 430,
+            "height": 60
+          },
+          "camera-actions": {
+            "x": 1066.21875,
+            "y": 100,
+            "width": 189.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 25,
+            "y": 607,
+            "width": 442,
+            "height": 91
+          },
+          "popper": {
+            "x": 625,
+            "y": 267,
+            "width": 380,
+            "height": 443
+          }
+        }
+      }
+    },
+    {
+      "command": "await page.setViewportSize({width:390,height:844}); await page.waitForTimeout(5000); return await shot('22-final-door-and-place-panel-phone-settled');",
+      "result": {
+        "frame": "22-final-door-and-place-panel-phone-settled",
+        "day": 1.251388888888926,
+        "stop": {
+          "disabled": true,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "camera-actions": {
+            "x": 200.21875,
+            "y": 99,
+            "width": 177.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91
+          },
+          "popper": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 236.3125
+          }
+        }
+      }
+    },
+    {
+      "command": "await page.locator('.popper').getByRole('button',{name:'Close menu',exact:true}).click(); await page.evaluate(()=>window.tinyking.ui.actions.select_entity('w5_3-social-74',false)); await page.locator('.person-window .talk-actions').getByRole('button',{name:'Chat',exact:true}).click(); return await shot('23-final-person-chat-phone');",
+      "result": {
+        "frame": "23-final-person-chat-phone",
+        "day": 1.251388888888926,
+        "stop": {
+          "disabled": true,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "people-sheet person-window": {
+            "x": 0,
+            "y": 202,
+            "width": 390,
+            "height": 413
+          },
+          "camera-actions": {
+            "x": 200.21875,
+            "y": 99,
+            "width": 177.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91
+          }
+        }
+      }
+    },
+    {
+      "command": "await page.locator('.person-window .sheet-close').click(); await page.getByRole('button',{name:'Journal · J',exact:true}).click(); await page.getByRole('button',{name:'Show Hugh Seesi’s door',exact:true}).click(); await page.waitForTimeout(3500); return await page.evaluate(()=>{const e=document.elementFromPoint(195,510);return {hit:e?.outerHTML.slice(0,1000),stack:document.elementsFromPoint(195,510).map(e=>({tag:e.tagName,id:e.id,cls:e.className,rect:e.getBoundingClientRect().toJSON(),background:getComputedStyle(e).backgroundColor})),canvas:[...document.querySelectorAll('canvas')].map(e=>({rect:e.getBoundingClientRect().toJSON(),parent:e.parentElement.outerHTML.slice(0,300)}))}});",
+      "result": {
+        "hit": "<canvas data-engine=\"three.js r186\" width=\"390\" height=\"844\" style=\"display: block; width: 390px; height: 844px; touch-action: none;\"></canvas>",
+        "stack": [
+          {
+            "tag": "CANVAS",
+            "id": "",
+            "cls": "",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 844,
+              "top": 0,
+              "right": 390,
+              "bottom": 844,
+              "left": 0
+            },
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "id": "world",
+            "cls": "",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 844,
+              "top": 0,
+              "right": 390,
+              "bottom": 844,
+              "left": 0
+            },
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "id": "game",
+            "cls": "",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 844,
+              "top": 0,
+              "right": 390,
+              "bottom": 844,
+              "left": 0
+            },
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "id": "root",
+            "cls": "",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 844,
+              "top": 0,
+              "right": 390,
+              "bottom": 844,
+              "left": 0
+            },
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "cls": "",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 844,
+              "top": 0,
+              "right": 390,
+              "bottom": 844,
+              "left": 0
+            },
+            "background": "rgb(0, 0, 0)"
+          },
+          {
+            "tag": "HTML",
+            "id": "",
+            "cls": "",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 844,
+              "top": 0,
+              "right": 390,
+              "bottom": 844,
+              "left": 0
+            },
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "canvas": [
+          {
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 844,
+              "top": 0,
+              "right": 390,
+              "bottom": 844,
+              "left": 0
+            },
+            "parent": "<div id=\"world\"><canvas data-engine=\"three.js r186\" width=\"390\" height=\"844\" style=\"display: block; width: 390px; height: 844px; touch-action: none;\"></canvas></div>"
+          }
+        ]
+      }
+    },
+    {
+      "command": "return await page.evaluate(()=>[...document.querySelectorAll('*')].map(e=>({e,r:e.getBoundingClientRect(),s:getComputedStyle(e)})).filter(({r})=>r.left<=195&&r.right>=195&&r.top<=510&&r.bottom>=510).map(({e,r,s})=>({tag:e.tagName,id:e.id,cls:typeof e.className=='string'?e.className:'',rect:r.toJSON(),bg:s.backgroundColor,opacity:s.opacity,overflow:s.overflow,filter:s.filter,z:s.zIndex})));",
+      "result": [
+        {
+          "tag": "HTML",
+          "id": "",
+          "cls": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "top": 0,
+            "right": 390,
+            "bottom": 844,
+            "left": 0
+          },
+          "bg": "rgba(0, 0, 0, 0)",
+          "opacity": "1",
+          "overflow": "visible",
+          "filter": "none",
+          "z": "auto"
+        },
+        {
+          "tag": "BODY",
+          "id": "",
+          "cls": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "top": 0,
+            "right": 390,
+            "bottom": 844,
+            "left": 0
+          },
+          "bg": "rgb(0, 0, 0)",
+          "opacity": "1",
+          "overflow": "hidden",
+          "filter": "none",
+          "z": "auto"
+        },
+        {
+          "tag": "DIV",
+          "id": "root",
+          "cls": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "top": 0,
+            "right": 390,
+            "bottom": 844,
+            "left": 0
+          },
+          "bg": "rgba(0, 0, 0, 0)",
+          "opacity": "1",
+          "overflow": "visible",
+          "filter": "none",
+          "z": "auto"
+        },
+        {
+          "tag": "DIV",
+          "id": "game",
+          "cls": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "top": 0,
+            "right": 390,
+            "bottom": 844,
+            "left": 0
+          },
+          "bg": "rgba(0, 0, 0, 0)",
+          "opacity": "1",
+          "overflow": "visible",
+          "filter": "none",
+          "z": "auto"
+        },
+        {
+          "tag": "DIV",
+          "id": "world",
+          "cls": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "top": 0,
+            "right": 390,
+            "bottom": 844,
+            "left": 0
+          },
+          "bg": "rgba(0, 0, 0, 0)",
+          "opacity": "1",
+          "overflow": "visible",
+          "filter": "none",
+          "z": "auto"
+        },
+        {
+          "tag": "CANVAS",
+          "id": "",
+          "cls": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "top": 0,
+            "right": 390,
+            "bottom": 844,
+            "left": 0
+          },
+          "bg": "rgba(0, 0, 0, 0)",
+          "opacity": "1",
+          "overflow": "clip",
+          "filter": "none",
+          "z": "-1"
+        },
+        {
+          "tag": "DIV",
+          "id": "ui",
+          "cls": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "top": 0,
+            "right": 390,
+            "bottom": 844,
+            "left": 0
+          },
+          "bg": "rgba(0, 0, 0, 0)",
+          "opacity": "1",
+          "overflow": "visible",
+          "filter": "none",
+          "z": "auto"
+        },
+        {
+          "tag": "DIV",
+          "id": "sleep-fade",
+          "cls": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "top": 0,
+            "right": 390,
+            "bottom": 844,
+            "left": 0
+          },
+          "bg": "rgb(8, 13, 21)",
+          "opacity": "0",
+          "overflow": "visible",
+          "filter": "none",
+          "z": "7"
+        },
+        {
+          "tag": "DIV",
+          "id": "main-menu",
+          "cls": "hiding",
+          "rect": {
+            "x": 15,
+            "y": 40,
+            "width": 360,
+            "height": 754,
+            "top": 40,
+            "right": 375,
+            "bottom": 794,
+            "left": 15
+          },
+          "bg": "rgba(0, 0, 0, 0)",
+          "opacity": "0",
+          "overflow": "auto",
+          "filter": "none",
+          "z": "auto"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "cls": "",
+          "rect": {
+            "x": 25,
+            "y": 168,
+            "width": 340,
+            "height": 427,
+            "top": 168,
+            "right": 365,
+            "bottom": 595,
+            "left": 25
+          },
+          "bg": "rgba(0, 0, 0, 0)",
+          "opacity": "1",
+          "overflow": "visible",
+          "filter": "none",
+          "z": "auto"
+        },
+        {
+          "tag": "UL",
+          "id": "",
+          "cls": "",
+          "rect": {
+            "x": 25,
+            "y": 394,
+            "width": 340,
+            "height": 154,
+            "top": 394,
+            "right": 365,
+            "bottom": 548,
+            "left": 25
+          },
+          "bg": "rgba(0, 0, 0, 0)",
+          "opacity": "1",
+          "overflow": "visible",
+          "filter": "none",
+          "z": "auto"
+        },
+        {
+          "tag": "LI",
+          "id": "",
+          "cls": "",
+          "rect": {
+            "x": 25,
+            "y": 504,
+            "width": 340,
+            "height": 44,
+            "top": 504,
+            "right": 365,
+            "bottom": 548,
+            "left": 25
+          },
+          "bg": "rgba(0, 0, 0, 0)",
+          "opacity": "1",
+          "overflow": "visible",
+          "filter": "none",
+          "z": "auto"
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "cls": "",
+          "rect": {
+            "x": 25,
+            "y": 504,
+            "width": 275.15625,
+            "height": 44,
+            "top": 504,
+            "right": 300.15625,
+            "bottom": 548,
+            "left": 25
+          },
+          "bg": "rgba(0, 0, 0, 0)",
+          "opacity": "1",
+          "overflow": "visible",
+          "filter": "none",
+          "z": "auto"
+        }
+      ]
+    },
+    {
+      "command": "await page.mouse.move(180,310); await page.mouse.wheel(0,450); await page.waitForTimeout(1500); return await shot('24-place-details-scrolled-phone');",
+      "result": {
+        "frame": "24-place-details-scrolled-phone",
+        "day": 1.251388888888926,
+        "stop": {
+          "disabled": true,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "camera-actions": {
+            "x": 200.21875,
+            "y": 99,
+            "width": 177.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91
+          },
+          "popper": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 236.3125
+          }
+        }
+      }
+    },
+    {
+      "command": "await page.locator('.popper').getByRole('button',{name:'Close menu',exact:true}).click(); await page.evaluate(()=>window.tinyking.ui.actions.select_entity('w5_3-social-74',false)); await page.locator('.person-window .talk-actions').getByRole('button',{name:'Chat',exact:true}).click(); return await page.locator('.person-window').innerText();",
+      "result": "an unknown person\n\nIdentity and household not yet known\nFarming household\n\n×\n\nThey are sleeping. Try again this morning.\n\nChat\nGive a gift\nOffer help · 0 requests\n\nThey need to trust you before sharing gossip\n\nPatience: 6 / 6 slots free\n\nTOPIC TASTES · DISCOVER THEM IN CONVERSATION\n\nTRAITS YOU KNOW\n\n?\n?\n?\n\nTHEIR STORY\n\nTheir story is not yet known. Talk together to get to know them.\n\nYou have not spoken together yet. Their feelings about you are unknown.\n\nPEOPLE SEEN WITH HIM\n\n?\nOthers not yet known\n\nWHAT YOU'VE HEARD\n\nNo news yet. Ask someone who knows them.\n\nPERSONAL POSSESSIONS\n\nOpen family tree »\n0 names known · the rest show as ?"
+    },
+    {
+      "command": "await page.locator('.person-window .sheet-close').click(); await page.getByRole('button',{name:'Journal · J',exact:true}).click(); await page.getByRole('button',{name:'Show Hugh Seesi’s door',exact:true}).click(); await page.addStyleTag({content:'.popper { isolation: isolate; contain: paint; }'}); await page.waitForTimeout(2000); return await shot('25-diagnostic-popup-paint-containment');",
+      "result": {
+        "frame": "25-diagnostic-popup-paint-containment",
+        "day": 1.251388888888926,
+        "stop": {
+          "disabled": true,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "camera-actions": {
+            "x": 200.21875,
+            "y": 99,
+            "width": 177.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91
+          },
+          "popper": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 236.3125
+          }
+        }
+      }
+    },
+    {
+      "command": "return await page.evaluate(()=>({day:window.tinyking.days,jobs:window.tinyking.ecs.manager[window.tinyking.ui.playerId].jobs,known:window.tinyking.knowledge[window.tinyking.ui.playerId].people}));",
+      "result": {
+        "day": 1.251388888888926,
+        "jobs": [],
+        "known": {
+          "terrain5_3-backstory-4146": {
+            "traits": []
+          },
+          "w5_3-social-66": {
+            "traits": [],
+            "nameOnly": true
+          },
+          "w5_3-social-69": {
+            "traits": [],
+            "nameOnly": true
+          },
+          "terrain5_3-person-4147": {
+            "traits": [],
+            "nameOnly": true
+          },
+          "w5_3-social-79": {
+            "traits": [],
+            "conversation": {
+              "day": 0.524305555555555,
+              "position": {
+                "x": 2065.969904734361,
+                "y": 673.1698937979999
+              },
+              "otherPosition": {
+                "x": 2066.569219381653,
+                "y": 673.5190528383289
+              }
+            },
+            "topicTastes": {
+              "family": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "command": "return await page.evaluate(()=>{const r=window.tinyking.renderer,c=r.camera,scene=r.terrain.mesh.parent,sprites=[];scene.traverse(o=>{if(!o.isSprite||!o.visible)return;const at=o.getWorldPosition(c.position.clone()).project(c);sprites.push({name:o.name,id:o.userData.entityId,scale:o.scale.toArray(),xy:[(at.x+1)*innerWidth/2,(1-at.y)*innerHeight/2],image:[o.material?.map?.image?.width,o.material?.map?.image?.height]})});return sprites.filter(o=>o.xy[0]>0&&o.xy[0]<390&&o.xy[1]>350&&o.xy[1]<700)});",
+      "result": [
+        {
+          "name": "family-lead",
+          "id": "w5_3-home-6",
+          "scale": [
+            120.78868865966795,
+            23,
+            1
+          ],
+          "xy": [
+            195,
+            441.48645583594885
+          ],
+          "image": [
+            484,
+            92
+          ]
+        }
+      ]
+    },
+    {
+      "command": "await page.addStyleTag({content:'@media(max-width:700px) and (min-height:501px) { .popper:has(.building-history) { top:auto!important; bottom:calc(100svh - var(--activity-top) + 12px)!important; } }'}); await page.waitForTimeout(2500); return await shot('26-diagnostic-bottom-place-sheet');",
+      "result": {
+        "frame": "26-diagnostic-bottom-place-sheet",
+        "day": 1.251388888888926,
+        "stop": {
+          "disabled": true,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "camera-actions": {
+            "x": 200.21875,
+            "y": 99,
+            "width": 177.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91
+          },
+          "popper": {
+            "x": 10,
+            "y": 0,
+            "width": 370,
+            "height": 236.3125
+          }
+        }
+      }
+    },
+    {
+      "command": "await page.addStyleTag({content:'.popper:has(.building-history) { top:auto!important; bottom:229px!important; }'}); await page.waitForTimeout(2500); return await shot('27-diagnostic-bottom-place-sheet-offset');",
+      "result": {
+        "frame": "27-diagnostic-bottom-place-sheet-offset",
+        "day": 1.251388888888926,
+        "stop": {
+          "disabled": true,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "camera-actions": {
+            "x": 200.21875,
+            "y": 99,
+            "width": 177.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91
+          },
+          "popper": {
+            "x": 10,
+            "y": 378.6875,
+            "width": 370,
+            "height": 236.3125
+          }
+        }
+      }
+    },
+    {
+      "command": "return await page.evaluate(()=>[...document.querySelectorAll('*')].flatMap(e=>['::before','::after'].map(ps=>{const s=getComputedStyle(e,ps);return {tag:e.tagName,id:e.id,cls:typeof e.className=='string'?e.className:'',ps,content:s.content,bg:s.backgroundColor,width:s.width,height:s.height,position:s.position}})).filter(e=>e.content!='none'&&e.content!='normal'));",
+      "result": [
+        {
+          "tag": "A",
+          "id": "",
+          "cls": "",
+          "ps": "::after",
+          "content": "\"»\"",
+          "bg": "rgba(0, 0, 0, 0)",
+          "width": "10.9375px",
+          "height": "43.75px",
+          "position": "static"
+        },
+        {
+          "tag": "LI",
+          "id": "",
+          "cls": "",
+          "ps": "::before",
+          "content": "\"❧\"",
+          "bg": "rgba(0, 0, 0, 0)",
+          "width": "auto",
+          "height": "auto",
+          "position": "static"
+        },
+        {
+          "tag": "LI",
+          "id": "",
+          "cls": "",
+          "ps": "::before",
+          "content": "\"❧\"",
+          "bg": "rgba(0, 0, 0, 0)",
+          "width": "auto",
+          "height": "auto",
+          "position": "static"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "cls": "arrow",
+          "ps": "::before",
+          "content": "\"\"",
+          "bg": "rgb(69, 58, 61)",
+          "width": "8px",
+          "height": "8px",
+          "position": "absolute"
+        }
+      ]
+    },
+    {
+      "command": "await page.addStyleTag({content:'#world canvas { position:relative; z-index:0; }'}); await page.waitForTimeout(1000); return await shot('27-diagnostic-canvas-stacking');",
+      "result": {
+        "frame": "27-diagnostic-canvas-stacking",
+        "day": 1.251388888888926,
+        "stop": {
+          "disabled": true,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "camera-actions": {
+            "x": 200.21875,
+            "y": 99,
+            "width": 177.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91
+          },
+          "popper": {
+            "x": 10,
+            "y": 378.6875,
+            "width": 370,
+            "height": 236.3125
+          }
+        }
+      }
+    },
+    {
+      "command": "return await page.evaluate(()=>{const s=window.tinyking,c=s.renderer.camera,out=[];s.renderer.terrain.mesh.parent.traverse(o=>{if(!o.visible||!o.geometry||!o.material)return;const materials=Array.isArray(o.material)?o.material:[o.material];if(materials.some(m=>m.color?.getHex()==0))out.push({name:o.name,type:o.type,user:o.userData,pos:o.position.toArray(),scale:o.scale.toArray()})});return out.slice(0,20)});",
+      "result": []
+    },
+    {
+      "command": "const cdp=await page.context().newCDPSession(page); const cap=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:false,captureBeyondViewport:false}); process.getBuiltinModule('fs').writeFileSync('shots/ui-16/28-diagnostic-viewport-capture.png',Buffer.from(cap.data,'base64')); await cdp.detach(); return 'viewport capture saved';",
+      "result": "viewport capture saved"
+    },
+    {
+      "command": "await page.evaluate(()=>{for(const el of [...document.querySelectorAll('style')])if(el.textContent.includes('isolation: isolate; contain: paint')||el.textContent.includes('bottom:calc(100svh - var(--activity-top)')||el.textContent.includes('#world canvas { position:relative; z-index:0; }'))el.remove();}); await page.locator('.popper').getByRole('button',{name:'Close menu',exact:true}).click(); await page.evaluate(()=>window.tinyking.ui.actions.set_speed('normal')); return 'diagnostic styles removed; normal simulation resumed';",
+      "result": "diagnostic styles removed; normal simulation resumed"
+    },
+    {
+      "command": "await page.evaluate(()=>window.tinyking.ui.actions.set_speed('paused')); await page.getByRole('button',{name:'Journal · J',exact:true}).click(); await page.getByRole('button',{name:'Show Hugh Seesi’s door',exact:true}).click(); await page.waitForTimeout(2000); return await shot('29-final-place-after-running-morning');",
+      "result": {
+        "frame": "29-final-place-after-running-morning",
+        "day": 1.2833333333333754,
+        "stop": {
+          "disabled": true,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "camera-actions": {
+            "x": 200.21875,
+            "y": 99,
+            "width": 177.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91
+          },
+          "popper": {
+            "x": 10,
+            "y": 378.6875,
+            "width": 370,
+            "height": 236.3125
+          }
+        }
+      }
+    },
+    {
+      "command": "return await page.evaluate(()=>{const s=window.tinyking,c=s.renderer.camera,n=s.renderer.terrain.mesh.parent.getObjectByName('family-lead'),p=n.position.clone().project(c),popup=document.querySelector('.popper').getBoundingClientRect();return {day:s.days,marker:{x:(p.x+1)*innerWidth/2,y:(1-p.y)*innerHeight/2},popup:popup.toJSON(),styles:[...document.querySelectorAll('style')].map(e=>e.textContent.length),errors:s.persistence.error}});",
+      "result": {
+        "day": 1.2833333333333754,
+        "marker": {
+          "x": 195,
+          "y": 192.35995137988348
+        },
+        "popup": {
+          "x": 10,
+          "y": 378.6875,
+          "width": 370,
+          "height": 236.3125,
+          "top": 378.6875,
+          "right": 380,
+          "bottom": 615,
+          "left": 10
+        },
+        "styles": [
+          7797,
+          122,
+          160467,
+          78
+        ],
+        "errors": null
+      }
+    },
+    {
+      "command": "return await page.evaluate(()=>[...document.querySelectorAll('style')].filter(e=>e.textContent.length<200).map(e=>e.textContent));",
+      "result": [
+        "@import url(https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;1,400&family=Raleway:wght@500&display=swap);",
+        ".popper:has(.building-history) { top:auto!important; bottom:229px!important; }"
+      ]
+    },
+    {
+      "command": "await page.evaluate(()=>{for(const e of document.querySelectorAll('style'))if(e.textContent.length<1000&&!e.textContent.includes('@import'))e.remove();}); await page.waitForTimeout(2000); await shot('30-final-place-panel-restored-source-styles'); await page.locator('.popper').getByRole('button',{name:'Close menu',exact:true}).click(); await page.waitForTimeout(2000); return await shot('31-final-marker-with-morning-notices');",
+      "result": {
+        "frame": "31-final-marker-with-morning-notices",
+        "day": 1.2833333333333754,
+        "stop": {
+          "disabled": true,
+          "hit": "Stop"
+        },
+        "boxes": {
+          "morning-line": {
+            "x": 10,
+            "y": 155,
+            "width": 368,
+            "height": 62
+          },
+          "opening-guidance": {
+            "x": 10,
+            "y": 225,
+            "width": 368,
+            "height": 60
+          },
+          "camera-actions": {
+            "x": 200.21875,
+            "y": 99,
+            "width": 177.78125,
+            "height": 44
+          },
+          "status-strip": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91
+          }
+        }
+      }
+    },
+    {
+      "command": "return await page.evaluate(()=>{const s=window.tinyking;return {day:s.days,seed:s.travel.seed,actor:s.ui.playerId,position:{...s.ecs.spatial[s.ui.playerId]},learnedHugh:s.knowledge[s.ui.playerId].people['w5_3-social-66'],styles:[...document.querySelectorAll('style')].map(e=>e.textContent.length),loadedScripts:[...document.scripts].map(e=>e.src),overflow:document.documentElement.scrollWidth>innerWidth}});",
+      "result": {
+        "day": 1.2833333333333754,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "position": {
+          "x": 1976.5692193816528,
+          "y": 209.82685902179847,
+          "id": "terrain5_3-person-4145"
+        },
+        "learnedHugh": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "styles": [
+          7797,
+          122,
+          160467
+        ],
+        "loadedScripts": [
+          "http://127.0.0.1:8202/runtime.42ef496b93112205a055.js",
+          "http://127.0.0.1:8202/vendors.735462fcf6f21438b365.js",
+          "http://127.0.0.1:8202/app.e0051474b1fc6bc2ec02.js"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "command": "await browser.close(); return 'closed owned browser through Playwright';",
+      "result": "closed owned browser through Playwright"
+    }
+  ],
+  "frames": [
+    {
+      "name": "01-arrival-desktop",
+      "seed": 13,
+      "day": 0.375,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 2008,
+        "y": 227.84609690826525,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "boxes": {
+        "opening-guidance": {
+          "x": 505,
+          "y": 104,
+          "width": 430,
+          "height": 59.1875
+        },
+        "camera-actions": {
+          "x": 1226.21875,
+          "y": 100,
+          "width": 189.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 25,
+          "y": 787,
+          "width": 442,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "Welcome to\nTiny King\nArrive in a valley, find your mother’s family and meet the people you come to care about.\nStart new game\nTechnical Demo 0.18.5-577-gd719c20\n© 2026 chrismdp ltd. A Chris Parsons project.\nSelect the edge of visible ground and choose Move here to find another neighbour.\n◇ World map · M\n◎ You\nEnergy 75 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 1980,
+        "z": 66.51075101064488,
+        "y": 108.01373040667845,
+        "yaw": 3.8415926535897933,
+        "pitch": 0.78,
+        "distance": 806.340557016637
+      },
+      "overflow": false
+    },
+    {
+      "name": "02-stop-available-desktop",
+      "seed": 13,
+      "day": 0.375,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 2008,
+        "y": 227.84609690826525,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "id": "task-1",
+          "job": {
+            "key": "chat"
+          },
+          "targetId": "w5_3-social-74",
+          "progress": 0,
+          "chatStartedAt": 0.375
+        }
+      ],
+      "selected": "w5_3-social-74",
+      "boxes": {
+        "people-sheet person-window": {
+          "x": 392,
+          "y": 23,
+          "width": 366,
+          "height": 752
+        },
+        "camera-actions": {
+          "x": 1226.21875,
+          "y": 100,
+          "width": 189.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 25,
+          "y": 787,
+          "width": 442,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": false,
+        "hit": "Stop"
+      },
+      "body": "This region\n9am, Day 1 Of Spring, Year 1 · Rain\nan unknown person\n\nIdentity and household not yet known\nFarming household\n\n×\nChat\nGive a gift\nOffer help · 0 requests\n\nThey need to trust you before sharing gossip\n\nPatience: 6 / 6 slots free\n\nTOPIC TASTES · DISCOVER THEM IN CONVERSATION\n\nTRAITS YOU KNOW\n\n?\n?\n?\n\nTHEIR STORY\n\nTheir story is not yet known. Talk together to get to know them.\n\nYou have not spoken together yet. Their feelings about you are unknown.\n\nPEOPLE SEEN WITH HIM\n\n?\nOthers not yet known\n\nWHAT YOU'VE HEARD\n\nNo news yet. Ask someone who knows them.\n\nPERSONAL POSSESSIONS\n\nOpen family tree »\n0 names known · the rest show as ?\n◇ World map · M\n◎ You\nEnergy 75 / 100\nChat\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 2064.5828896364433,
+        "z": 81.27244493939966,
+        "y": 109.74058385090095,
+        "yaw": 3.8415926535897933,
+        "pitch": 0.78,
+        "distance": 806.340557016637
+      },
+      "overflow": false
+    },
+    {
+      "name": "03-stopped-with-panel-open",
+      "seed": 13,
+      "day": 0.375,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 2008,
+        "y": 227.84609690826525,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": "w5_3-social-74",
+      "boxes": {
+        "people-sheet person-window": {
+          "x": 392,
+          "y": 23,
+          "width": 366,
+          "height": 752
+        },
+        "camera-actions": {
+          "x": 1226.21875,
+          "y": 100,
+          "width": 189.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 25,
+          "y": 787,
+          "width": 442,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n9am, Day 1 Of Spring, Year 1 · Rain\nan unknown person\n\nIdentity and household not yet known\nFarming household\n\n×\nChat\nGive a gift\nOffer help · 0 requests\n\nThey need to trust you before sharing gossip\n\nPatience: 6 / 6 slots free\n\nTOPIC TASTES · DISCOVER THEM IN CONVERSATION\n\nTRAITS YOU KNOW\n\n?\n?\n?\n\nTHEIR STORY\n\nTheir story is not yet known. Talk together to get to know them.\n\nYou have not spoken together yet. Their feelings about you are unknown.\n\nPEOPLE SEEN WITH HIM\n\n?\nOthers not yet known\n\nWHAT YOU'VE HEARD\n\nNo news yet. Ask someone who knows them.\n\nPERSONAL POSSESSIONS\n\nOpen family tree »\n0 names known · the rest show as ?\n◇ World map · M\n◎ You\nEnergy 75 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 2082.8210414119676,
+        "z": 65.9106616177536,
+        "y": 110.14086970412286,
+        "yaw": 3.8415926535897933,
+        "pitch": 0.78,
+        "distance": 806.340557016637
+      },
+      "overflow": false
+    },
+    {
+      "name": "04-stop-available-phone",
+      "seed": 13,
+      "day": 0.375,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 2008,
+        "y": 227.84609690826525,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "id": "task-2",
+          "job": {
+            "key": "chat"
+          },
+          "targetId": "w5_3-social-74",
+          "progress": 0,
+          "chatStartedAt": 0.375
+        }
+      ],
+      "selected": "w5_3-social-74",
+      "boxes": {
+        "people-sheet person-window": {
+          "x": 0,
+          "y": 202,
+          "width": 390,
+          "height": 413
+        },
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": false,
+        "hit": "Stop"
+      },
+      "body": "This region\n9am, Day 1 Of Spring, Year 1 · Rain\nan unknown person\n\nIdentity and household not yet known\nFarming household\n\n×\nChat\nGive a gift\nOffer help · 0 requests\n\nThey need to trust you before sharing gossip\n\nPatience: 6 / 6 slots free\n\nTOPIC TASTES · DISCOVER THEM IN CONVERSATION\n\nTRAITS YOU KNOW\n\n?\n?\n?\n\nTHEIR STORY\n\nTheir story is not yet known. Talk together to get to know them.\n\nYou have not spoken together yet. Their feelings about you are unknown.\n\nPEOPLE SEEN WITH HIM\n\n?\nOthers not yet known\n\nWHAT YOU'VE HEARD\n\nNo news yet. Ask someone who knows them.\n\nPERSONAL POSSESSIONS\n\nOpen family tree »\n0 names known · the rest show as ?\n◇ World map · M\n◎ You\nEnergy 75 / 100\nChat\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 1827.964984550894,
+        "z": 87.77745709578983,
+        "y": 99.48565932519944,
+        "yaw": 3.8415926535897933,
+        "pitch": 0.78,
+        "distance": 806.340557016637
+      },
+      "overflow": false
+    },
+    {
+      "name": "05-stopped-phone",
+      "seed": 13,
+      "day": 0.375,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 2008,
+        "y": 227.84609690826525,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": "w5_3-social-74",
+      "boxes": {
+        "people-sheet person-window": {
+          "x": 0,
+          "y": 202,
+          "width": 390,
+          "height": 413
+        },
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n9am, Day 1 Of Spring, Year 1 · Rain\nan unknown person\n\nIdentity and household not yet known\nFarming household\n\n×\nChat\nGive a gift\nOffer help · 0 requests\n\nThey need to trust you before sharing gossip\n\nPatience: 6 / 6 slots free\n\nTOPIC TASTES · DISCOVER THEM IN CONVERSATION\n\nTRAITS YOU KNOW\n\n?\n?\n?\n\nTHEIR STORY\n\nTheir story is not yet known. Talk together to get to know them.\n\nYou have not spoken together yet. Their feelings about you are unknown.\n\nPEOPLE SEEN WITH HIM\n\n?\nOthers not yet known\n\nWHAT YOU'VE HEARD\n\nNo news yet. Ask someone who knows them.\n\nPERSONAL POSSESSIONS\n\nOpen family tree »\n0 names known · the rest show as ?\n◇ World map · M\n◎ You\nEnergy 75 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 1802.1980522940112,
+        "z": 102.65400237049201,
+        "y": 98.91968394521317,
+        "yaw": 3.8415926535897933,
+        "pitch": 0.78,
+        "distance": 806.340557016637
+      },
+      "overflow": false
+    },
+    {
+      "name": "06-walked-towards-village",
+      "seed": 13,
+      "day": 0.48680555555555516,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 2065.969904734361,
+        "y": 673.1698937979999,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": "w5_3-social-74",
+      "boxes": {
+        "people-sheet person-window": {
+          "x": 0,
+          "y": 202,
+          "width": 390,
+          "height": 413
+        },
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n11am, Day 1 Of Spring, Year 1 · Rain\nan unknown person\n\nIdentity and household not yet known\nFarming household · Carrying goods home\n\n×\nChat\nGive a gift\nOffer help · 0 requests\n\nThey need to trust you before sharing gossip\n\nPatience: 6 / 6 slots free\n\nTOPIC TASTES · DISCOVER THEM IN CONVERSATION\n\nTRAITS YOU KNOW\n\n?\n?\n?\n\nTHEIR STORY\n\nTheir story is not yet known. Talk together to get to know them.\n\nYou have not spoken together yet. Their feelings about you are unknown.\n\nPEOPLE SEEN WITH HIM\n\n?\nOthers not yet known\n\nWHAT YOU'VE HEARD\n\nNo news yet. Ask someone who knows them.\n\nPERSONAL POSSESSIONS\n\nOpen family tree »\n0 names known · the rest show as ?\n◇ World map · M\n◎ You\nEnergy 74 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 1749.7159074646586,
+        "z": 455.7295241860497,
+        "y": 113.73658724655628,
+        "yaw": 3.8415926535897933,
+        "pitch": 0.78,
+        "distance": 806.340557016637
+      },
+      "overflow": false
+    },
+    {
+      "name": "07-geoffrey-chat-or-refusal",
+      "seed": 13,
+      "day": 0.4874999999999996,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 2065.969904734361,
+        "y": 673.1698937979999,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": "w5_3-social-74",
+      "talkResult": {
+        "personId": "w5_3-social-74",
+        "message": "They are walking.",
+        "availability": true
+      },
+      "boxes": {
+        "people-sheet person-window": {
+          "x": 0,
+          "y": 202,
+          "width": 390,
+          "height": 413
+        },
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n11am, Day 1 Of Spring, Year 1 · Rain\nan unknown person\n\nIdentity and household not yet known\nFarming household\n\n×\n\nThey are walking.\n\nChat with nearby neighbour\nChat\nGive a gift\nOffer help · 0 requests\n\nThey need to trust you before sharing gossip\n\nPatience: 6 / 6 slots free\n\nTOPIC TASTES · DISCOVER THEM IN CONVERSATION\n\nTRAITS YOU KNOW\n\n?\n?\n?\n\nTHEIR STORY\n\nTheir story is not yet known. Talk together to get to know them.\n\nYou have not spoken together yet. Their feelings about you are unknown.\n\nPEOPLE SEEN WITH HIM\n\n?\nOthers not yet known\n\nWHAT YOU'VE HEARD\n\nNo news yet. Ask someone who knows them.\n\nPERSONAL POSSESSIONS\n\nOpen family tree »\n0 names known · the rest show as ?\n◇ World map · M\n◎ You\nEnergy 74 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 1757.7297104939753,
+        "z": 465.24384637687746,
+        "y": 115.54927307304668,
+        "yaw": 3.8415926535897933,
+        "pitch": 0.78,
+        "distance": 806.340557016637
+      },
+      "overflow": false
+    },
+    {
+      "name": "08-refusal-with-nearby-chat",
+      "seed": 13,
+      "day": 0.5194444444444439,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 2065.969904734361,
+        "y": 673.1698937979999,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": "w5_3-social-74",
+      "talkResult": {
+        "personId": "w5_3-social-74",
+        "message": "They are walking.",
+        "availability": true
+      },
+      "boxes": {
+        "people-sheet person-window": {
+          "x": 0,
+          "y": 202,
+          "width": 390,
+          "height": 413
+        },
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n12pm, Day 1 Of Spring, Year 1 · Rain\nan unknown person\n\nIdentity and household not yet known\nFarming household\n\n×\n\nThey are walking.\n\nChat\nGive a gift\nOffer help · 0 requests\n\nThey need to trust you before sharing gossip\n\nPatience: 6 / 6 slots free\n\nTOPIC TASTES · DISCOVER THEM IN CONVERSATION\n\nTRAITS YOU KNOW\n\n?\n?\n?\n\nTHEIR STORY\n\nTheir story is not yet known. Talk together to get to know them.\n\nYou have not spoken together yet. Their feelings about you are unknown.\n\nPEOPLE SEEN WITH HIM\n\n?\nOthers not yet known\n\nWHAT YOU'VE HEARD\n\nNo news yet. Ask someone who knows them.\n\nPERSONAL POSSESSIONS\n\nOpen family tree »\n0 names known · the rest show as ?\n◇ World map · M\n◎ You\nEnergy 74 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 1757.7297104939753,
+        "z": 465.24384637687746,
+        "y": 115.54927307304668,
+        "yaw": 3.8415926535897933,
+        "pitch": 0.78,
+        "distance": 806.340557016637
+      },
+      "overflow": false
+    },
+    {
+      "name": "09-nearby-action-in-refusal-phone",
+      "seed": 13,
+      "day": 0.524305555555555,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 2065.969904734361,
+        "y": 673.1698937979999,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": "w5_3-social-74",
+      "talkResult": {
+        "personId": "w5_3-social-74",
+        "message": "They are walking.",
+        "availability": true
+      },
+      "boxes": {
+        "people-sheet person-window": {
+          "x": 0,
+          "y": 202,
+          "width": 390,
+          "height": 413
+        },
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n12pm, Day 1 Of Spring, Year 1 · Rain\nan unknown person\n\nIdentity and household not yet known\nFarming household\n\n×\n\nThey are walking.\n\nChat with nearby neighbour\nChat\nGive a gift\nOffer help · 0 requests\n\nThey need to trust you before sharing gossip\n\nPatience: 6 / 6 slots free\n\nTOPIC TASTES · DISCOVER THEM IN CONVERSATION\n\nTRAITS YOU KNOW\n\n?\n?\n?\n\nTHEIR STORY\n\nTheir story is not yet known. Talk together to get to know them.\n\nYou have not spoken together yet. Their feelings about you are unknown.\n\nPEOPLE SEEN WITH HIM\n\n?\nOthers not yet known\n\nWHAT YOU'VE HEARD\n\nNo news yet. Ask someone who knows them.\n\nPERSONAL POSSESSIONS\n\nOpen family tree »\n0 names known · the rest show as ?\n◇ World map · M\n◎ You\nEnergy 74 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 1757.7297104939753,
+        "z": 465.24384637687746,
+        "y": 115.54927307304668,
+        "yaw": 3.8415926535897933,
+        "pitch": 0.78,
+        "distance": 806.340557016637
+      },
+      "overflow": false
+    },
+    {
+      "name": "10-nearby-conversation",
+      "seed": 13,
+      "day": 0.524305555555555,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 2065.969904734361,
+        "y": 673.1698937979999,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "id": "task-7",
+          "job": {
+            "key": "chat"
+          },
+          "targetId": "w5_3-social-79",
+          "progress": 0,
+          "chatStartedAt": 0.524305555555555,
+          "waiting": null,
+          "assignedId": "terrain5_3-person-4145"
+        }
+      ],
+      "selected": null,
+      "returnTo": {
+        "actorId": "terrain5_3-person-4145",
+        "personId": "w5_3-social-74"
+      },
+      "chat": {
+        "npcId": "w5_3-social-79",
+        "transcript": [
+          {
+            "id": "npc.greeting.first_meeting.gloomy.02",
+            "family": "greeting",
+            "situation": "first_meeting",
+            "speaker": "npc",
+            "text": "I'm Andrew. Not much to tell. Another spring wearing on.",
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "season"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-79"
+              }
+            ],
+            "pops": [],
+            "requestIds": [],
+            "presentation": {
+              "before": {
+                "row": [],
+                "regard": 0,
+                "learned": {}
+              },
+              "icons": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-79"
+                }
+              ],
+              "after": {
+                "row": [
+                  {
+                    "kind": "topic",
+                    "key": "season"
+                  },
+                  {
+                    "kind": "person",
+                    "personId": "w5_3-social-79"
+                  }
+                ],
+                "regard": 0,
+                "learned": {
+                  "traits": []
+                }
+              }
+            }
+          }
+        ]
+      },
+      "boxes": {
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": false,
+        "hit": "It's coming down.Season◆Matches row?1 icon · 1 match"
+      },
+      "body": "A\nWorld paused\nAndrew Jobari\nMiddle-aged · Reedbrook\nRegard\n0\nANDREW JOBARI\nI'm Andrew. Not much to tell. Another spring wearing on.\nWhat you know:\nnothing yet\nIcons spoken appear here, then drop into the row.\nThe row · match two of the same to clear them\n4 of 6 slots free\nSeason\nA\nAndrew\nDo you know my uncle, Hugh Seesi?\nFamily\n?\n1 icon · 0 matches\nIt's coming down.\nSeason\n◆\nMatches row\n?\n1 icon · 1 match\nWhat's the country like hereabouts?\nSeason\n◆\nMatches row\n?\n1 icon · 1 match\nI've nothing on just now. Anyone need help?\nHelp\n?\n⚠ Risk: Introduce yourself first · rebuff and lost regard\n1 icon · 0 matches\nOther subjects\nKnown tastes and spoken lines\nEnd chat\n2 occupied · 0 resting · 6 patience slots\nThis region\n12pm, Day 1 Of Spring, Year 1 · Rain\n◇ World map · M\n◎ You\nEnergy 74 / 100\nChatting\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 1815.3336873263704,
+        "z": 518.0124107654427,
+        "y": 115.54927307304668,
+        "yaw": 3.8415926535897933,
+        "pitch": 0.78,
+        "distance": 806.340557016637
+      },
+      "overflow": false
+    },
+    {
+      "name": "11-spoken-family-directions",
+      "seed": 13,
+      "day": 0.524305555555555,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 2065.969904734361,
+        "y": 673.1698937979999,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "id": "task-7",
+          "job": {
+            "key": "chat"
+          },
+          "targetId": "w5_3-social-79",
+          "progress": 0,
+          "chatStartedAt": 0.524305555555555,
+          "waiting": null,
+          "assignedId": "terrain5_3-person-4145"
+        }
+      ],
+      "selected": null,
+      "returnTo": {
+        "actorId": "terrain5_3-person-4145",
+        "personId": "w5_3-social-74"
+      },
+      "chat": {
+        "npcId": "w5_3-social-79",
+        "transcript": [
+          {
+            "id": "npc.greeting.first_meeting.gloomy.02",
+            "family": "greeting",
+            "situation": "first_meeting",
+            "speaker": "npc",
+            "text": "I'm Andrew. Not much to tell. Another spring wearing on.",
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "season"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-79"
+              }
+            ],
+            "pops": [],
+            "requestIds": [],
+            "presentation": {
+              "before": {
+                "row": [],
+                "regard": 0,
+                "learned": {}
+              },
+              "icons": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-79"
+                }
+              ],
+              "after": {
+                "row": [
+                  {
+                    "kind": "topic",
+                    "key": "season"
+                  },
+                  {
+                    "kind": "person",
+                    "personId": "w5_3-social-79"
+                  }
+                ],
+                "regard": 0,
+                "learned": {
+                  "traits": []
+                }
+              }
+            }
+          },
+          {
+            "id": "player.maternal_search.named_relative.base.01",
+            "family": "maternal_search",
+            "situation": "named_relative",
+            "speaker": "player",
+            "text": "Do you know my uncle, Hugh Seesi?",
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "family"
+              }
+            ],
+            "pops": [],
+            "requestIds": [],
+            "presentation": {
+              "before": {
+                "row": [
+                  {
+                    "kind": "topic",
+                    "key": "season"
+                  },
+                  {
+                    "kind": "person",
+                    "personId": "w5_3-social-79"
+                  }
+                ],
+                "regard": 0,
+                "learned": {
+                  "traits": []
+                }
+              },
+              "icons": [
+                {
+                  "kind": "topic",
+                  "key": "family"
+                }
+              ],
+              "after": {
+                "row": [
+                  {
+                    "kind": "topic",
+                    "key": "season"
+                  },
+                  {
+                    "kind": "person",
+                    "personId": "w5_3-social-79"
+                  },
+                  {
+                    "kind": "topic",
+                    "key": "family"
+                  }
+                ],
+                "regard": 0,
+                "learned": {
+                  "traits": [],
+                  "conversation": {
+                    "day": 0.524305555555555,
+                    "position": {
+                      "x": 2065.969904734361,
+                      "y": 673.1698937979999
+                    },
+                    "otherPosition": {
+                      "x": 2066.569219381653,
+                      "y": 673.5190528383289
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "npc.maternal_whereabouts.known.base.01",
+            "family": "maternal_whereabouts",
+            "situation": "known",
+            "speaker": "npc",
+            "text": "I know Hugh Seesi. The household lives in Reedbrook, at Hugh Seesi’s door (Family cottage), to the south. I would rather not talk about family just now.",
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "family"
+              }
+            ],
+            "pops": [
+              {
+                "kind": "topic",
+                "key": "family",
+                "score": -2,
+                "amount": -2,
+                "listenerId": "w5_3-social-79"
+              }
+            ],
+            "requestIds": [],
+            "presentation": {
+              "before": {
+                "row": [
+                  {
+                    "kind": "topic",
+                    "key": "season"
+                  },
+                  {
+                    "kind": "person",
+                    "personId": "w5_3-social-79"
+                  },
+                  {
+                    "kind": "topic",
+                    "key": "family"
+                  }
+                ],
+                "regard": 0,
+                "learned": {
+                  "traits": [],
+                  "conversation": {
+                    "day": 0.524305555555555,
+                    "position": {
+                      "x": 2065.969904734361,
+                      "y": 673.1698937979999
+                    },
+                    "otherPosition": {
+                      "x": 2066.569219381653,
+                      "y": 673.5190528383289
+                    }
+                  }
+                }
+              },
+              "icons": [
+                {
+                  "kind": "topic",
+                  "key": "family"
+                }
+              ],
+              "after": {
+                "row": [
+                  {
+                    "kind": "topic",
+                    "key": "season"
+                  },
+                  {
+                    "kind": "person",
+                    "personId": "w5_3-social-79"
+                  }
+                ],
+                "regard": -2,
+                "learned": {
+                  "traits": [],
+                  "conversation": {
+                    "day": 0.524305555555555,
+                    "position": {
+                      "x": 2065.969904734361,
+                      "y": 673.1698937979999
+                    },
+                    "otherPosition": {
+                      "x": 2066.569219381653,
+                      "y": 673.5190528383289
+                    }
+                  },
+                  "topicTastes": {
+                    "family": -2
+                  }
+                }
+              }
+            },
+            "displeasure": [
+              "topic:family"
+            ]
+          }
+        ]
+      },
+      "boxes": {
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": false,
+        "hit": "Rain. Well, it would.Season◆Matches row?1 icon · 1 match"
+      },
+      "body": "A\nWorld paused\nAndrew Jobari\nMiddle-aged · Reedbrook\nRegard\n-2\nANDREW JOBARI\nI know Hugh Seesi. The household lives in Reedbrook, at Hugh Seesi’s door (Family cottage), to the south. I would rather not talk about family just now.\nWhat you know:\nFamily\n✕\nIcons spoken appear here, then drop into the row.\nThe row · match two of the same to clear them\n4 of 6 slots free\nSeason\nA\nAndrew\nFamily matched · Andrew’s regard -2\nRain. Well, it would.\nSeason\n◆\nMatches row\n?\n1 icon · 1 match\nWhat's the country like hereabouts?\nSeason\n◆\nMatches row\n?\n1 icon · 1 match\nWho could use a hand round here?\nHelp\n?\n⚠ Risk: Introduce yourself first · rebuff and lost regard\n1 icon · 0 matches\nMy name's William Clebasi.\nY\nYou\n?\n1 icon · 0 matches\nOther subjects\nKnown tastes and spoken lines\nEnd chat\n2 occupied · 0 resting · 6 patience slots\nThis region\n12pm, Day 1 Of Spring, Year 1 · Rain\n◇ World map · M\n◎ You\nEnergy 74 / 100\nChatting\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 1947.7132812643947,
+        "z": 625.8908787102209,
+        "y": 132.2996210713759,
+        "yaw": 3.8415926535897933,
+        "pitch": 0.78,
+        "distance": 806.340557016637
+      },
+      "overflow": false
+    },
+    {
+      "name": "12-return-link-after-nearby-chat",
+      "seed": 13,
+      "day": 0.5256944444444439,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 2065.969904734361,
+        "y": 673.1698937979999,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": null,
+      "returnTo": {
+        "actorId": "terrain5_3-person-4145",
+        "personId": "w5_3-social-74"
+      },
+      "boxes": {
+        "opening-guidance": {
+          "x": 10,
+          "y": 155,
+          "width": 368,
+          "height": 60
+        },
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 583,
+          "width": 370,
+          "height": 135
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n12pm, Day 1 Of Spring, Year 1 · Rain\nVisit your uncle Hugh Seesi at Family cottage.\nShow Hugh Seesi’s door\n◇ World map · M\n◎ You\nEnergy 74 / 100\nReady\nStop\nBack to an unknown person\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 1969.4758124716761,
+        "z": 650.5992186388964,
+        "y": 133.61992894654333,
+        "yaw": 3.8415926535897933,
+        "pitch": 0.78,
+        "distance": 806.340557016637
+      },
+      "overflow": false
+    },
+    {
+      "name": "13-returned-to-intended-person",
+      "seed": 13,
+      "day": 0.5256944444444439,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 2065.969904734361,
+        "y": 673.1698937979999,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": "w5_3-social-74",
+      "boxes": {
+        "people-sheet person-window": {
+          "x": 0,
+          "y": 202,
+          "width": 390,
+          "height": 413
+        },
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n12pm, Day 1 Of Spring, Year 1 · Rain\nan unknown person\n\nIdentity and household not yet known\nFarming household\n\n×\nChat\nGive a gift\nOffer help · 0 requests\n\nThey need to trust you before sharing gossip\n\nPatience: 6 / 6 slots free\n\nTOPIC TASTES · DISCOVER THEM IN CONVERSATION\n\nTRAITS YOU KNOW\n\n?\n?\n?\n\nTHEIR STORY\n\nTheir story is not yet known. Talk together to get to know them.\n\nYou have not spoken together yet. Their feelings about you are unknown.\n\nPEOPLE SEEN WITH HIM\n\n?\nOthers not yet known\n\nWHAT YOU'VE HEARD\n\nNo news yet. Ask someone who knows them.\n\nPERSONAL POSSESSIONS\n\nOpen family tree »\n0 names known · the rest show as ?\n◇ World map · M\n◎ You\nEnergy 74 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 1976.031173434967,
+        "z": 656.5890197031199,
+        "y": 135.65004358944486,
+        "yaw": 3.8415926535897933,
+        "pitch": 0.78,
+        "distance": 806.340557016637
+      },
+      "overflow": false
+    },
+    {
+      "name": "14-family-lead-journal-phone",
+      "seed": 13,
+      "day": 0.5256944444444439,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 2065.969904734361,
+        "y": 673.1698937979999,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "id": "task-8",
+          "job": {
+            "key": "chat"
+          },
+          "targetId": "w5_3-social-74",
+          "progress": 0,
+          "chatStartedAt": 0.5256944444444439
+        }
+      ],
+      "selected": null,
+      "boxes": {
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": false,
+        "hit": "Stop"
+      },
+      "body": "This region\n12pm, Day 1 Of Spring, Year 1 · Rain\n◇ World map · M\n◎ You\nEnergy 74 / 100\nChat\nStop\nRest\nJournal · J\nJournal\nClose\nWilliam Clebasi\n\nYou · Stranger · Camp at the edge\n\nYour heir: an unknown person\n\nYour family\n\nDionisia Seesi sent you here to find family and work. Follow the family directions below.\n\nFamily directions\n\nYour uncle Hugh Seesi · Family cottage\nShow Hugh Seesi’s door\n\nSeedwake Fair\n\n6pm, day 7 of spring, year 1 · until 11pm\n\nMeet the neighbours at Village green.\n\nShow Village green\nLife here · 0/4\n\nChat with someone in your arrival village and earn their trust.\n\nChat\nan unknown person · in Reedbrook · ~22m\nFavours · 0 requests\nVillage news 1",
+      "camera": {
+        "x": 2135.001587941666,
+        "z": 839.4180869042672,
+        "y": 141.58538796871667,
+        "yaw": 3.8415926535897933,
+        "pitch": 0.78,
+        "distance": 806.340557016637
+      },
+      "overflow": false
+    },
+    {
+      "name": "15-door-framed-with-place-panel-phone",
+      "seed": 13,
+      "day": 0.5256944444444439,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 2065.969904734361,
+        "y": 673.1698937979999,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "id": "task-8",
+          "job": {
+            "key": "chat"
+          },
+          "targetId": "w5_3-social-74",
+          "progress": 0,
+          "chatStartedAt": 0.5256944444444439
+        }
+      ],
+      "selected": null,
+      "boxes": {
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        },
+        "popper": {
+          "x": 10,
+          "y": 160,
+          "width": 370,
+          "height": 355
+        }
+      },
+      "stop": {
+        "disabled": false,
+        "hit": "Stop"
+      },
+      "body": "This region\n12pm, Day 1 Of Spring, Year 1 · Rain\n◇ World map · M\n◎ You\nEnergy 74 / 100\nChat\nStop\nRest\nJournal · J\nVillage news 1\nFamily Cottage\n\nReedbrook · 3 homes · 19 plots and access tiles\n\nBuilt Spring, year 1 · Original building\n\nResidents, productive work and food reserves: 0 seasons towards the next addition.\n\nNext addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.\n\nRooms:\na rough floor space for up to 8 adults\na storage container for up to 180 items. Contents: grain: 9, wood: 15\nControlled by: an unknown person",
+      "camera": {
+        "x": 2070,
+        "z": 619.7913853336652,
+        "y": 142.76029187103055,
+        "yaw": 0,
+        "pitch": 0.8,
+        "distance": 650
+      },
+      "overflow": false
+    },
+    {
+      "name": "16-door-clear-of-notices-phone",
+      "seed": 13,
+      "day": 0.5256944444444439,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 2065.969904734361,
+        "y": 673.1698937979999,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "id": "task-8",
+          "job": {
+            "key": "chat"
+          },
+          "targetId": "w5_3-social-74",
+          "progress": 0,
+          "chatStartedAt": 0.5256944444444439
+        }
+      ],
+      "selected": null,
+      "boxes": {
+        "opening-guidance": {
+          "x": 10,
+          "y": 155,
+          "width": 368,
+          "height": 59.1875
+        },
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": false,
+        "hit": "Stop"
+      },
+      "body": "This region\n12pm, Day 1 Of Spring, Year 1 · Rain\nLet your character walk over to start the conversation.\n◇ World map · M\n◎ You\nEnergy 74 / 100\nChat\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 2070,
+        "z": 711.4035852852379,
+        "y": 146.71669409530048,
+        "yaw": 0,
+        "pitch": 0.8,
+        "distance": 650
+      },
+      "overflow": false
+    },
+    {
+      "name": "17-door-after-close-paused",
+      "seed": 13,
+      "day": 0.5256944444444439,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 2065.969904734361,
+        "y": 673.1698937979999,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": null,
+      "boxes": {
+        "opening-guidance": {
+          "x": 10,
+          "y": 155,
+          "width": 368,
+          "height": 60
+        },
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n12pm, Day 1 Of Spring, Year 1 · Rain\nVisit your uncle Hugh Seesi at Family cottage.\nShow Hugh Seesi’s door\n◇ World map · M\n◎ You\nEnergy 74 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 2070,
+        "z": 711.3120490946008,
+        "y": 146.728096776346,
+        "yaw": 0,
+        "pitch": 0.8,
+        "distance": 650
+      },
+      "overflow": false
+    },
+    {
+      "name": "18-natural-morning-before-reload",
+      "seed": 13,
+      "day": 1.2500000000000369,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 1976.5692193816528,
+        "y": 209.82685902179847,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": null,
+      "boxes": {
+        "morning-line": {
+          "x": 10,
+          "y": 155,
+          "width": 368,
+          "height": 62
+        },
+        "opening-guidance": {
+          "x": 10,
+          "y": 225,
+          "width": 368,
+          "height": 60
+        },
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n6am, Day 2 Of Spring, Year 1 · Rain\nMorning. The village stirs in the first light. You slept rough. Energy 100.\n×\nVisit your uncle Hugh Seesi at Family cottage.\nShow Hugh Seesi’s door\n◇ World map · M\n◎ You\nEnergy 100 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 1937.5185471105676,
+        "z": 236.26557336730843,
+        "y": 112.41877765861445,
+        "yaw": 0,
+        "pitch": 0.8,
+        "distance": 650
+      },
+      "overflow": false
+    },
+    {
+      "name": "19-final-door-framed-with-place-panel-phone",
+      "seed": 13,
+      "day": 1.251388888888926,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 1976.5692193816528,
+        "y": 209.82685902179847,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": null,
+      "boxes": {
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        },
+        "popper": {
+          "x": 10,
+          "y": 160,
+          "width": 370,
+          "height": 236.3125
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n6am, Day 2 Of Spring, Year 1 · Rain\n◇ World map · M\n◎ You\nEnergy 100 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1\nFamily Cottage\n\nReedbrook · 3 homes · 19 plots and access tiles\n\nBuilt Spring, year 1 · Original building\n\nResidents, productive work and food reserves: 0 seasons towards the next addition.\n\nNext addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.\n\nRooms:\na rough floor space for up to 8 adultsOccupied by:an unknown person, an unknown person, an unknown person\na storage container for up to 180 items. Contents: grain: 8, wood: 14\nControlled by: an unknown person",
+      "camera": {
+        "x": 2070,
+        "z": 652.997354012413,
+        "y": 143.9806370763206,
+        "yaw": 0,
+        "pitch": 0.8,
+        "distance": 650
+      },
+      "overflow": false
+    },
+    {
+      "name": "20-final-door-clear-of-morning-notices-phone",
+      "seed": 13,
+      "day": 1.251388888888926,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 1976.5692193816528,
+        "y": 209.82685902179847,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": null,
+      "boxes": {
+        "morning-line": {
+          "x": 10,
+          "y": 155,
+          "width": 368,
+          "height": 62
+        },
+        "opening-guidance": {
+          "x": 10,
+          "y": 225,
+          "width": 368,
+          "height": 60
+        },
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n6am, Day 2 Of Spring, Year 1 · Rain\nMorning. The village stirs in the first light. You slept rough. Energy 100.\n×\nVisit your uncle Hugh Seesi at Family cottage.\nShow Hugh Seesi’s door\n◇ World map · M\n◎ You\nEnergy 100 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 2070,
+        "z": 687.3666101635365,
+        "y": 145.34287616932974,
+        "yaw": 0,
+        "pitch": 0.8,
+        "distance": 650
+      },
+      "overflow": false
+    },
+    {
+      "name": "21-final-door-framed-desktop",
+      "seed": 13,
+      "day": 1.251388888888926,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 1976.5692193816528,
+        "y": 209.82685902179847,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": null,
+      "boxes": {
+        "morning-line": {
+          "x": 425,
+          "y": 104,
+          "width": 430,
+          "height": 62
+        },
+        "opening-guidance": {
+          "x": 425,
+          "y": 174,
+          "width": 430,
+          "height": 60
+        },
+        "camera-actions": {
+          "x": 1066.21875,
+          "y": 100,
+          "width": 189.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 25,
+          "y": 607,
+          "width": 442,
+          "height": 91
+        },
+        "popper": {
+          "x": 625,
+          "y": 267,
+          "width": 380,
+          "height": 443
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n6am, Day 2 Of Spring, Year 1 · Rain\nMorning. The village stirs in the first light. You slept rough. Energy 100.\n×\nVisit your uncle Hugh Seesi at Family cottage.\nShow Hugh Seesi’s door\n◇ World map · M\n◎ You\nEnergy 100 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1\nFamily Cottage\n\nReedbrook · 3 homes · 19 plots and access tiles\n\nBuilt Spring, year 1 · Original building\n\nResidents, productive work and food reserves: 0 seasons towards the next addition.\n\nNext addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.\n\nRooms:\na rough floor space for up to 8 adultsOccupied by:an unknown person, an unknown person, an unknown person\na storage container for up to 180 items. Contents: grain: 8, wood: 14\nControlled by: an unknown person",
+      "camera": {
+        "x": 2328.4792155673777,
+        "z": 755.1302356175106,
+        "y": 165.01454742649415,
+        "yaw": 0,
+        "pitch": 0.8,
+        "distance": 650
+      },
+      "overflow": false
+    },
+    {
+      "name": "22-final-door-and-place-panel-phone-settled",
+      "seed": 13,
+      "day": 1.251388888888926,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 1976.5692193816528,
+        "y": 209.82685902179847,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": null,
+      "boxes": {
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        },
+        "popper": {
+          "x": 10,
+          "y": 160,
+          "width": 370,
+          "height": 236.3125
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n6am, Day 2 Of Spring, Year 1 · Rain\n◇ World map · M\n◎ You\nEnergy 100 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1\nFamily Cottage\n\nReedbrook · 3 homes · 19 plots and access tiles\n\nBuilt Spring, year 1 · Original building\n\nResidents, productive work and food reserves: 0 seasons towards the next addition.\n\nNext addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.\n\nRooms:\na rough floor space for up to 8 adultsOccupied by:an unknown person, an unknown person, an unknown person\na storage container for up to 180 items. Contents: grain: 8, wood: 14\nControlled by: an unknown person",
+      "camera": {
+        "x": 2070.0000009187747,
+        "z": 652.9972970789609,
+        "y": 143.98062827340362,
+        "yaw": 0,
+        "pitch": 0.8,
+        "distance": 650
+      },
+      "overflow": false
+    },
+    {
+      "name": "23-final-person-chat-phone",
+      "seed": 13,
+      "day": 1.251388888888926,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 1976.5692193816528,
+        "y": 209.82685902179847,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": "w5_3-social-74",
+      "talkResult": {
+        "personId": "w5_3-social-74",
+        "message": "They are sleeping. Try again this morning.",
+        "availability": true
+      },
+      "boxes": {
+        "people-sheet person-window": {
+          "x": 0,
+          "y": 202,
+          "width": 390,
+          "height": 413
+        },
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n6am, Day 2 Of Spring, Year 1 · Rain\nan unknown person\n\nIdentity and household not yet known\nFarming household\n\n×\n\nThey are sleeping. Try again this morning.\n\nChat\nGive a gift\nOffer help · 0 requests\n\nThey need to trust you before sharing gossip\n\nPatience: 6 / 6 slots free\n\nTOPIC TASTES · DISCOVER THEM IN CONVERSATION\n\nTRAITS YOU KNOW\n\n?\n?\n?\n\nTHEIR STORY\n\nTheir story is not yet known. Talk together to get to know them.\n\nYou have not spoken together yet. Their feelings about you are unknown.\n\nPEOPLE SEEN WITH HIM\n\n?\nOthers not yet known\n\nWHAT YOU'VE HEARD\n\nNo news yet. Ask someone who knows them.\n\nPERSONAL POSSESSIONS\n\nOpen family tree »\n0 names known · the rest show as ?\n◇ World map · M\n◎ You\nEnergy 100 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 2070.000000000016,
+        "z": 620.2247760230846,
+        "y": 144.02022638697017,
+        "yaw": 0,
+        "pitch": 0.8,
+        "distance": 650
+      },
+      "overflow": false
+    },
+    {
+      "name": "24-place-details-scrolled-phone",
+      "seed": 13,
+      "day": 1.251388888888926,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 1976.5692193816528,
+        "y": 209.82685902179847,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": null,
+      "talkResult": {
+        "personId": "w5_3-social-74",
+        "message": "They are sleeping. Try again this morning.",
+        "availability": true
+      },
+      "boxes": {
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        },
+        "popper": {
+          "x": 10,
+          "y": 160,
+          "width": 370,
+          "height": 236.3125
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n6am, Day 2 Of Spring, Year 1 · Rain\n◇ World map · M\n◎ You\nEnergy 100 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1\nFamily Cottage\n\nReedbrook · 3 homes · 19 plots and access tiles\n\nBuilt Spring, year 1 · Original building\n\nResidents, productive work and food reserves: 0 seasons towards the next addition.\n\nNext addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.\n\nRooms:\na rough floor space for up to 8 adultsOccupied by:an unknown person, an unknown person, an unknown person\na storage container for up to 180 items. Contents: grain: 8, wood: 14\nControlled by: an unknown person",
+      "camera": {
+        "x": 2070,
+        "z": 652.9972878116188,
+        "y": 143.98062609462946,
+        "yaw": 0,
+        "pitch": 0.8,
+        "distance": 650
+      },
+      "overflow": false
+    },
+    {
+      "name": "25-diagnostic-popup-paint-containment",
+      "seed": 13,
+      "day": 1.251388888888926,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 1976.5692193816528,
+        "y": 209.82685902179847,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": null,
+      "talkResult": {
+        "personId": "w5_3-social-74",
+        "message": "They are sleeping. Try again this morning.",
+        "availability": true
+      },
+      "boxes": {
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        },
+        "popper": {
+          "x": 10,
+          "y": 160,
+          "width": 370,
+          "height": 236.3125
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n6am, Day 2 Of Spring, Year 1 · Rain\n◇ World map · M\n◎ You\nEnergy 100 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1\nFamily Cottage\n\nReedbrook · 3 homes · 19 plots and access tiles\n\nBuilt Spring, year 1 · Original building\n\nResidents, productive work and food reserves: 0 seasons towards the next addition.\n\nNext addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.\n\nRooms:\na rough floor space for up to 8 adultsOccupied by:an unknown person, an unknown person, an unknown person\na storage container for up to 180 items. Contents: grain: 8, wood: 14\nControlled by: an unknown person",
+      "camera": {
+        "x": 2070,
+        "z": 653.0911964429935,
+        "y": 143.99487004567644,
+        "yaw": 0,
+        "pitch": 0.8,
+        "distance": 650
+      },
+      "overflow": false
+    },
+    {
+      "name": "26-diagnostic-bottom-place-sheet",
+      "seed": 13,
+      "day": 1.251388888888926,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 1976.5692193816528,
+        "y": 209.82685902179847,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": null,
+      "talkResult": {
+        "personId": "w5_3-social-74",
+        "message": "They are sleeping. Try again this morning.",
+        "availability": true
+      },
+      "boxes": {
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        },
+        "popper": {
+          "x": 10,
+          "y": 0,
+          "width": 370,
+          "height": 236.3125
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n6am, Day 2 Of Spring, Year 1 · Rain\n◇ World map · M\n◎ You\nEnergy 100 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1\nFamily Cottage\n\nReedbrook · 3 homes · 19 plots and access tiles\n\nBuilt Spring, year 1 · Original building\n\nResidents, productive work and food reserves: 0 seasons towards the next addition.\n\nNext addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.\n\nRooms:\na rough floor space for up to 8 adultsOccupied by:an unknown person, an unknown person, an unknown person\na storage container for up to 180 items. Contents: grain: 8, wood: 14\nControlled by: an unknown person",
+      "camera": {
+        "x": 2070,
+        "z": 703.7069812571148,
+        "y": 146.27434060809472,
+        "yaw": 0,
+        "pitch": 0.8,
+        "distance": 650
+      },
+      "overflow": false
+    },
+    {
+      "name": "27-diagnostic-bottom-place-sheet-offset",
+      "seed": 13,
+      "day": 1.251388888888926,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 1976.5692193816528,
+        "y": 209.82685902179847,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": null,
+      "talkResult": {
+        "personId": "w5_3-social-74",
+        "message": "They are sleeping. Try again this morning.",
+        "availability": true
+      },
+      "boxes": {
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        },
+        "popper": {
+          "x": 10,
+          "y": 378.6875,
+          "width": 370,
+          "height": 236.3125
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n6am, Day 2 Of Spring, Year 1 · Rain\n◇ World map · M\n◎ You\nEnergy 100 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1\nFamily Cottage\n\nReedbrook · 3 homes · 19 plots and access tiles\n\nBuilt Spring, year 1 · Original building\n\nResidents, productive work and food reserves: 0 seasons towards the next addition.\n\nNext addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.\n\nRooms:\na rough floor space for up to 8 adultsOccupied by:an unknown person, an unknown person, an unknown person\na storage container for up to 180 items. Contents: grain: 8, wood: 14\nControlled by: an unknown person",
+      "camera": {
+        "x": 2070,
+        "z": 835.1204841256326,
+        "y": 147.84611438503399,
+        "yaw": 0,
+        "pitch": 0.8,
+        "distance": 650
+      },
+      "overflow": false
+    },
+    {
+      "name": "27-diagnostic-canvas-stacking",
+      "seed": 13,
+      "day": 1.251388888888926,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 1976.5692193816528,
+        "y": 209.82685902179847,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": null,
+      "talkResult": {
+        "personId": "w5_3-social-74",
+        "message": "They are sleeping. Try again this morning.",
+        "availability": true
+      },
+      "boxes": {
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        },
+        "popper": {
+          "x": 10,
+          "y": 378.6875,
+          "width": 370,
+          "height": 236.3125
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n6am, Day 2 Of Spring, Year 1 · Rain\n◇ World map · M\n◎ You\nEnergy 100 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1\nFamily Cottage\n\nReedbrook · 3 homes · 19 plots and access tiles\n\nBuilt Spring, year 1 · Original building\n\nResidents, productive work and food reserves: 0 seasons towards the next addition.\n\nNext addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.\n\nRooms:\na rough floor space for up to 8 adultsOccupied by:an unknown person, an unknown person, an unknown person\na storage container for up to 180 items. Contents: grain: 8, wood: 14\nControlled by: an unknown person",
+      "camera": {
+        "x": 2070,
+        "z": 835.4995676710269,
+        "y": 147.90095742168484,
+        "yaw": 0,
+        "pitch": 0.8,
+        "distance": 650
+      },
+      "overflow": false
+    },
+    {
+      "name": "29-final-place-after-running-morning",
+      "seed": 13,
+      "day": 1.2833333333333754,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 1976.5692193816528,
+        "y": 209.82685902179847,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": null,
+      "talkResult": {
+        "personId": "w5_3-social-74",
+        "message": "They are sleeping. Try again this morning.",
+        "availability": true
+      },
+      "boxes": {
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        },
+        "popper": {
+          "x": 10,
+          "y": 378.6875,
+          "width": 370,
+          "height": 236.3125
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n6am, Day 2 Of Spring, Year 1 · Rain\n◇ World map · M\n◎ You\nEnergy 100 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1\nFamily Cottage\n\nReedbrook · 3 homes · 19 plots and access tiles\n\nBuilt Spring, year 1 · Original building\n\nResidents, productive work and food reserves: 0 seasons towards the next addition.\n\nNext addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.\n\nRooms:\na rough floor space for up to 8 adults\na storage container for up to 180 items. Contents: grain: 8, wood: 14\nControlled by: an unknown person",
+      "camera": {
+        "x": 2070,
+        "z": 835.3970481137203,
+        "y": 147.8853955664794,
+        "yaw": 0,
+        "pitch": 0.8,
+        "distance": 650
+      },
+      "overflow": false
+    },
+    {
+      "name": "30-final-place-panel-restored-source-styles",
+      "seed": 13,
+      "day": 1.2833333333333754,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 1976.5692193816528,
+        "y": 209.82685902179847,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": null,
+      "talkResult": {
+        "personId": "w5_3-social-74",
+        "message": "They are sleeping. Try again this morning.",
+        "availability": true
+      },
+      "boxes": {
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        },
+        "popper": {
+          "x": 10,
+          "y": 160,
+          "width": 370,
+          "height": 236.3125
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n6am, Day 2 Of Spring, Year 1 · Rain\n◇ World map · M\n◎ You\nEnergy 100 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1\nFamily Cottage\n\nReedbrook · 3 homes · 19 plots and access tiles\n\nBuilt Spring, year 1 · Original building\n\nResidents, productive work and food reserves: 0 seasons towards the next addition.\n\nNext addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.\n\nRooms:\na rough floor space for up to 8 adults\na storage container for up to 180 items. Contents: grain: 8, wood: 14\nControlled by: an unknown person",
+      "camera": {
+        "x": 2070,
+        "z": 657.6592805723991,
+        "y": 144.59026679911412,
+        "yaw": 0,
+        "pitch": 0.8,
+        "distance": 650
+      },
+      "overflow": false
+    },
+    {
+      "name": "31-final-marker-with-morning-notices",
+      "seed": 13,
+      "day": 1.2833333333333754,
+      "actor": "terrain5_3-person-4145",
+      "position": {
+        "x": 1976.5692193816528,
+        "y": 209.82685902179847,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "selected": null,
+      "talkResult": {
+        "personId": "w5_3-social-74",
+        "message": "They are sleeping. Try again this morning.",
+        "availability": true
+      },
+      "boxes": {
+        "morning-line": {
+          "x": 10,
+          "y": 155,
+          "width": 368,
+          "height": 62
+        },
+        "opening-guidance": {
+          "x": 10,
+          "y": 225,
+          "width": 368,
+          "height": 60
+        },
+        "camera-actions": {
+          "x": 200.21875,
+          "y": 99,
+          "width": 177.78125,
+          "height": 44
+        },
+        "status-strip": {
+          "x": 10,
+          "y": 627,
+          "width": 370,
+          "height": 91
+        }
+      },
+      "stop": {
+        "disabled": true,
+        "hit": "Stop"
+      },
+      "body": "This region\n6am, Day 2 Of Spring, Year 1 · Rain\nMorning. The village stirs in the first light. You slept rough. Energy 100.\n×\nVisit your uncle Hugh Seesi at Family cottage.\nShow Hugh Seesi’s door\n◇ World map · M\n◎ You\nEnergy 100 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1",
+      "camera": {
+        "x": 2070,
+        "z": 687.0734081982105,
+        "y": 145.2840048076698,
+        "yaw": 0,
+        "pitch": 0.8,
+        "distance": 650
+      },
+      "overflow": false
+    }
+  ],
+  "errors": [
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 404 (File not found)"
+    }
+  ]
+}

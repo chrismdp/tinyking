@@ -45,6 +45,7 @@ import { beginInteraction, askAbout, giftOptions, giftGoodwill, addGoodwill, com
 import { familyConversation } from "game/family";
 import { CHAT_APPROACH_JOBS, chatIntentUnavailable, chatUnavailable, completeChatOrder } from "game/manager";
 import { TALK_MINUTES } from "game/player";
+import { giftRecipientUnavailable, giftHandoffReady } from "game/gift_task";
 
 export const GLEANING_SHARE = 0.05;
 
@@ -1071,6 +1072,48 @@ export function release_attention(state, actorId, world, dt, firstRun, targetId)
   target.world.capturedBy = null;
 }
 
+// A gift claims attention only at the handoff or after a knock at the real door.
+export function approach_gift(state, actorId, world, dt, firstRun, targetId) {
+  const e = state.ecs, target = e.planner?.[targetId];
+  const busy = giftRecipientUnavailable(state, actorId, targetId);
+  if (busy) { state.ui.talkResult = { personId: targetId, message: busy }; return Task.ABORT; }
+  const home = e.interior?.[targetId]?.buildingId;
+  if (home && home != e.interior?.[actorId]?.buildingId || world.doorCall?.targetId == targetId) {
+    if (!world.doorCall) {
+      const point = doorstep(state, home), outside = doorstep(state, home, 10);
+      if (!point || !outside) return Task.ABORT;
+      world.doorCall = { targetId, home, point, outside };
+    }
+    const call = world.doorCall;
+    if (math.squaredDistance(e.spatial[actorId], call.point) > 100) {
+      const result = walk_to(state, actorId, world, dt, !call.walked, call.point); call.walked = true;
+      return result == Task.ABORT ? result : Task.CONTINUE;
+    }
+    if (!call.knocked) {
+      call.knocked = true;
+      state.ui.talkResult = { personId: targetId, message: "Knock, knock. Waiting to hand over your gift at the door." };
+      return Task.CONTINUE;
+    }
+    if (!call.coming) {
+      target.world.capturedBy = actorId; world.capturedAttentionOf = targetId;
+      target.task = null; target.plan = null; call.coming = true;
+    }
+    const result = walk_to(state, targetId, target.world, dt, !call.outsideWalk, call.outside); call.outsideWalk = true;
+    if (result != Task.FINISH) return result;
+    delete world.doorCall;
+  }
+  if (!giftHandoffReady(state, actorId, targetId)) {
+    const destination = targetId + ":" + Hex().fromPoint(e.spatial[targetId]);
+    const result = walk_to(state, actorId, world, dt, firstRun || world.giftWalk != destination, targetId, { handoff: true });
+    world.giftWalk = destination;
+    if (result == Task.ABORT || result == Task.FINISH && !giftHandoffReady(state, actorId, targetId)) return Task.ABORT;
+    return Task.CONTINUE;
+  }
+  target.world.capturedBy = actorId; world.capturedAttentionOf = targetId; replan(target);
+  delete world.giftWalk;
+  return Task.FINISH;
+}
+
 export function collect_gift(state, actorId, world, dt, firstRun, sourceId, type) {
   const ecs = state.ecs;
   if (ecs.personable[actorId]?.dead) return Task.ABORT;
@@ -1105,6 +1148,7 @@ export function collect_gift(state, actorId, world, dt, firstRun, sourceId, type
 export function talk(state, actorId, world, dt, firstRun, personId, key, aboutId) {
   const ecs = state.ecs;
   if (ecs.personable[actorId]?.dead || !ecs.personable[personId] || ecs.personable[personId].dead) return Task.ABORT;
+  if (key == "give_gift" && giftRecipientUnavailable(state, actorId, personId)) return Task.ABORT;
   if (ecs.interior?.[personId]?.buildingId != ecs.interior?.[actorId]?.buildingId) return Task.ABORT;
   // Attention asks the other planner to wait. If they were already walking,
   // finish approaching their current position before spending conversation time.

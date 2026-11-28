@@ -1,0 +1,6 @@
+
+Test Suites: 2 passed, 2 total
+Tests:       20 passed, 20 total
+Snapshots:   0 total
+Time:        4.417 s
+Ran all test suites matching test/history_items.test.js|test/succession.test.js.

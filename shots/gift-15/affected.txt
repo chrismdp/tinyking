@@ -1,0 +1,6 @@
+
+Test Suites: 14 passed, 14 total
+Tests:       175 passed, 175 total
+Snapshots:   0 total
+Time:        12.782 s
+Ran all test suites matching test/gift_delivery.test.js|test/social_gifts.test.js|test/people_orders.test.js|test/gift_choices.test.js|test/chat_visits.test.js|test/chat_availability.test.js|test/htn.test.js|test/tasks.test.js|test/people_interactions.test.js|test/player_day.test.js|test/arrival_tasks.test.js|test/succession_controls.test.js|test/food_economy.test.js|test/fixed_simulation.test.js.

@@ -27,6 +27,7 @@ import { taskPlace } from "game/task_places";
 import { FIELD_STATES } from "game/farming";
 import { woodTask } from "game/wood_task";
 import { harvestCounts, harvestPhase } from "game/harvest_task";
+import { giftPhaseLabel } from "game/gift_task";
 
 export const TASK_TITLES = {
   plough_field: "Plough field", sow_field: "Sow field", tend_field: "Tend field", harvest_field: "Harvest field",
@@ -69,26 +70,27 @@ export function ActivityDetails() {
   const currentWood = woodTask(state, job, active);
   const construction = ecs.construction?.[job.targetId];
   const request = requestForTask(state, job);
-  const title = request ? favourTitle(request) : job.job.key == "build_shelter" ? "Build the " + (construction?.stage || "lean-to") : TASK_TITLES[job.job.key];
+  const gift = job.job.key == "give_gift";
+  const title = gift ? giftPhaseLabel(state, job) : request ? favourTitle(request) : job.job.key == "build_shelter" ? "Build the " + (construction?.stage || "lean-to") : TASK_TITLES[job.job.key];
 
   const harvest = request?.kind == "harvest";
   const travelling = job.job.key == "travel";
   const wood = active ? currentWood : woodTask(state, job, false);
-  const minutes = wood || request || travelling ? null : estimatedMinutes(ecs, id, job);
+  const minutes = wood || request || travelling || gift ? null : estimatedMinutes(ecs, id, job);
   const progress = travelling ? null : wood ? wood.progress : Math.round((job.progress || 0) * 100);
   const detail = job.detail || (construction ? `0 of ${STAGES[construction.stage].logs} logs` : job.job.key == "cut_tree_down" ? `0 of ${ecs.good?.[job.targetId]?.amount || 1} logs` : job.job.key == "forage" ? "0 of 1 meal" : "0 of 1 task");
   return <article className={"task" + (job.waiting ? " waiting" : active ? " current" : "")}>
     <div className="task-content"><div className="task-title">{title}</div>
-      <small>{["chat", "ask_about", "give_gift", "play", "invite_home"].includes(job.job.key) ? displayName(state, job.targetId, id => name(ecs.nameable[id])) : job.forId ? "For " + displayName(state, job.forId, id => name(ecs.nameable[id])) : "Your work"} · {taskPlace(state, job.targetId) || (wood ? "Home delivery" : "")}{!active && !job.waiting && !harvest && ` · ${wood ? wood.phase : request ? "Travel, work and delivery" : travelling ? "One season after walking off-map" : `~${minutes}m`}`}</small>
+      <small>{["chat", "ask_about", "give_gift", "play", "invite_home"].includes(job.job.key) ? displayName(state, job.targetId, id => name(ecs.nameable[id])) : job.forId ? "For " + displayName(state, job.forId, id => name(ecs.nameable[id])) : "Your work"} · {taskPlace(state, job.targetId) || (wood ? "Home delivery" : "")}{!active && !job.waiting && !harvest && !gift && ` · ${wood ? wood.phase : request ? "Travel, work and delivery" : travelling ? "One season after walking off-map" : `~${minutes}m`}`}</small>
       {request && <small>{harvest ? harvestCounts(state, request) : `${favourQuantity(request)} · ${request.progress}/${request.quantity} delivered`}</small>}
-      {job.gift && <small>{job.gift.type} · 1 item</small>}
+      {job.gift && <small>{job.gift.possession?.name || job.gift.type} · 1 item · From {job.giftSource} → {displayName(state, job.targetId)}</small>}
       {job.aboutId && <small>About {displayName(state, job.aboutId, id => name(ecs.nameable[id]))}</small>}
       {job.forId && job.expectedGoodwill && <span className="task-credit">Favour · {typeof job.expectedGoodwill == "number" ? `+${job.expectedGoodwill} goodwill` : job.expectedGoodwill}</span>}
       {harvest && <small className={job.waiting ? "task-waiting" : undefined}>{harvestPhase(state, job, request, active)}</small>}
       {job.waiting && !harvest && <small className="task-waiting">{job.detail || job.waiting}</small>}
       {job.waiting == "Waiting for logs" && <small>For more wood, choose Move here at the edge of visible land. Explore beyond the gold village boundary. Select an unclaimed tree and choose Cut down. Carry the logs home.</small>}
       {active && !harvest && <>{wood && !wood.detail.startsWith(wood.phase) && <small>{wood.phase}</small>}
-        <div className="task-progress"><span>{travelling ? (state.travel?.journey?.campId ? "Camped until dawn · " : "Walking to the edge · ") + (state.travel?.journey ? journeyText(state.travel.journey) : "one season on the road") : wood ? wood.detail : detail}</span><span>{progress != null && `${progress}%${wood?.progressLabel || ""}`}{wood ? (wood.time && `${progress != null ? " · " : ""}${wood.time}`) : request || travelling ? "" : ` · ~${minutes}m left`}</span></div>
+        <div className="task-progress"><span>{gift ? title : travelling ? (state.travel?.journey?.campId ? "Camped until dawn · " : "Walking to the edge · ") + (state.travel?.journey ? journeyText(state.travel.journey) : "one season on the road") : wood ? wood.detail : detail}</span><span>{progress != null && `${progress}%${wood?.progressLabel || ""}`}{wood ? (wood.time && `${progress != null ? " · " : ""}${wood.time}`) : request || travelling || gift ? "" : ` · ~${minutes}m left`}</span></div>
         {progress != null && <div className="meter" role="progressbar" aria-label={wood?.phase || title} aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}><span style={{ width: progress + "%" }}/></div>}</>}
     </div>
   </article>;
@@ -119,9 +121,10 @@ export function StatusStrip() {
   const sleeping = planner.task?.[0] == "sleep";
   const wood = job && woodTask(state,job,job.assignedId == id);
   const request = requestForTask(state,job);
+  const gift = job?.job.key == "give_gift";
   const fireside = ["settle_fire","walk_to"].includes(planner.task?.[0]) && planner.world.fireHome;
   const activity = person.dead ? "Dead" : sleeping ? "Sleeping" : fireside ? currentActivity(ecs,id,key=>key) : job?.waiting ? "Waiting · " + (request ? favourTitle(request) : TASK_TITLES[job.job.key] || "Building") :
-    wood?.phase || (request && favourTitle(request)) || (job?.job.key=="chat" && currentActivity(ecs,id,key=>messages.tasks[key.split(".")[1]],other=>displayName(state,other))) || (job && TASK_TITLES[job.job.key]) ||
+    (gift && giftPhaseLabel(state,job)) || wood?.phase || (request && favourTitle(request)) || (job?.job.key=="chat" && currentActivity(ecs,id,key=>messages.tasks[key.split(".")[1]],other=>displayName(state,other))) || (job && TASK_TITLES[job.job.key]) ||
     currentActivity(ecs,id,key=>messages.tasks[key.split(".")[1]],other=>displayName(state,other)) || "Ready";
   const meals = person.dead ? [] : foodChoices(state).slice(0,1);
   React.useEffect(()=>{
@@ -135,9 +138,10 @@ export function StatusStrip() {
       <div className="energy-readout" title={energy<40 ? "Low energy · work is slower" : "Energy"}>
         <span>Energy {energy} / 100</span><div className="meter" role="meter" aria-label="Energy" aria-valuenow={energy} aria-valuemin={0} aria-valuemax={100}><span style={{width:energy+"%"}}/></div>
       </div>
-      <span className="current-activity" role="status" title={job?.waiting || activity}>{activity}</span>
+      <span className={"current-activity" + (gift ? " gift-activity" : "")} role="status" title={job?.waiting || activity}>{activity}</span>
       <button disabled={!job && !sleeping || person.dead} onClick={()=>{if(job)state.ui.actions.cancel_task(job.id);else {wakePlayer(state);state.ui.actions.end_turn();}}}>Stop</button>
     </div>
+    {gift && <small className="gift-route">{job.gift.possession?.name || job.gift.type} · From {job.giftSource} → {displayName(state,job.targetId)}</small>}
     <div className="daily-actions">
       {back?.actorId==id && back.personId!=state.ui.show.selected_person && !state.chat?.active && <button className="return-to-person" onClick={()=>{
         delete state.ui.returnToPerson;

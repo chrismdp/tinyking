@@ -1,0 +1,54 @@
+{
+  "seed": 13,
+  "player": "terrain5_3-person-4145",
+  "finalDay": 0.9263888888888869,
+  "giftReceipts": [
+    {
+      "id": "terrain5_3-event-1174",
+      "day": 0.5555555555555549,
+      "item": "terrain5_3-4171",
+      "owner": "w5_3-social-96",
+      "distance": 9.604415605423357,
+      "positions": {
+        "terrain5_3-person-4145": {
+          "x": 2080.417738140492,
+          "y": 847.9751468605359
+        },
+        "w5_3-social-96": {
+          "x": 2075,
+          "y": 840.0446416709053
+        }
+      }
+    },
+    {
+      "id": "terrain5_3-event-1206",
+      "day": 0.9222222222222203,
+      "item": "terrain5_3-4172",
+      "owner": "w5_3-social-96",
+      "distance": 5.2791265149895015,
+      "positions": {
+        "terrain5_3-person-4145": {
+          "x": 2699.8873252982526,
+          "y": 1305.6217059583787
+        },
+        "w5_3-social-96": {
+          "x": 2700,
+          "y": 1310.8996299037242
+        }
+      }
+    }
+  ],
+  "sleepRefusal": {
+    "personId": "w5_3-social-96",
+    "message": "Henry Seesi is sleeping. Offer the gift tomorrow morning."
+  },
+  "pageErrors": [],
+  "consoleErrors": [
+    {
+      "label": "console-error",
+      "wall": "2026-11-28T22:21:10.118Z",
+      "data": "Failed to load resource: the server responded with a status of 404 (File not found)"
+    }
+  ],
+  "sleepRefusalBeforeMovement": true
+}

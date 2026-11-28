@@ -1158,6 +1158,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #e2c879; outline-offs
   .energy-readout { flex: 0 0 118px; font-size: 13px; }
   .energy-readout .meter { margin-top: 5px; }
   .current-activity { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gift-activity { white-space: normal; padding-block: 6px; }
+  .gift-route { display: block; padding: 0 12px 8px; font-size: 13px; overflow-wrap: anywhere; }
   .daily-actions { display: flex; align-items: center; flex-wrap: wrap; border-top: 1px solid #82775c66; padding: 0 4px; }
   .journal-toggle { margin-left: auto; }
   .construction-goal { padding: 8px 12px; }

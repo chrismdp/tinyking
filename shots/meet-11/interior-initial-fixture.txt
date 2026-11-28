@@ -1,0 +1,5 @@
+Test Suites: 1 passed, 1 total
+Tests:       13 passed, 13 total
+Snapshots:   0 total
+Time:        1.134 s
+Ran all test suites within paths "test/chat_routes.test.js".

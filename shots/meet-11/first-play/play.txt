@@ -1,0 +1,7 @@
+STARTUP menu ready after 0.276 seconds
+STARTUP character/world ready after 84.561 seconds
+{"file":"01-seed13-arrival.png","days":0.375,"jobs":[],"chat":null}
+{"file":"03-chat-1-ordered.png","days":0.375,"jobs":["chat"],"chat":null}
+{"file":"03-chat-1-outcome.png","days":0.3833333333333333,"jobs":[],"result":{"personId":"w5_3-social-66","message":"They are working. Try again around 10am.","availability":true},"chat":null}
+{"file":"06-final.png","days":0.3833333333333333,"jobs":[],"result":{"personId":"w5_3-social-66","message":"They are working. Try again around 10am.","availability":true},"chat":null}
+BROWSER CLOSED

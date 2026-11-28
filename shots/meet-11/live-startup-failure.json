@@ -1,0 +1,8 @@
+{
+  "seed": 13,
+  "url": "http://127.0.0.1:8191/?seed=13",
+  "actions": [],
+  "frames": [],
+  "errors": [],
+  "driverError": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8191/?seed=13\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:8191/?seed=13\", waiting until \"load\"\u001b[22m\n\n    at /home/cp/code/tk-meet-11/shots/meet-11/play.cjs:60:16"
+}

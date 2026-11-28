@@ -1,0 +1,149 @@
+FAIL test/chat_routes.test.js
+  ● rejects a disconnected route in the person panel before accepting Chat
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      22 |   if(kind=="off map")s.ecs.spatial[n]={x:-10000,y:-10000};
+      23 |   const before={...s.ecs.spatial[p]},day=s.days,job=enqueueTask(s,{key:"chat"},n);
+    > 24 |   expect(job.failed).toBe(true);
+         |                      ^
+      25 |   expect(s.ecs.manager[p].jobs).not.toContain(job);
+      26 |   expect(chatResultMessage(s,n)).toMatch(/route|reach|blocked/i);
+      27 |   expect(canChatSoon(s,p,n)).toBe(false);
+
+      at test/chat_routes.test.js:24:22
+
+  ● rejects a blocked hex route in the person panel before accepting Chat
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      22 |   if(kind=="off map")s.ecs.spatial[n]={x:-10000,y:-10000};
+      23 |   const before={...s.ecs.spatial[p]},day=s.days,job=enqueueTask(s,{key:"chat"},n);
+    > 24 |   expect(job.failed).toBe(true);
+         |                      ^
+      25 |   expect(s.ecs.manager[p].jobs).not.toContain(job);
+      26 |   expect(chatResultMessage(s,n)).toMatch(/route|reach|blocked/i);
+      27 |   expect(canChatSoon(s,p,n)).toBe(false);
+
+      at test/chat_routes.test.js:24:22
+
+  ● rejects a off map route in the person panel before accepting Chat
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      22 |   if(kind=="off map")s.ecs.spatial[n]={x:-10000,y:-10000};
+      23 |   const before={...s.ecs.spatial[p]},day=s.days,job=enqueueTask(s,{key:"chat"},n);
+    > 24 |   expect(job.failed).toBe(true);
+         |                      ^
+      25 |   expect(s.ecs.manager[p].jobs).not.toContain(job);
+      26 |   expect(chatResultMessage(s,n)).toMatch(/route|reach|blocked/i);
+      27 |   expect(canChatSoon(s,p,n)).toBe(false);
+
+      at test/chat_routes.test.js:24:22
+
+  ● replans to a moved target and reaches speech range
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 2
+
+      47 |   let result;
+      48 |   for(let i=0;i<3000 && result!=Task.FINISH;i++)result=approach_chat(s,p,world,1/14400,false,n);
+    > 49 |   expect(result).toBe(Task.FINISH);
+         |                  ^
+      50 |   expect(distance(s,p,n)).toBeLessThanOrEqual(SPEECH_REACH);
+      51 | });
+      52 |
+
+      at Object.<anonymous> (test/chat_routes.test.js:49:18)
+
+  ● reports a newly impossible route in the same simulation frame
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected value: not {"chatStartedAt": 0.375, "id": "task-1", "job": {"key": "chat"}, "progress": 0, "targetId": "8"}
+    Received array:     [{"chatStartedAt": 0.375, "id": "task-1", "job": {"key": "chat"}, "progress": 0, "targetId": "8"}]
+
+      56 |   s.ecs.mappable[tiles[1]].cropPlot="field";s.landUseRevision=1;
+      57 |   expireChatApproach(s);
+    > 58 |   expect(s.days).toBe(day);expect(s.ecs.manager[p].jobs).not.toContain(job);
+         |                                                              ^
+      59 |   expect(chatResultMessage(s,n)).toMatch(/route|reach|blocked/i);
+      60 | });
+      61 |
+
+      at Object.<anonymous> (test/chat_routes.test.js:58:62)
+
+  ● Move closer reaches speech range and then Chat opens
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Move closer"
+    Received: undefined
+
+      64 |   s.intro={active:false};s.ui.talkResult={personId:n,recovery:"move_closer"};
+      65 |   const hint=openingGuidance(s);
+    > 66 |   expect(hint?.action).toBe("Move closer");
+         |                        ^
+      67 |   enqueueTask(s,{key:hint.job},hint.targetId,hint.metadata);
+      68 |   for(let i=0;i<2000&&s.ecs.manager[p].jobs.length;i++)w.step(.005);
+      69 |   expect(s.ecs.manager[p].jobs).toHaveLength(0);
+
+      at Object.<anonymous> (test/chat_routes.test.js:66:24)
+
+  ● Move closer explains an impossible meeting immediately instead of offering an unrelated tile
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "key": "move_closer",
+    -   "text": StringMatching /route|reach|blocked/i,
+    +   "key": "explore",
+    +   "text": "Select the edge of visible ground and choose Move here to find another neighbour.",
+      }
+
+      79 |   for(const t of tiles)s.ecs.walkable[t].neighbours={};
+      80 |   const hint=openingGuidance(s);
+    > 81 |   expect(hint).toMatchObject({key:"move_closer",text:expect.stringMatching(/route|reach|blocked/i)});
+         |                ^
+      82 |   expect(hint.action).toBeUndefined();
+      83 | });
+      84 |
+
+      at Object.<anonymous> (test/chat_routes.test.js:81:16)
+
+  ● lets a checked slow walk reach a meeting beyond half an hour
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "8"
+    Received: undefined
+
+      88 |   const start=s.days;enqueueTask(s,{key:"chat"},n);
+      89 |   for(let i=0;i<2500&&!s.chat?.active&&s.ecs.manager[p].jobs.length;i++)w.step(.005);
+    > 90 |   expect(s.chat?.active?.npcId).toBe(n);
+         |                                 ^
+      91 |   expect((s.days-start)*24).toBeGreaterThan(.5);
+      92 | });
+      93 |
+
+      at Object.<anonymous> (test/chat_routes.test.js:90:33)
+
+Test Suites: 1 failed, 1 total
+Tests:       8 failed, 1 passed, 9 total
+Snapshots:   0 total
+Time:        0.916 s, estimated 4 s
+Ran all test suites matching test/chat_routes.test.js.

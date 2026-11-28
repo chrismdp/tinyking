@@ -1,0 +1,17 @@
+
+/home/cp/code/tk-meet-11/test/chat_routes.test.js
+  1:11  error  'it' is already defined as a built-in global variable      no-redeclare
+  1:15  error  'expect' is already defined as a built-in global variable  no-redeclare
+
+/home/cp/code/tk-meet-11/test/chat_visits.test.js
+   47:1   warning  Expected indentation of 2 spaces but found 0  indent
+  107:36  warning  'tiles' is assigned a value but never used    no-unused-vars
+
+/home/cp/code/tk-meet-11/test/week_fixes_2.test.js
+  1:11  error  'jest' is already defined as a built-in global variable     no-redeclare
+  1:17  error  'it' is already defined as a built-in global variable       no-redeclare
+  1:21  error  'expect' is already defined as a built-in global variable   no-redeclare
+  1:29  error  'require' is already defined as a built-in global variable  no-redeclare
+
+✖ 8 problems (6 errors, 2 warnings)
+  0 errors and 1 warning potentially fixable with the `--fix` option.

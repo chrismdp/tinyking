@@ -1,0 +1,22 @@
+FAIL test/chat_routes.test.js
+  ● allows Chat with a walking neighbour already in range after Move closer
+
+    expect(received).toBeUndefined()
+
+    Received: true
+
+      150 |   expect(walk_to(s,n,target.world,0,true,tiles[5])).toBe(Task.CONTINUE);
+      151 |   const job=enqueueTask(s,{key:"chat"},n);
+    > 152 |   expect(job.failed).toBeUndefined();
+          |                      ^
+      153 |   for(let i=0;i<1000&&!s.chat?.active&&s.ecs.manager[p].jobs.length;i++)w.step(.005);
+      154 |   expect(s.chat?.active?.npcId).toBe(n);
+      155 | });
+
+      at Object.<anonymous> (test/chat_routes.test.js:152:22)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 13 passed, 14 total
+Snapshots:   0 total
+Time:        2.377 s
+Ran all test suites within paths "test/chat_routes.test.js".

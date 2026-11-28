@@ -1,0 +1,6 @@
+
+Test Suites: 25 passed, 25 total
+Tests:       346 passed, 346 total
+Snapshots:   0 total
+Time:        25.798 s
+Ran all test suites within paths "test/chat_routes.test.js", "test/chat_visits.test.js", "test/chat_guidance.test.js", "test/chat_availability.test.js", "test/chat_acceptance.test.js", "test/chat.test.js", "test/people_orders.test.js", "test/people_interactions.test.js", "test/week_fixes_2.test.js", "test/week_fixes_3.test.js", "test/week_fixes_4.test.js", "test/manager.test.js", "test/tasks.test.js", "test/pathfinding.test.js", "test/roads_tracks.test.js", "test/settlement_access.test.js", "test/work_visit_wear.test.js", "test/household_routines.test.js", "test/social_gifts.test.js", "test/food_routes.test.js", "test/forage_designation.test.js", "test/field_designation.test.js", "test/playtest_selection.test.js", "test/arrival_tasks.test.js", "test/fireside.test.js".

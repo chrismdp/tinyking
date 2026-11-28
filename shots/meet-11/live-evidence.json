@@ -1,0 +1,937 @@
+{
+  "seed": 13,
+  "url": "http://127.0.0.1:8191/?seed=13",
+  "actions": [
+    {
+      "at": "2026-11-28T21:19:06.149Z",
+      "name": "set_speed",
+      "args": [
+        "paused"
+      ]
+    },
+    {
+      "at": "2026-11-28T21:19:14.056Z",
+      "name": "choose_job",
+      "args": [
+        "terrain5_3-person-4145",
+        {
+          "key": "move_to_here"
+        },
+        "terrain5_3-832"
+      ]
+    },
+    {
+      "at": "2026-11-28T21:19:14.489Z",
+      "name": "set_speed",
+      "args": [
+        "normal"
+      ]
+    },
+    {
+      "at": "2026-11-28T21:19:58.563Z",
+      "name": "set_speed",
+      "args": [
+        "normal"
+      ]
+    },
+    {
+      "freeWindow": {
+        "id": "w5_3-social-91",
+        "days": 0.4118055555555554
+      }
+    },
+    {
+      "at": "2026-11-28T21:20:19.721Z",
+      "name": "choose_job",
+      "args": [
+        "terrain5_3-person-4145",
+        {
+          "key": "move_to_here"
+        },
+        "terrain5_3-1003"
+      ]
+    },
+    {
+      "at": "2026-11-28T21:20:20.194Z",
+      "name": "set_speed",
+      "args": [
+        "normal"
+      ]
+    },
+    {
+      "at": "2026-11-28T21:21:21.074Z",
+      "name": "set_speed",
+      "args": [
+        "normal"
+      ]
+    },
+    {
+      "freeWindow": {
+        "id": "w6_3-social-116",
+        "days": 0.46180555555555525
+      }
+    },
+    {
+      "at": "2026-11-28T21:21:29.803Z",
+      "name": "select_entity",
+      "args": [
+        "w6_3-social-116",
+        false
+      ]
+    },
+    {
+      "at": "2026-11-28T21:21:30.272Z",
+      "name": "talk_to",
+      "args": [
+        "w6_3-social-116",
+        "chat",
+        {
+          "approachOnly": true
+        }
+      ],
+      "acceptedJobs": [
+        {
+          "approachOnly": true,
+          "id": "task-3",
+          "job": {
+            "key": "chat"
+          },
+          "targetId": "w6_3-social-116",
+          "progress": 0,
+          "chatStartedAt": 0.46180555555555525
+        }
+      ]
+    },
+    {
+      "at": "2026-11-28T21:21:49.083Z",
+      "name": "set_speed",
+      "args": [
+        "normal"
+      ]
+    },
+    {
+      "observation": {
+        "target": "w6_3-social-116",
+        "start": 0.46180555555555525,
+        "positions": [
+          {
+            "x": 2254.1450610915713,
+            "y": 1405.3017743885036,
+            "days": 0.4624999999999997
+          },
+          {
+            "x": 2252.927271263243,
+            "y": 1389.3481858287464,
+            "days": 0.4812499999999996
+          },
+          {
+            "x": 2251.7094814349143,
+            "y": 1373.3945972689892,
+            "days": 0.48194444444444406
+          }
+        ],
+        "tasks": [
+          "wait_for",
+          null,
+          "walk_to"
+        ],
+        "end": {
+          "days": 0.48194444444444406,
+          "chat": false,
+          "player": {
+            "x": 2279.5743111810784,
+            "y": 1311.2739844428381,
+            "id": "terrain5_3-person-4145"
+          },
+          "target": {
+            "id": "w6_3-social-116",
+            "x": 2251.7094814349143,
+            "y": 1373.3945972689892
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-28T21:22:23.287Z",
+      "name": "select_entity",
+      "args": [
+        "w6_3-social-116",
+        false
+      ]
+    },
+    {
+      "at": "2026-11-28T21:22:24.039Z",
+      "name": "talk_to",
+      "args": [
+        "w6_3-social-116",
+        "chat",
+        {}
+      ],
+      "acceptedJobs": [
+        {
+          "id": "task-4",
+          "job": {
+            "key": "chat"
+          },
+          "targetId": "w6_3-social-116",
+          "progress": 0,
+          "chatStartedAt": 0.48194444444444406
+        }
+      ]
+    },
+    {
+      "at": "2026-11-28T21:22:42.983Z",
+      "name": "set_speed",
+      "args": [
+        "normal"
+      ]
+    },
+    {
+      "observation": {
+        "target": "w6_3-social-116",
+        "start": 0.48194444444444406,
+        "positions": [
+          {
+            "x": 2251.7094814349143,
+            "y": 1373.3945972689892,
+            "days": 0.48194444444444406
+          },
+          {
+            "x": 2250.491691606586,
+            "y": 1357.441008709232,
+            "days": 0.48194444444444406
+          }
+        ],
+        "tasks": [
+          "walk_to"
+        ],
+        "end": {
+          "days": 0.48194444444444406,
+          "chat": true,
+          "player": {
+            "x": 2279.5743111810784,
+            "y": 1311.2739844428381,
+            "id": "terrain5_3-person-4145"
+          },
+          "target": {
+            "id": "w6_3-social-116",
+            "x": 2250.491691606586,
+            "y": 1357.441008709232
+          }
+        }
+      }
+    }
+  ],
+  "frames": [
+    {
+      "file": "01-seed13-arrival.png",
+      "days": 0.375,
+      "seed": 13,
+      "player": "terrain5_3-person-4145",
+      "position": {
+        "x": 2008,
+        "y": 227.84609690826525,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "chat": null,
+      "body": "This region\n9am, Day 1 Of Spring, Year 1 · Rain\nSelect the edge of visible ground and choose Move here to find another neighbour.\n◇ World map · M\n◎ You\nEnergy 75 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1"
+    },
+    {
+      "file": "02-village-walk.png",
+      "days": 0.411111111111111,
+      "seed": 13,
+      "player": "terrain5_3-person-4145",
+      "position": {
+        "x": 2156.5692193816535,
+        "y": 625.5190528383288,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "chat": null,
+      "body": "This region\n9am, Day 1 Of Spring, Year 1 · Rain\nAsk the neighbours whether they know your uncle Hugh Seesi.\nChat with nearby neighbour\n◇ World map · M\n◎ You\nEnergy 74 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1"
+    },
+    {
+      "file": "02-free-window.png",
+      "days": 0.4118055555555554,
+      "seed": 13,
+      "player": "terrain5_3-person-4145",
+      "position": {
+        "x": 2156.5692193816535,
+        "y": 625.5190528383288,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "chat": null,
+      "body": "This region\n9am, Day 1 Of Spring, Year 1 · Rain\nAsk the neighbours whether they know your uncle Hugh Seesi.\nChat with nearby neighbour\n◇ World map · M\n◎ You\nEnergy 74 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1"
+    },
+    {
+      "file": "03-return-to-meeting-area.png",
+      "days": 0.46180555555555525,
+      "seed": 13,
+      "player": "terrain5_3-person-4145",
+      "position": {
+        "x": 2520,
+        "y": 1347.0381056766578,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "chat": null,
+      "body": "This region\n11am, Day 1 Of Spring, Year 1 · Rain\nAsk the neighbours whether they know your uncle Hugh Seesi.\nChat with nearby neighbour\n◇ World map · M\n◎ You\nEnergy 73 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1"
+    },
+    {
+      "file": "04-move-closer-ordered.png",
+      "days": 0.46180555555555525,
+      "seed": 13,
+      "player": "terrain5_3-person-4145",
+      "position": {
+        "x": 2520,
+        "y": 1347.0381056766578,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "approachOnly": true,
+          "id": "task-3",
+          "job": {
+            "key": "chat"
+          },
+          "targetId": "w6_3-social-116",
+          "progress": 0,
+          "chatStartedAt": 0.46180555555555525
+        }
+      ],
+      "chat": null,
+      "body": "This region\n11am, Day 1 Of Spring, Year 1 · Rain\nan unknown person\n\nIdentity and household not yet known\nFarming household\n\n×\nChat\nGive a gift\nOffer help · 0 requests\n\nThey need to trust you before sharing gossip\n\nPatience: 6 / 6 slots free\n\nTOPIC TASTES · DISCOVER THEM IN CONVERSATION\n\nTRAITS YOU KNOW\n\n?\n?\n?\n\nTHEIR STORY\n\nTheir story is not yet known. Talk together to get to know them.\n\nYou have not spoken together yet. Their feelings about you are unknown.\n\nPEOPLE SEEN WITH HIM\n\n?\nOthers not yet known\n\nWHAT YOU'VE HEARD\n\nNo news yet. Ask someone who knows them.\n\nPERSONAL POSSESSIONS\n\nOpen family tree »\n0 names known · the rest show as ?\n◇ World map · M\n◎ You\nEnergy 73 / 100\nChat\nStop\nRest\nJournal · J\nVillage news 1"
+    },
+    {
+      "file": "04-move-closer-outcome.png",
+      "days": 0.48194444444444406,
+      "seed": 13,
+      "player": "terrain5_3-person-4145",
+      "position": {
+        "x": 2279.5743111810784,
+        "y": 1311.2739844428381,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [],
+      "chat": null,
+      "body": "This region\n11am, Day 1 Of Spring, Year 1 · Rain\nan unknown person\n\nIdentity and household not yet known\nFarming household\n\n×\nChat\nGive a gift\nOffer help · 0 requests\n\nThey need to trust you before sharing gossip\n\nPatience: 6 / 6 slots free\n\nTOPIC TASTES · DISCOVER THEM IN CONVERSATION\n\nTRAITS YOU KNOW\n\n?\n?\n?\n\nTHEIR STORY\n\nTheir story is not yet known. Talk together to get to know them.\n\nYou have not spoken together yet. Their feelings about you are unknown.\n\nPEOPLE SEEN WITH HIM\n\n?\nOthers not yet known\n\nWHAT YOU'VE HEARD\n\nNo news yet. Ask someone who knows them.\n\nPERSONAL POSSESSIONS\n\nOpen family tree »\n0 names known · the rest show as ?\n◇ World map · M\n◎ You\nEnergy 72 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1"
+    },
+    {
+      "file": "05-chat-after-move-ordered.png",
+      "days": 0.48194444444444406,
+      "seed": 13,
+      "player": "terrain5_3-person-4145",
+      "position": {
+        "x": 2279.5743111810784,
+        "y": 1311.2739844428381,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "id": "task-4",
+          "job": {
+            "key": "chat"
+          },
+          "targetId": "w6_3-social-116",
+          "progress": 0,
+          "chatStartedAt": 0.48194444444444406
+        }
+      ],
+      "chat": null,
+      "body": "This region\n11am, Day 1 Of Spring, Year 1 · Rain\nan unknown person\n\nIdentity and household not yet known\nFarming household\n\n×\nChat\nGive a gift\nOffer help · 0 requests\n\nThey need to trust you before sharing gossip\n\nPatience: 6 / 6 slots free\n\nTOPIC TASTES · DISCOVER THEM IN CONVERSATION\n\nTRAITS YOU KNOW\n\n?\n?\n?\n\nTHEIR STORY\n\nTheir story is not yet known. Talk together to get to know them.\n\nYou have not spoken together yet. Their feelings about you are unknown.\n\nPEOPLE SEEN WITH HIM\n\n?\nOthers not yet known\n\nWHAT YOU'VE HEARD\n\nNo news yet. Ask someone who knows them.\n\nPERSONAL POSSESSIONS\n\nOpen family tree »\n0 names known · the rest show as ?\n◇ World map · M\n◎ You\nEnergy 72 / 100\nChat\nStop\nRest\nJournal · J\nVillage news 1"
+    },
+    {
+      "file": "05-chat-after-move-outcome.png",
+      "days": 0.48194444444444406,
+      "seed": 13,
+      "player": "terrain5_3-person-4145",
+      "position": {
+        "x": 2279.5743111810784,
+        "y": 1311.2739844428381,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "id": "task-4",
+          "job": {
+            "key": "chat"
+          },
+          "targetId": "w6_3-social-116",
+          "progress": 0,
+          "chatStartedAt": 0.48194444444444406,
+          "waiting": null,
+          "assignedId": "terrain5_3-person-4145"
+        }
+      ],
+      "chat": {
+        "npcId": "w6_3-social-116",
+        "encounter": 1
+      },
+      "body": "L\nWorld paused\nLuke Thuson\nAdult · Reedford\nRegard\n16\nLUKE THUSON\nA bit of weather never hurt anyone. I'm Luke. And you'd be?\nWhat you know:\nnothing yet\nIcons spoken appear here, then drop into the row.\nThe row · match two of the same to clear them\n5 of 7 slots free\nSeason\nL\nLuke\nWilliam. Pleased to meet you.\nY\nYou\n?\nAnswers what he said\n1 icon · 0 matches\nDo you know my uncle, Hugh Seesi?\nFamily\n?\n1 icon · 0 matches\nWhat's the weather like here, as a rule?\nSeason\n◆\nMatches row\n?\n1 icon · 1 match\nWet one today.\nSeason\n◆\nMatches row\n?\n1 icon · 1 match\nOther subjects\nKnown tastes and spoken lines\nEnd chat\n2 occupied · 0 resting · 7 patience slots\nThis region\n11am, Day 1 Of Spring, Year 1 · Rain\n◇ World map · M\n◎ You\nEnergy 72 / 100\nChatting\nStop\nRest\nJournal · J\nVillage news 1"
+    },
+    {
+      "file": "06-final.png",
+      "days": 0.48194444444444406,
+      "seed": 13,
+      "player": "terrain5_3-person-4145",
+      "position": {
+        "x": 2279.5743111810784,
+        "y": 1311.2739844428381,
+        "id": "terrain5_3-person-4145"
+      },
+      "jobs": [
+        {
+          "id": "task-4",
+          "job": {
+            "key": "chat"
+          },
+          "targetId": "w6_3-social-116",
+          "progress": 0,
+          "chatStartedAt": 0.48194444444444406,
+          "waiting": null,
+          "assignedId": "terrain5_3-person-4145"
+        }
+      ],
+      "chat": {
+        "npcId": "w6_3-social-116",
+        "encounter": 1
+      },
+      "body": "L\nWorld paused\nLuke Thuson\nAdult · Reedford\nRegard\n16\nLUKE THUSON\nA bit of weather never hurt anyone. I'm Luke. And you'd be?\nWhat you know:\nnothing yet\nIcons spoken appear here, then drop into the row.\nThe row · match two of the same to clear them\n5 of 7 slots free\nSeason\nL\nLuke\nWilliam. Pleased to meet you.\nY\nYou\n?\nAnswers what he said\n1 icon · 0 matches\nDo you know my uncle, Hugh Seesi?\nFamily\n?\n1 icon · 0 matches\nWhat's the weather like here, as a rule?\nSeason\n◆\nMatches row\n?\n1 icon · 1 match\nWet one today.\nSeason\n◆\nMatches row\n?\n1 icon · 1 match\nOther subjects\nKnown tastes and spoken lines\nEnd chat\n2 occupied · 0 resting · 7 patience slots\nThis region\n11am, Day 1 Of Spring, Year 1 · Rain\n◇ World map · M\n◎ You\nEnergy 72 / 100\nChatting\nStop\nRest\nJournal · J\nVillage news 1"
+    }
+  ],
+  "errors": [],
+  "originalTargets": [
+    {
+      "id": "w5_3-social-95",
+      "position": {
+        "id": "w5_3-social-95",
+        "x": 2520,
+        "y": 1143.1535329954588
+      },
+      "unavailable": null,
+      "route": {
+        "route": [
+          {
+            "id": "terrain5_3-740",
+            "exit": 2
+          },
+          {
+            "id": "terrain5_3-696",
+            "exit": 1,
+            "entrance": 5
+          },
+          {
+            "id": "terrain5_3-697",
+            "exit": 1,
+            "entrance": 4
+          },
+          {
+            "id": "terrain5_3-698",
+            "exit": 1,
+            "entrance": 4
+          },
+          {
+            "id": "terrain5_3-699",
+            "exit": 1,
+            "entrance": 4
+          },
+          {
+            "id": "terrain5_3-700",
+            "exit": 1,
+            "entrance": 4
+          },
+          {
+            "id": "terrain5_3-701",
+            "exit": 1,
+            "entrance": 4
+          },
+          {
+            "id": "terrain5_3-702",
+            "exit": 0,
+            "entrance": 4
+          },
+          {
+            "id": "terrain5_3-747",
+            "exit": 5,
+            "entrance": 3
+          },
+          {
+            "id": "terrain5_3-791",
+            "exit": 0,
+            "entrance": 2
+          },
+          {
+            "id": "terrain5_3-835",
+            "exit": 1,
+            "entrance": 3
+          },
+          {
+            "id": "terrain5_3-836",
+            "exit": 0,
+            "entrance": 4
+          },
+          {
+            "id": "terrain5_3-879",
+            "exit": 0,
+            "entrance": 3
+          },
+          {
+            "id": "terrain5_3-921",
+            "exit": 0,
+            "entrance": 3
+          },
+          {
+            "id": "terrain5_3-962",
+            "exit": 5,
+            "entrance": 3
+          },
+          {
+            "id": "terrain5_3-1001",
+            "entrance": 2
+          }
+        ],
+        "legs": [
+          {
+            "id": "terrain5_3-740",
+            "points": [
+              {
+                "x": 1935,
+                "y": 233.82685902179838
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-696",
+            "points": [
+              {
+                "x": 1890,
+                "y": 311.76914536239786
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-697",
+            "points": [
+              {
+                "x": 1890,
+                "y": 415.6921938165305
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-698",
+            "points": [
+              {
+                "x": 1890,
+                "y": 519.6152422706631
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-699",
+            "points": [
+              {
+                "x": 1890,
+                "y": 623.5382907247957
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-700",
+            "points": [
+              {
+                "x": 1890,
+                "y": 727.4613391789284
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-701",
+            "points": [
+              {
+                "x": 1890,
+                "y": 831.384387633061
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-702",
+            "points": [
+              {
+                "x": 1935,
+                "y": 909.3266739736605
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-747",
+            "points": [
+              {
+                "x": 2025,
+                "y": 909.3266739736605
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-791",
+            "points": [
+              {
+                "x": 2115,
+                "y": 909.3266739736605
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-835",
+            "points": [
+              {
+                "x": 2160,
+                "y": 987.26896031426
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-836",
+            "points": [
+              {
+                "x": 2205,
+                "y": 1065.2112466548592
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-879",
+            "points": [
+              {
+                "x": 2295,
+                "y": 1117.1727708819258
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-921",
+            "points": [
+              {
+                "x": 2385,
+                "y": 1169.1342951089919
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-962",
+            "points": [
+              {
+                "x": 2475,
+                "y": 1169.1342951089919
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-1001",
+            "points": [
+              {
+                "x": 2498.0315399378956,
+                "y": 1103.880300858293
+              }
+            ]
+          }
+        ],
+        "point": {
+          "x": 2498.0315399378956,
+          "y": 1103.880300858293
+        }
+      }
+    },
+    {
+      "id": "w5_3-social-102",
+      "position": {
+        "id": "w5_3-social-102",
+        "x": 2430,
+        "y": 1402.9611541307904
+      },
+      "unavailable": null,
+      "route": {
+        "route": [
+          {
+            "id": "terrain5_3-740",
+            "exit": 2
+          },
+          {
+            "id": "terrain5_3-696",
+            "exit": 1,
+            "entrance": 5
+          },
+          {
+            "id": "terrain5_3-697",
+            "exit": 1,
+            "entrance": 4
+          },
+          {
+            "id": "terrain5_3-698",
+            "exit": 1,
+            "entrance": 4
+          },
+          {
+            "id": "terrain5_3-699",
+            "exit": 1,
+            "entrance": 4
+          },
+          {
+            "id": "terrain5_3-700",
+            "exit": 1,
+            "entrance": 4
+          },
+          {
+            "id": "terrain5_3-701",
+            "exit": 1,
+            "entrance": 4
+          },
+          {
+            "id": "terrain5_3-702",
+            "exit": 1,
+            "entrance": 4
+          },
+          {
+            "id": "terrain5_3-703",
+            "exit": 1,
+            "entrance": 4
+          },
+          {
+            "id": "terrain5_3-704",
+            "exit": 1,
+            "entrance": 4
+          },
+          {
+            "id": "terrain5_3-705",
+            "exit": 0,
+            "entrance": 4
+          },
+          {
+            "id": "terrain5_3-750",
+            "exit": 0,
+            "entrance": 3
+          },
+          {
+            "id": "terrain5_3-795",
+            "exit": 0,
+            "entrance": 3
+          },
+          {
+            "id": "terrain5_3-839",
+            "exit": 0,
+            "entrance": 3
+          },
+          {
+            "id": "terrain5_3-882",
+            "exit": 0,
+            "entrance": 3
+          },
+          {
+            "id": "terrain5_3-924",
+            "exit": 5,
+            "entrance": 3
+          },
+          {
+            "id": "terrain5_3-964",
+            "entrance": 2
+          }
+        ],
+        "legs": [
+          {
+            "id": "terrain5_3-740",
+            "points": [
+              {
+                "x": 1935,
+                "y": 233.82685902179838
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-696",
+            "points": [
+              {
+                "x": 1890,
+                "y": 311.76914536239786
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-697",
+            "points": [
+              {
+                "x": 1890,
+                "y": 415.6921938165305
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-698",
+            "points": [
+              {
+                "x": 1890,
+                "y": 519.6152422706631
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-699",
+            "points": [
+              {
+                "x": 1890,
+                "y": 623.5382907247957
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-700",
+            "points": [
+              {
+                "x": 1890,
+                "y": 727.4613391789284
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-701",
+            "points": [
+              {
+                "x": 1890,
+                "y": 831.384387633061
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-702",
+            "points": [
+              {
+                "x": 1890,
+                "y": 935.3074360871937
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-703",
+            "points": [
+              {
+                "x": 1890,
+                "y": 1039.2304845413262
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-704",
+            "points": [
+              {
+                "x": 1890,
+                "y": 1143.1535329954588
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-705",
+            "points": [
+              {
+                "x": 1935,
+                "y": 1221.0958193360584
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-750",
+            "points": [
+              {
+                "x": 2025,
+                "y": 1273.0573435631245
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-795",
+            "points": [
+              {
+                "x": 2115,
+                "y": 1325.018867790191
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-839",
+            "points": [
+              {
+                "x": 2205,
+                "y": 1376.9803920172571
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-882",
+            "points": [
+              {
+                "x": 2295,
+                "y": 1428.9419162443237
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-924",
+            "points": [
+              {
+                "x": 2385,
+                "y": 1428.9419162443237
+              }
+            ]
+          },
+          {
+            "id": "terrain5_3-964",
+            "points": [
+              {
+                "x": 2414.79085582601,
+                "y": 1360.609271840923
+              }
+            ]
+          }
+        ],
+        "point": {
+          "x": 2414.79085582601,
+          "y": 1360.609271840923
+        }
+      }
+    }
+  ],
+  "immediateFailureLimit": "No awake free resident with a blocked approach at arrival.",
+  "moveCloserResult": {
+    "accepted": true,
+    "days": 0.48194444444444406,
+    "chat": false,
+    "player": {
+      "x": 2279.5743111810784,
+      "y": 1311.2739844428381,
+      "id": "terrain5_3-person-4145"
+    },
+    "target": {
+      "id": "w6_3-social-116",
+      "x": 2251.7094814349143,
+      "y": 1373.3945972689892
+    },
+    "hours": 0.4833333333333316
+  },
+  "moveCloserDistance": 68.08391347946498,
+  "chatAfterMove": {
+    "accepted": true,
+    "days": 0.48194444444444406,
+    "chat": true,
+    "player": {
+      "x": 2279.5743111810784,
+      "y": 1311.2739844428381,
+      "id": "terrain5_3-person-4145"
+    },
+    "target": {
+      "id": "w6_3-social-116",
+      "x": 2250.491691606586,
+      "y": 1357.441008709232
+    },
+    "hours": 0
+  }
+}

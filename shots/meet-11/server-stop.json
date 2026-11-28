@@ -1,0 +1,12 @@
+{
+  "pid": 155670,
+  "cwd": "/home/cp/code/tk-meet-11",
+  "command": [
+    "python3",
+    "scripts/serve-frozen.py",
+    "dist",
+    "--port",
+    "8191"
+  ],
+  "signal": "SIGTERM"
+}

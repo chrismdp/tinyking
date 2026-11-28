@@ -1,0 +1,6 @@
+page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8191/?seed=13
+Call log:
+[2m  - navigating to "http://127.0.0.1:8191/?seed=13", waiting until "load"[22m
+
+    at /home/cp/code/tk-meet-11/shots/meet-11/play.cjs:60:16
+BROWSER CLOSED

@@ -171,10 +171,12 @@ Known deaths replace living-relative questions with condolences.
 
 An NPC request always gives the player an accept or decline choice. A referral
 always gives the player a closing reply. These responses remain available when
-the row is full, including in tired chats. They do not need an extra patience
+the row is full, including when Tired icons occupy cells. They do not need an extra patience
 slot. If the row filled at the offer, the chat ends after the response and its
 NPC reply. Otherwise, the chat continues with its usual patience. The visible
 row still keeps its normal maximum size.
+
+The player’s tiredness does not reduce conversation space or end a chat. The other person’s tiredness adds visible, locked Tired icons at the start. Above 1.2, these leave half the usual row usable, rounded down. Above 1.8, they leave two usable cells. Tired icons cannot match and stay until closing, including through saves and reloads. They do not consume recovery slots after closing. The row retains at least two cells beyond Tired icons if regard falls. Entry checks, nearby hints and evening callers count those occupied cells. They require three free cells, or two when only two remain beyond Tired icons. The existing need-for-rest refusal still applies before an approach.
 
 Each player remembers the last eight spoken NPC row IDs for each reply purpose across people. The
 wording selector skips those IDs when another eligible wording exists. It also

@@ -12,17 +12,19 @@ The keeping question uses the listener's portrait. Its pair uses their real
 reaction to talking about themselves. Family and Moods always include an
 eligible keeping question alongside required answers in the four choices.
 
-The panel shows the remaining patience slots. The NPC's actual ring and goodwill set the maximum, from six to twelve when rested. Surviving icons spend slots when the chat closes. Slots recover over game hours, faster with closer relationships. Unmatched icons stay until a matching line removes the pair. The panel labels occupied and resting slots. A full row ends the chat after any pending answer.
+The panel shows the remaining patience slots. The NPC's actual ring and goodwill set the maximum, from six to twelve. Surviving spoken icons spend slots when the chat closes. Slots recover over game hours, faster with closer relationships. Unmatched icons stay until a matching line removes the pair. The panel labels occupied and resting slots. A full row ends the chat after any pending answer.
+
+The other person starts with locked Tired icons when their tiredness is above 1.2. These leave half the usual row usable, rounded down. Above 1.8, they leave two usable cells. The visible row keeps its full size. Tired icons cannot match and stay until the chat ends. They do not become resting slots when it closes. If regard falls during the chat, the row keeps at least two cells beyond its Tired icons. The player’s own tiredness never changes the row or ends a chat. Energy remains the player’s daily budget. Someone whose planner says they need rest still refuses the approach.
 
 The person sheet shows only discovered topic and mood tastes. A pop reveals only the tested taste. Pops do not change the player's regard in version one. The reaction text states the NPC's name and the signed change.
 
 The shipped data contains 1,517 authored rows in `src/data/conversation_lines.json`. The engine binds each row to people, events, activities, needs and knowledge. A missing binding or false condition rejects the row. Selection chooses a purpose and a real situation, then uses seeded weights for the wording. Spoken IDs cannot repeat during a chat. Catalogue account IDs include the event identity, so different events of one type remain available. The NPC avoids their last wording for that situation on the next encounter.
 
-Each NPC question, name request, offer, referral or warning declares `expects` in the catalogue. Player answers declare `answers`. A direct answer stays among the next choices even when the row is full, the player is tired, another subject is selected, or ordinary topics have been spent. The chat finishes its pending exchange before applying its usual closing rule.
+Each NPC question, name request, offer, referral or warning declares `expects` in the catalogue. Player answers declare `answers`. A direct answer stays among the next choices even when the row is full, another subject is selected, or ordinary topics have been spent. The chat finishes its pending exchange before applying its usual closing rule.
 
 Villagers can approach the player through the same navigation and open this paused panel with any authored opening. Woodland witnesses use this path. The warning seeds Village and Woodland icons; both catalogue replies stop forbidden cutting and preserve the fixed witness and elder losses. These consequential lines do not add matching rewards. The defiant reply also adds a grievance and records the defiance as a real event.
 
-Chat requires three free cells. The opening supplies two icons, or three when at least five cells are free. This gives the player a match from the first turn.
+Chat requires three free cells, or two when Tired icons leave only two usable cells. Resting slots and Tired icons both occupy cells before the opening. The opening supplies two icons, or three when at least five cells are free. This gives the player a match from the first turn.
 
 Other subjects offers family, work, news, help, village and season choices. Ordinary chats include weather, questions about the lands and questions about open needs. The lands use real villages, routes, terrain and recorded journeys. Heard needs become the next-step hint. A referral does not authorise acceptance. The requester must ask in person.
 
@@ -48,7 +50,7 @@ Pushing a stranger for work costs two goodwill and gets a rebuff. Ordinary help 
 
 A grievance cannot match another icon. It uses one slot until the conversation closes and costs an extra two goodwill when added. Woodland defiance keeps the warning's existing costs and adds this extra loss. The defiance event records the player, witness, village, chosen line and spoken words. Both participants know it. An event sentence and authored account support later disclosure. Villagers can pass this permitted account through later conversations and audible snippets.
 
-When the NPC asks for an answer, the direct answer leads the choices. At most one maternal family-search question appears beside it. A full or tired row still permits the required answer.
+When the NPC asks for an answer, the direct answer leads the choices. At most one maternal family-search question appears beside it. A full row still permits the required answer, including when Tired icons occupy cells.
 
 ## Moods and evasive answers
 

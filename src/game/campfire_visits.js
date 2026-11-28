@@ -67,7 +67,8 @@ function invite(s,idle) {
     const bond=e.relationships[id].known[actor];
     if(bond?.goodwill<0 || s.social?.avoidance?.[[id,actor].sort().join(":")]>s.days)return false;
     const alone=!actualHome(s,id)&&!Object.keys(e.relationships[id].known).some(other=>other!=id && isResident(s,other) && e.personable[other]&&!e.personable[other].dead);
-    return (alone || disposition(s,id,actor)!="hate") && patience(s,actor,id).free>=3;
+    const slots=patience(s,actor,id);
+    return (alone || disposition(s,id,actor)!="hate") && slots.free>=slots.minimum;
   }).sort((a,b)=>{
     const friends=id=>["personal","intimate"].includes(e.relationships[id].known[actor]?.ring);
     return Number(friends(b))-Number(friends(a)) || hashUnit(s.peopleSeed+":fire_guest:"+day+":"+a)-hashUnit(s.peopleSeed+":fire_guest:"+day+":"+b);

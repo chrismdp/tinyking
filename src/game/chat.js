@@ -25,7 +25,8 @@ const mapping={woodland:[["generous","hard-working"],["greedy"]],family:[["gener
 const clamp=(v,n)=>Math.max(-n,Math.min(n,v));
 const traitWeight=(s,id,t)=>{const p=s.ecs.personality[id];return Number(p.traits.includes(t))+Number(p.likes.includes(t))-Number(p.dislikes.includes(t));};
 export function topicScore(s,id,topic) {const [add,sub]=mapping[topic];return clamp(add.reduce((v,t)=>v+traitWeight(s,id,t),0)-sub.reduce((v,t)=>v+traitWeight(s,id,t),0),2);}
-export const iconKey=i=>i.kind=="grievance"?"grievance":i.kind=="person"?"person:"+i.personId:i.kind+":"+i.key;
+export const lockedIcon=i=>i.kind=="grievance"||i.kind=="tired";
+export const iconKey=i=>lockedIcon(i)?i.kind:i.kind=="person"?"person:"+i.personId:i.kind+":"+i.key;
 
 // These exchanges welcome help or acknowledge someone else's feelings.
 // A dislike of the subject is not displeasure with that act of kindness.
@@ -58,7 +59,7 @@ function lineRisk(s,c,line) {
 function rowAfter(c,line) {
   const row=[...c.row],popped=[];
   for(const icon of line.icons) {
-    const at=icon.kind=="grievance"?-1:row.findIndex(x=>x.kind!="grievance"&&iconKey(x)==iconKey(icon));
+    const at=lockedIcon(icon)?-1:row.findIndex(x=>!lockedIcon(x)&&iconKey(x)==iconKey(icon));
     if(at<0)row.push({...icon});else {row.splice(at,1);popped.push(icon);}
   }
   if(line.defiant||line.risk?.grievance)row.push({kind:"grievance"});
@@ -434,10 +435,9 @@ export function speakLine(s,line) {
   if(line.speaker=="player"&&!c.completed) {c.completed=true;completeConversation(s,c.actorId,c.npcId,false);pair.contacts=(pair.contacts||0)+1;recogniseConversation(s,c.actorId,c.npcId,[]);}
   const p=patience(s,c.actorId,c.npcId);
   pair.resting=p.resting;
-  // Required answers may overflow a tired row. Preserve permanent grievances
+  // Required answers may overflow the row. Preserve all locked cells
   // first, then only as many ordinary icons as the visible row can hold.
-  const grievances=c.row.filter(i=>i.kind=="grievance");
-  c.row=[...grievances,...c.row.filter(i=>i.kind!="grievance")].slice(0,Math.max(0,p.max-p.resting));
+  c.row=[...c.row.filter(lockedIcon),...c.row.filter(i=>!lockedIcon(i))].slice(0,Math.max(0,p.max-p.resting));
   spoken.presentation.after=snapshot();
   if(c.meetingQueued) {endChat(s,"meeting_queued");closeChat(s);return true;}
   const awaitsAnswer=line.speaker=="player"&&(line.resolve||line.effects?.some(e=>["set_reply_purpose","court_player","propose_marriage"].includes(e.op)));
@@ -492,7 +492,6 @@ export function chooseLine(s,key) {
   if(c.marriageAccepted){c.focus=null;return true;}
   if(line.family=="proposal"){c.focus=null;return true;}
   if(!c.endReason && !c.expectation && !c.closingReply && c.finishAfterReply)endChat(s,c.closeReason||(c.row.length+patience(s,c.actorId,c.npcId).resting>=patience(s,c.actorId,c.npcId).max?"row_full":"exchange_complete"));
-  if(!c.endReason && !c.expectation && !c.closingReply && patience(s,c.actorId,c.npcId).max==2)endChat(s,"tired");
   c.focus=null;
   return true;
 }
@@ -514,7 +513,7 @@ export function closeChat(s,{interrupted=false}={}) {
   if(!interrupted&&c.expectation=="warning")return false;
   if(!c.endReason)endChat(s,"player_ended");
   const pair=chatRecord(s,c.actorId,c.npcId),p=patience(s,c.actorId,c.npcId);
-  pair.resting=Math.min(p.max,p.resting+c.row.length);
+  pair.resting=Math.min(p.max,p.resting+c.row.filter(i=>i.kind!="tired").length);
   (s.chat.history ||= []).push({actorId:c.actorId,npcId:c.npcId,day:s.days,encounter:c.encounter,endReason:c.endReason,lines:c.transcript});
   const target=s.ecs.planner?.[c.npcId];if(target?.world.capturedBy==c.actorId)target.world.capturedBy=null;
   const taskId=c.taskId;
@@ -537,7 +536,8 @@ export function openChat(s,actor,npc,options={}) {
   const key=[actor,npc].sort().join(":");if(!options.required&&s.social?.avoidance?.[key]>s.days)return false;
   if(!options.required&&patience(s,actor,npc).free<patience(s,actor,npc).minimum)return false;
   const knewBefore=!!e.relationships[npc]?.known[actor],pair=chatRecord(s,actor,npc);
-  const c=s.chat.active={actorId:actor,npcId:npc,encounter:++pair.encounters,knewBefore,phase:"opening",tags:[],row:[],usedIds:[],transcript:[],
+  const fillers=patience(s,actor,npc).fillers;
+  const c=s.chat.active={actorId:actor,npcId:npc,encounter:++pair.encounters,knewBefore,phase:"opening",tags:[],row:Array.from({length:fillers},()=>({kind:"tired"})),usedIds:[],transcript:[],
     initiatedBy:options.initiatedBy,context:options.context,required:options.required,
     taskId:!options.initiatedBy&&e.manager?.[actor]?.jobs.find(j=>j.job.key=="chat" && j.targetId==npc && !j.failed)?.id,subjectId:e.manager?.[actor]?.jobs.find(j=>j.assignedId==actor)?.aboutId,activity:e.planner?.[actor]?.world.chatActivity||snapshotActivity(s,npc),mode:"ordinary",
     startRanks:{[npc]:Math.max(0,RINGS.indexOf(e.relationships?.[npc]?.known[actor]?.ring)),[actor]:Math.max(0,RINGS.indexOf(e.relationships?.[actor]?.known[npc]?.ring))}};

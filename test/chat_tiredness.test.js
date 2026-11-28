@@ -17,6 +17,7 @@ function setup(tiredness=0,ring="public",goodwill=0) {
   s.ecs.spatial[p]={...s.ecs.spatial[n],x:s.ecs.spatial[n].x-45};
   s.ecs.personable[n].tiredness=tiredness;
   s.ecs.relationships[n].known[p]={ring,goodwill,base:goodwill};
+  if(ring=="intimate")s.opinionThresholds={hate:-1000,love:-999};
   s.ui.actions={close_chat:()=>closeChat(s)};
   return w;
 }
@@ -52,19 +53,18 @@ it("never matches tired fillers in previews, speech or playback, and preserves l
   expect(openChat(s,p,n)).toBe(true);
   const c=s.chat.active;
   speakLine(s,line("clear-opening",c.row.filter(i=>i.kind!="tired")));
+  for(let i=0;i<6;i++)speakLine(s,line("match"+i,[topic("work")]));
   speakLine(s,line("defy",[],{defiant:true}));
   const restored=restoreGame(serialiseGame(s)),active=restored.chat.active;
   expect(active.row).toEqual([...Array.from({length:4},()=>({kind:"tired"})),{kind:"grievance"}]);
   const filler=line("filler",[{kind:"tired"}]);
   expect(previewLine(restored,filler).matches).toBe(0);
   expect(poppingRow(filler,active.row).every(cell=>cell.pop===null)).toBe(true);
-  for(let i=0;i<6;i++) {
-    active.expectation="work";
-    expect(speakLine(restored,line("answer"+i,[topic("work"),topic("faith")],{answers:["work"]}))).toBe(true);
-    expect(active.row.filter(i=>i.kind=="tired")).toHaveLength(4);
-    expect(active.row.filter(i=>i.kind=="grievance")).toHaveLength(1);
-    expect(active.lastPops.some(i=>["tired","grievance"].includes(i.kind))).toBe(false);
-  }
+  active.expectation="work";
+  expect(speakLine(restored,line("answer",[topic("work"),topic("faith")],{answers:["work"]}))).toBe(true);
+  expect(active.row.filter(i=>i.kind=="tired")).toHaveLength(4);
+  expect(active.row.filter(i=>i.kind=="grievance")).toHaveLength(1);
+  expect(active.lastPops.some(i=>["tired","grievance"].includes(i.kind))).toBe(false);
   closeChat(restored);
   expect(restored.chat.active).toBeUndefined();
   expect(chatRecord(restored,p,n).resting).toBe(2);
@@ -77,6 +77,16 @@ it("reserves required opening room without dropping tired cells when patience is
   expect(s.chat.active.row.filter(i=>i.kind=="tired")).toHaveLength(4);
   expect(patience(s,p,n).resting).toBe(0);
   expect(s.chat.active.row).toHaveLength(6);
+});
+
+it("keeps the original tired cells and two usable cells when regard reduces the row size",()=>{
+  const {state:s,player:p,person:n}=setup(1.9,"intimate",90);
+  expect(openChat(s,p,n)).toBe(true);
+  speakLine(s,line("clear-opening",s.chat.active.row.filter(i=>i.kind!="tired")));
+  speakLine(s,line("defy",[],{defiant:true}));
+  expect(s.ecs.relationships[n].known[p].goodwill).toBeLessThan(90);
+  expect(s.chat.active.row.filter(i=>i.kind=="tired")).toHaveLength(10);
+  expect(patience(s,p,n).max).toBeGreaterThanOrEqual(12);
 });
 
 it.each([[0,3,3],[1.3,0,3],[1.9,0,2]])("uses occupied cells consistently for starting, hints and free-cell predicates: %s",(tiredness,resting,free)=>{

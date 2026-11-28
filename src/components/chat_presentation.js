@@ -1,13 +1,14 @@
-import { TOPICS, MOODS, iconKey, chatPersonName } from "game/chat";
+import { TOPICS, MOODS, iconKey, chatPersonName, lockedIcon } from "game/chat";
 import { personLabel } from "game/knowledge";
 
-export const iconLabel=(s,icon)=>icon.kind=="topic"?TOPICS[icon.key]:icon.kind=="mood"?MOODS[icon.key]:icon.kind=="grievance"?"Grievance":icon.personId==s.ui.playerId?"You":personLabel(s,icon.personId,id=>chatPersonName(s,id));
+export const iconLabel=(s,icon)=>icon.kind=="topic"?TOPICS[icon.key]:icon.kind=="mood"?MOODS[icon.key]:icon.kind=="grievance"?"Grievance":icon.kind=="tired"?"Tired":icon.personId==s.ui.playerId?"You":personLabel(s,icon.personId,id=>chatPersonName(s,id));
 export function knownReaction(icon,learned={}) {
   if(icon.kind=="topic")return learned.topicTastes?.[icon.key]??null;
   if(icon.kind=="mood")return learned.moodTastes?.[icon.key]??null;
   return learned.personReactions?.[icon.personId]?.score??null;
 }
 export function explainIcon(s,icon,learned) {
+  if(icon.kind=="tired")return "Tired: they are tired and do not want a long chat. This cell cannot match and stays until the chat ends.";
   const label=iconLabel(s,icon),who=iconLabel(s,{kind:"person",personId:s.chat.active.npcId});
   if(icon.kind=="grievance")return "Grievance: locked. It cannot match and takes a slot until this chat ends.";
   const score=knownReaction(icon,learned),kind=icon.kind=="person"?"person":icon.kind;
@@ -61,7 +62,7 @@ export function poppingRow(line,row) {
   const result=row.map(icon=>({icon,pop:null}));
   const pending=[...(line.pops||[])];
   for(const icon of line.icons||[]) {
-    const at=icon.kind=="grievance"?-1:result.findIndex(cell=>!cell.pop&&iconKey(cell.icon)==iconKey(icon));
+    const at=lockedIcon(icon)?-1:result.findIndex(cell=>!cell.pop&&!lockedIcon(cell.icon)&&iconKey(cell.icon)==iconKey(icon));
     if(at<0)result.push({icon,pop:null});
     else result[at].pop=pending.splice(pending.findIndex(p=>iconKey(p)==iconKey(icon)),1)[0]||{...icon,amount:0};
   }

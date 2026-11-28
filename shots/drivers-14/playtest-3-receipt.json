@@ -1,0 +1,22 @@
+{
+  "name": "playtest-3",
+  "command": [
+    "flock",
+    "-w",
+    "7200",
+    "/tmp/27agents-gate.lock",
+    "npm",
+    "run",
+    "playtest",
+    "--",
+    "http://localhost:8194/"
+  ],
+  "started": "2026-11-28T21:26:10Z",
+  "pid": 158854,
+  "exit": 1,
+  "finished": "2026-11-28T21:51:26Z",
+  "seconds": 1516.728,
+  "failLines": [
+    "FAIL the arrival starts without camp, walks two hexes, makes camp and hands over standing in 4\u20136 seconds - {\"seconds\":6.054699999999254,\"noCamp\":true,\"steps\":2,\"walked\":true,\"nearCamp\":true,\"standing\":true,\"bundle\":true,\"locked\":true,\"gameDays\":0}"
+  ]
+}

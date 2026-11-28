@@ -1,0 +1,279 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "name": "the world loads and reports the seed requested by the URL or served world",
+      "ok": true,
+      "detail": {
+        "loaded": true,
+        "seed": 13,
+        "expectedSeed": 13,
+        "source": "served world",
+        "matches": true
+      }
+    },
+    {
+      "name": "the arrival starts without camp, walks two hexes, makes camp and hands over standing in 4–6 seconds",
+      "ok": false,
+      "detail": {
+        "seconds": 6.054699999999254,
+        "noCamp": true,
+        "steps": 2,
+        "walked": true,
+        "nearCamp": true,
+        "standing": true,
+        "bundle": true,
+        "locked": true,
+        "gameDays": 0
+      }
+    },
+    {
+      "name": "the player starts at a camp with a bedroll and no house",
+      "ok": true
+    },
+    {
+      "name": "a waiting build is replaced by explicit chopping and finishes on a new build order",
+      "ok": true
+    },
+    {
+      "name": "clicking a villager selects it",
+      "ok": true,
+      "detail": {
+        "selected": "terrain5_3-person-4145"
+      }
+    },
+    {
+      "name": "explicit Cut down work makes natural terrain eligible for designation",
+      "ok": true,
+      "detail": {
+        "site": {
+          "id": "terrain5_3-694",
+          "trees": [
+            "terrain5_3-2309"
+          ],
+          "eligible": true,
+          "distance": 211.80033736339502
+        },
+        "after": [
+          {
+            "id": "terrain5_3-739",
+            "trees": [],
+            "eligible": true,
+            "distance": 96.18618445634972
+          },
+          {
+            "id": "terrain5_3-695",
+            "trees": [],
+            "eligible": true,
+            "distance": 100.01252583764267
+          },
+          {
+            "id": "terrain5_3-784",
+            "trees": [],
+            "eligible": true,
+            "distance": 100.5446705613693
+          },
+          {
+            "id": "terrain5_3-694",
+            "trees": [],
+            "eligible": true,
+            "distance": 173.18872186793104
+          },
+          {
+            "id": "terrain5_3-568",
+            "trees": [],
+            "eligible": true,
+            "distance": 359.786746719095
+          },
+          {
+            "id": "terrain5_3-569",
+            "trees": [],
+            "eligible": true,
+            "distance": 376.6359980895185
+          },
+          {
+            "id": "terrain5_3-613",
+            "trees": [],
+            "eligible": true,
+            "distance": 459.05170475586533
+          }
+        ]
+      }
+    },
+    {
+      "name": "clicking a tile opens its job menu, and Move here starts an order",
+      "ok": true,
+      "detail": {
+        "target": "terrain5_3-794"
+      }
+    },
+    {
+      "name": "the current order appears in the status strip",
+      "ok": true
+    },
+    {
+      "name": "Chat starts a personal order from the person panel",
+      "ok": true,
+      "detail": {
+        "person": "w6_3-social-82"
+      }
+    },
+    {
+      "name": "the person panel has no Recruit order",
+      "ok": true
+    },
+    {
+      "name": "Create Field, Create Stockpile and Cut down can be ordered from the popups",
+      "ok": true,
+      "detail": {
+        "fieldTile": "terrain5_3-796",
+        "stockpileTile": "terrain5_3-694",
+        "tree": "terrain5_3-2263"
+      }
+    },
+    {
+      "name": "the player walks to the ordered tile",
+      "ok": true,
+      "detail": {
+        "walker": "terrain5_3-person-4145",
+        "from": 149,
+        "to": 4
+      }
+    },
+    {
+      "name": "the completed task leaves the panel",
+      "ok": true
+    },
+    {
+      "name": "Chat pauses the world, chosen lines make contact and End chat releases the panel",
+      "ok": true,
+      "detail": {
+        "person": "w6_3-social-116",
+        "lines": [
+          {
+            "id": "player.introduction.player_name.base.03",
+            "family": "introduction",
+            "disabled": false,
+            "matches": 0,
+            "score": 0
+          }
+        ],
+        "pops": [
+          {
+            "kind": "person",
+            "personId": "terrain5_3-person-4145",
+            "score": -1,
+            "amount": 0,
+            "listenerId": "w6_3-social-116"
+          }
+        ],
+        "contact": {
+          "day": 0.6180555555555547,
+          "position": {
+            "x": 2566.884826173783,
+            "y": 1428.0196398910978
+          },
+          "otherPosition": {
+            "x": 2514.7641439056797,
+            "y": 1451.8811684185957
+          }
+        }
+      }
+    },
+    {
+      "name": "Gift chooser queues a real item for delivery",
+      "ok": true
+    },
+    {
+      "name": "the player walks over and gives the gift",
+      "ok": true,
+      "detail": {
+        "itemId": "terrain5_3-4171",
+        "type": "wood",
+        "owner": "w5_3-social-96",
+        "personId": "w5_3-social-96",
+        "distance": 9.583595860379397,
+        "receiptDay": 1.0138888888888888,
+        "observedDay": 1.0145833333333334
+      }
+    },
+    {
+      "name": "villagers move about",
+      "ok": true,
+      "detail": {
+        "moved": 41,
+        "of": 83,
+        "gameHours": 6
+      }
+    },
+    {
+      "name": "villagers are drawn on the ground",
+      "ok": true,
+      "detail": {
+        "worstOffGround": 0
+      }
+    },
+    {
+      "name": "the orders are carried out (or still waiting their turn)",
+      "ok": true,
+      "detail": {
+        "fields": 1,
+        "fieldWaiting": false,
+        "stockpiles": 1,
+        "stockpileWaiting": false,
+        "chatted": true,
+        "chatWaiting": false,
+        "treeGone": true,
+        "treeWaiting": false
+      }
+    },
+    {
+      "name": "at least one of those orders is done",
+      "ok": true,
+      "detail": {
+        "fields": 1,
+        "fieldWaiting": false,
+        "stockpiles": 1,
+        "stockpileWaiting": false,
+        "chatted": true,
+        "chatWaiting": false,
+        "treeGone": true,
+        "treeWaiting": false
+      }
+    },
+    {
+      "name": "a lean-to site can be placed from the popup",
+      "ok": true
+    },
+    {
+      "name": "logs are delivered and a lean-to finishes",
+      "ok": true,
+      "detail": {
+        "seconds": 97.266,
+        "gameHours": 4
+      }
+    },
+    {
+      "name": "the view follows a window resize",
+      "ok": true,
+      "detail": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "the real debug deep link serves the SPA entry",
+      "ok": true
+    },
+    {
+      "name": "the targeted playtest ran to the end",
+      "ok": true
+    },
+    {
+      "name": "no console errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "startupSeconds": 30.951800000000745
+}

@@ -221,6 +221,63 @@ async function waitForFavourDelivery(page,id) {
 }
 module.exports.waitForFavourDelivery=waitForFavourDelivery;
 
+// A failed give_gift remains in the queue. Stop on its real refusal rather
+// than spending the receipt deadline waiting for a handoff that cannot happen.
+async function waitForGiftDelivery(page,personId,previousGiftEvents) {
+  await page.waitForFunction(({personId,previousGiftEvents})=>{
+    const s=window.tinyking;
+    const receipt=s.events?.findLast(e=>e.type=="gift" && e.people[0]==s.ui.playerId && e.people[1]==personId && !previousGiftEvents.includes(e.id));
+    const job=s.ecs.manager[s.ui.playerId].jobs.find(j=>j.job.key=="give_gift" && j.targetId==personId);
+    return receipt || !job || job.failed || job.waiting;
+  },{personId,previousGiftEvents},{timeout:180000});
+  const outcome=await page.evaluate(({personId,previousGiftEvents})=>{
+    const s=window.tinyking;
+    const receipt=s.events?.findLast(e=>e.type=="gift" && e.people[0]==s.ui.playerId && e.people[1]==personId && !previousGiftEvents.includes(e.id));
+    const job=s.ecs.manager[s.ui.playerId].jobs.find(j=>j.job.key=="give_gift" && j.targetId==personId);
+    return {personId,day:s.days,receipt,job,result:s.ui.talkResult};
+  },{personId,previousGiftEvents});
+  if(!outcome.receipt)throw new Error("Gift delivery ended without a handoff: "+JSON.stringify(outcome));
+  const {receipt}=outcome,a=receipt.positions?.[receipt.people[0]],b=receipt.positions?.[personId],delivered=receipt.gifts?.[0];
+  return {itemId:delivered?.id,type:delivered?.type,owner:delivered?.ownerId,personId,
+    distance:a&&b?Math.hypot(a.x-b.x,a.y-b.y):Infinity,receiptDay:receipt.day,observedDay:outcome.day};
+}
+module.exports.waitForGiftDelivery=waitForGiftDelivery;
+
+function restState() {
+  const s=window.tinyking,id=s.ui.playerId,p=s.ecs.personable[id],planner=s.ecs.planner[id];
+  return {day:s.days,needs:{energy:p.energy,tiredness:p.tiredness},position:{...s.ecs.spatial[id]},
+    job:s.ecs.manager[id].jobs.find(j=>j.job.key=="rest"),task:planner.task?.[0],
+    forcedRest:!!planner.world.forcedRest,sleepHours:planner.world.sleepHours || 0,summary:s.ui.restSummary};
+}
+// The visible Rest action runs the ordinary walk and full sleep. Keep the
+// three-minute stall deadline, renewed only by physical walking or an hour of
+// actual sleep, so a whole night need not fit inside one work-task deadline.
+async function restBeforeWork(page) {
+  const before=await page.evaluate(restState);
+  if(before.task!="sleep" && !before.forcedRest)await page.getByRole("button",{name:"Rest",exact:true}).click({noWaitAfter:true});
+  await page.evaluate(()=>window.tinyking.ui.actions.set_speed("normal"));
+  try {
+    for(;;) {
+      const after=await page.evaluate(restState);
+      if(after.job?.failed || after.job?.waiting)throw new Error("Rest was refused: "+JSON.stringify(after));
+      if(!after.job && after.task!="sleep" && !after.forcedRest) {
+        if(after.needs.energy<20 || after.needs.tiredness>.9)throw new Error("Rest ended without recovery: "+JSON.stringify(after));
+        const care={action:"rest",before,after};
+        console.log("CARE actual Rest before work "+JSON.stringify(care));
+        return care;
+      }
+      await page.waitForFunction(({position,sleepHours})=>{
+        const s=window.tinyking,id=s.ui.playerId,planner=s.ecs.planner[id];
+        const job=s.ecs.manager[id].jobs.find(j=>j.job.key=="rest"),p=s.ecs.spatial[id];
+        return job?.failed || job?.waiting || !job && planner.task?.[0]!="sleep" && !planner.world.forcedRest ||
+          Math.hypot(p.x-position.x,p.y-position.y)>10 || planner.world.sleepHours>=sleepHours+1;
+      },after,{timeout:180000});
+    }
+  } finally {
+    await page.evaluate(()=>window.tinyking.ui.actions.set_speed("paused"));
+  }
+}
+
 // Explore reachable known frontiers. Selection reads no hidden tree positions.
 // The movement callback uses real map clicks in the mechanical driver.
 function timberSurvey(visited) {
@@ -359,8 +416,15 @@ async function discoverTimber(page,required,move) {
   const steps=[],visited=[],started=await page.evaluate(()=>window.tinyking.days);
   // One bounded ordinary exploration window; a failed search remains a failure.
   for(let step=0;step<8;step++) {
-    const view=await page.evaluate(timberSurvey,visited);
+    let view=await page.evaluate(timberSurvey,visited);
     steps.push(view);
+    // Care must precede every early return as well as frontier movement. Known
+    // timber is useful only when the player is ready to chop and build with it.
+    if(view.needs.energy<20 || view.needs.tiredness>.9) {
+      view.care=await restBeforeWork(page);
+      view=await page.evaluate(timberSurvey,visited);
+      steps.push(view);
+    }
     if(view.logs>=required)return steps;
     const common=view.commonWoodland.find(group=>group.logs>=required);
     if(common) {
@@ -371,14 +435,6 @@ async function discoverTimber(page,required,move) {
     }
     if(!view.edge || view.day-started>=1 || step==7)throw new Error("Exploration did not discover "+required+" real permitted reachable logs: "+JSON.stringify(steps));
     visited.push(view.edge);
-    if(view.needs.energy<20 || view.needs.tiredness>.9) {
-      const care=[];
-      care.push("rest");
-      await page.evaluate(keys=>{const s=window.tinyking;for(const key of keys)s.ui.actions.choose_job(s.ui.playerId,{key},s.ui.playerId);s.ui.actions.set_speed("normal");},care);
-      await page.waitForFunction(keys=>{const s=window.tinyking;return !s.ecs.manager[s.ui.playerId].jobs.some(j=>keys.includes(j.job.key));},care,{timeout:180000});
-      await page.evaluate(()=>window.tinyking.ui.actions.set_speed("paused"));
-      view.care=care;
-    }
     if(move)await move(view.edge);
     else await page.evaluate(id=>{const s=window.tinyking;s.ui.actions.choose_job(s.ui.playerId,{key:"move_to_here"},id);},view.edge);
     await page.evaluate(()=>window.tinyking.ui.actions.set_speed("normal"));

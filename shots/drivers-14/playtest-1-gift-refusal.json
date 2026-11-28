@@ -1,0 +1,88 @@
+{
+  "day": 1.4229166666667306,
+  "player": {
+    "id": "terrain5_3-person-4145",
+    "needs": {
+      "type": "person",
+      "age": 24,
+      "size": 20,
+      "male": true,
+      "hair": 5,
+      "body": 5127984,
+      "tiredness": 1.3976981970534426,
+      "id": "terrain5_3-person-4145",
+      "energy": 36.87274656523436
+    },
+    "position": {
+      "x": 2699.670619553354,
+      "y": 1340.1310427724602,
+      "id": "terrain5_3-person-4145"
+    },
+    "task": null,
+    "feeling": {
+      "hungry": false,
+      "tired": false
+    },
+    "interior": null
+  },
+  "recipient": {
+    "id": "w5_3-social-96",
+    "needs": {
+      "age": 24,
+      "lifeYears": 3,
+      "born": -84,
+      "size": 20,
+      "male": true,
+      "body": 5127984,
+      "hair": 4,
+      "hunger": 1.0416666666666663,
+      "tiredness": 0.26666666666666666,
+      "id": "w5_3-social-96"
+    },
+    "position": {
+      "id": "w5_3-social-96",
+      "x": 2700,
+      "y": 1347.0381056766578
+    },
+    "task": [
+      "wait_for",
+      0.020833333333333332
+    ],
+    "feeling": {
+      "tired": false,
+      "hungry": true
+    },
+    "interior": {
+      "id": "w5_3-social-96",
+      "buildingId": "w5_3-home-16"
+    }
+  },
+  "jobs": [
+    {
+      "gift": {
+        "type": "wood",
+        "amount": 1,
+        "id": "terrain5_3-4171",
+        "sourceId": "terrain5_3-4171"
+      },
+      "id": "task-27",
+      "job": {
+        "key": "give_gift"
+      },
+      "targetId": "w5_3-social-96",
+      "progress": 0,
+      "waiting": "The gift or recipient is unavailable. Choose an owned item you can reach, then offer the gift again.",
+      "assignedId": null,
+      "giftItem": "terrain5_3-4171",
+      "detail": "The gift or recipient is unavailable. Choose an owned item you can reach, then offer the gift again.",
+      "failed": true
+    }
+  ],
+  "held": {
+    "held": [
+      "terrain5_3-4171"
+    ],
+    "capacity": 2,
+    "id": "terrain5_3-person-4145"
+  }
+}

@@ -1,0 +1,53 @@
+FAIL test/playtest_driver.test.js
+  ● Console
+
+    console.log
+      CARE actual Rest before work {"action":"rest","before":{"day":1.75,"needs":{"energy":75,"tiredness":1.689},"position":{"x":0,"y":0,"id":"15"},"forcedRest":false,"sleepHours":0},"after":{"day":2.250000000000078,"needs":{"energy":100,"tiredness":0.18904999999998878},"position":{"x":0,"y":0,"id":"15"},"forcedRest":false,"sleepHours":12.000000000000176}}
+
+      at restBeforeWork (scripts/acceptance-selection.js:266:17)
+
+    console.log
+      CARE actual Rest before work {"action":"rest","before":{"day":0.9166666666666666,"needs":{"energy":19,"tiredness":0.5},"position":{"x":0,"y":0,"id":"15"},"forcedRest":false,"sleepHours":0},"after":{"day":1.2500000000000386,"needs":{"energy":83.00000000000078,"tiredness":0.14166666666666666},"position":{"x":0,"y":0,"id":"15"},"forcedRest":false,"sleepHours":7.999999999999977}}
+
+      at restBeforeWork (scripts/acceptance-selection.js:266:17)
+
+  ● finishes real UI Rest before returning already known timber ({"tiredness":1.689,"energy":75,"day":1.75})
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "[{\"x\":0,\"y\":0},{\"x\":1,\"y\":0},{\"x\":2,\"y\":0},{\"x\":3,\"y\":0},{\"x\":4,\"y\":0},{\"x\":5,\"y\":0},{\"x\":6,\"y\":0},{\"x\":7,\"y\":0},{\"x\":8,\"y\":0},{\"x\":9,\"y\":0},{\"x\":10,\"y\":0},{\"x\":11,\"y\":0},{\"x\":12,\"y\":0},{\"x\":13,\"y\":0}]"
+    Received: "[{\"x\":0,\"y\":0},{\"x\":1,\"y\":0},{\"x\":2,\"y\":0},{\"x\":3,\"y\":0},{\"x\":4,\"y\":0},{\"x\":5,\"y\":0},{\"x\":6,\"y\":0},{\"x\":7,\"y\":0},{\"x\":8,\"y\":0},{\"x\":9,\"y\":0},{\"x\":10,\"y\":0},{\"x\":11,\"y\":0},{\"x\":12,\"y\":0},{\"x\":13,\"y\":0},{\"x\":-2,\"y\":-1},{\"x\":-2,\"y\":0},{\"x\":-2,\"y\":1},{\"x\":-1,\"y\":-2},{\"x\":-1,\"y\":-1},{\"x\":-1,\"y\":0},{\"x\":-1,\"y\":1},{\"x\":0,\"y\":-2},{\"x\":0,\"y\":-1},{\"x\":0,\"y\":1},{\"x\":0,\"y\":2},{\"x\":1,\"y\":-2},{\"x\":1,\"y\":-1},{\"x\":1,\"y\":1},{\"x\":2,\"y\":-1},{\"x\":2,\"y\":1}]"
+
+      68 |   expect(steps[0].care.after.day).toBe(s.days);
+      69 |   expect(JSON.stringify(s.ecs.good)).toBe(goods);
+    > 70 |   expect(JSON.stringify(s.ecs.playable[p].known)).toBe(known);
+         |                                                   ^
+      71 | });
+      72 |
+      73 | it("leaves a player at the existing rest threshold alone", async () => {
+
+      at test/playtest_driver.test.js:70:51
+
+  ● finishes real UI Rest before returning already known timber ({"tiredness":0.5,"energy":19,"day":0.9166666666666666})
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "[{\"x\":0,\"y\":0},{\"x\":1,\"y\":0},{\"x\":2,\"y\":0},{\"x\":3,\"y\":0},{\"x\":4,\"y\":0},{\"x\":5,\"y\":0},{\"x\":6,\"y\":0},{\"x\":7,\"y\":0},{\"x\":8,\"y\":0},{\"x\":9,\"y\":0},{\"x\":10,\"y\":0},{\"x\":11,\"y\":0},{\"x\":12,\"y\":0},{\"x\":13,\"y\":0}]"
+    Received: "[{\"x\":0,\"y\":0},{\"x\":1,\"y\":0},{\"x\":2,\"y\":0},{\"x\":3,\"y\":0},{\"x\":4,\"y\":0},{\"x\":5,\"y\":0},{\"x\":6,\"y\":0},{\"x\":7,\"y\":0},{\"x\":8,\"y\":0},{\"x\":9,\"y\":0},{\"x\":10,\"y\":0},{\"x\":11,\"y\":0},{\"x\":12,\"y\":0},{\"x\":13,\"y\":0},{\"x\":-2,\"y\":-1},{\"x\":-2,\"y\":0},{\"x\":-2,\"y\":1},{\"x\":-1,\"y\":-2},{\"x\":-1,\"y\":-1},{\"x\":-1,\"y\":0},{\"x\":-1,\"y\":1},{\"x\":0,\"y\":-2},{\"x\":0,\"y\":-1},{\"x\":0,\"y\":1},{\"x\":0,\"y\":2},{\"x\":1,\"y\":-2},{\"x\":1,\"y\":-1},{\"x\":1,\"y\":1},{\"x\":2,\"y\":-1},{\"x\":2,\"y\":1}]"
+
+      68 |   expect(steps[0].care.after.day).toBe(s.days);
+      69 |   expect(JSON.stringify(s.ecs.good)).toBe(goods);
+    > 70 |   expect(JSON.stringify(s.ecs.playable[p].known)).toBe(known);
+         |                                                   ^
+      71 | });
+      72 |
+      73 | it("leaves a player at the existing rest threshold alone", async () => {
+
+      at test/playtest_driver.test.js:70:51
+
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       2 failed, 18 passed, 20 total
+Snapshots:   0 total
+Time:        1.598 s
+Ran all test suites related to changed files.

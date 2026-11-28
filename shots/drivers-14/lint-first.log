@@ -1,0 +1,45 @@
+
+/home/cp/code/tk-drivers-14/test/playtest_driver.test.js
+    1:1   error  'jest' is not defined       no-undef
+   12:1   error  'afterEach' is not defined  no-undef
+   12:26  error  'global' is not defined     no-undef
+   15:3   error  'global' is not defined     no-undef
+   18:22  error  'jest' is not defined       no-undef
+   19:7   error  'expect' is not defined     no-undef
+   22:9   error  'expect' is not defined     no-undef
+   41:5   error  'expect' is not defined     no-undef
+   45:5   error  'expect' is not defined     no-undef
+   51:1   error  'it' is not defined         no-undef
+   58:3   error  'expect' is not defined     no-undef
+   59:3   error  'expect' is not defined     no-undef
+   60:3   error  'expect' is not defined     no-undef
+   61:3   error  'expect' is not defined     no-undef
+   62:3   error  'expect' is not defined     no-undef
+   63:3   error  'expect' is not defined     no-undef
+   64:3   error  'expect' is not defined     no-undef
+   65:3   error  'expect' is not defined     no-undef
+   66:3   error  'expect' is not defined     no-undef
+   67:3   error  'expect' is not defined     no-undef
+   68:3   error  'expect' is not defined     no-undef
+   69:3   error  'expect' is not defined     no-undef
+   70:3   error  'expect' is not defined     no-undef
+   73:1   error  'it' is not defined         no-undef
+   77:3   error  'expect' is not defined     no-undef
+   78:3   error  'expect' is not defined     no-undef
+   79:3   error  'expect' is not defined     no-undef
+   82:1   error  'it' is not defined         no-undef
+   85:9   error  'expect' is not defined     no-undef
+   86:3   error  'expect' is not defined     no-undef
+   99:1   error  'it' is not defined         no-undef
+  107:9   error  'expect' is not defined     no-undef
+  108:3   error  'expect' is not defined     no-undef
+  109:3   error  'expect' is not defined     no-undef
+  110:3   error  'expect' is not defined     no-undef
+  113:1   error  'it' is not defined         no-undef
+  116:3   error  'expect' is not defined     no-undef
+  117:3   error  'expect' is not defined     no-undef
+  118:3   error  'expect' is not defined     no-undef
+  119:9   error  'expect' is not defined     no-undef
+
+✖ 40 problems (40 errors, 0 warnings)
+

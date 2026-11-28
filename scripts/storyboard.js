@@ -17,6 +17,7 @@ const story = { assistance: "Command-assisted: selection, orders and speed use p
   const browser = await chromium.launch({ executablePath: process.env.CHROME || "/home/cp/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome", args: ["--use-gl=swiftshader", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await page.addInitScript(() => { window.__TINYKING_PLAYTEST__ = true; });
     page.on("pageerror", e => story.errors.push(e.message));
     page.on("console", m => { if (m.type() == "error" && !m.location().url?.endsWith("favicon.ico")) story.errors.push(m.text()); });
     const frame = async label => {

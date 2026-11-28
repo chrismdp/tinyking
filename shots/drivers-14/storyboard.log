@@ -1,0 +1,14 @@
+
+> tinyking@1.0.0 storyboard
+> node scripts/storyboard.js http://localhost:8194/ shots/drivers-14/storyboard
+
+STARTUP menu ready after 2.698 seconds
+STARTUP character/world ready after 85.124 seconds
+FRAME 01-arrival.png at 9.00h
+FRAME 02-villager.png at 9.02h
+CHAT approach w5_3-social-74
+Error: Chat approach ended without a panel: {"day":0.4958333333333329,"result":{"personId":"w5_3-social-74","message":"They are walking.","availability":true}}
+    at waitForChatPanel (/home/cp/code/tk-drivers-14/scripts/acceptance-selection.js:105:57)
+    at async chatVisit (/home/cp/code/tk-drivers-14/scripts/acceptance-selection.js:188:3)
+    at async chatForTrust (/home/cp/code/tk-drivers-14/scripts/acceptance-selection.js:198:18)
+    at async /home/cp/code/tk-drivers-14/scripts/storyboard.js:100:17

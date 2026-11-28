@@ -1,0 +1,70 @@
+  console.log
+    CARE actual Rest before work {"action":"rest","before":{"day":1.75,"needs":{"energy":75,"tiredness":1.689},"position":{"x":0,"y":0,"id":"15"},"forcedRest":false,"sleepHours":0},"after":{"day":2.250000000000078,"needs":{"energy":100,"tiredness":0.18904999999998878},"position":{"x":0,"y":0,"id":"15"},"forcedRest":false,"sleepHours":12.000000000000176}}
+
+      at restBeforeWork (scripts/acceptance-selection.js:266:17)
+
+  console.log
+    CARE actual Rest before work {"action":"rest","before":{"day":0.9166666666666666,"needs":{"energy":19,"tiredness":0.5},"position":{"x":0,"y":0,"id":"15"},"forcedRest":false,"sleepHours":0},"after":{"day":1.2500000000000386,"needs":{"energy":83.00000000000078,"tiredness":0.14166666666666666},"position":{"x":0,"y":0,"id":"15"},"forcedRest":false,"sleepHours":7.999999999999977}}
+
+      at restBeforeWork (scripts/acceptance-selection.js:266:17)
+
+FAIL test/playtest_driver.test.js
+  ● finishes real UI Rest before returning already known timber ({"tiredness":1.689,"energy":75,"day":1.75})
+
+    TypeError: expect(received).toMatch(expected)
+
+    Matcher error: received value must be a string
+
+    Received has value: undefined
+
+      60 |   expect(s.ecs.personable[p].tiredness).toBeLessThanOrEqual(.9);
+      61 |   expect(s.ecs.personable[p].energy).toBeGreaterThanOrEqual(20);
+    > 62 |   expect(s.ui.restSummary).toMatch(/You slept rough/);
+         |                            ^
+      63 |   expect(s.ecs.planner[p].task?.[0]).not.toBe("sleep");
+      64 |   expect(s.ecs.manager[p].jobs).toEqual([]);
+      65 |   expect(s.game_speed).toBe("paused");
+
+      at test/playtest_driver.test.js:62:28
+
+  ● finishes real UI Rest before returning already known timber ({"tiredness":0.5,"energy":19,"day":0.9166666666666666})
+
+    TypeError: expect(received).toMatch(expected)
+
+    Matcher error: received value must be a string
+
+    Received has value: undefined
+
+      60 |   expect(s.ecs.personable[p].tiredness).toBeLessThanOrEqual(.9);
+      61 |   expect(s.ecs.personable[p].energy).toBeGreaterThanOrEqual(20);
+    > 62 |   expect(s.ui.restSummary).toMatch(/You slept rough/);
+         |                            ^
+      63 |   expect(s.ecs.planner[p].task?.[0]).not.toBe("sleep");
+      64 |   expect(s.ecs.manager[p].jobs).toEqual([]);
+      65 |   expect(s.game_speed).toBe("paused");
+
+      at test/playtest_driver.test.js:62:28
+
+  ● reports an actual hungry recipient refusal promptly with the game reason
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: {"distance": 3.961524227066314, "itemId": "item-11", "observedDay": 0.3965277777777777, "owner": "8", "personId": "8", "receiptDay": 0.39583333333333326, "type": "heirloom"}
+
+       98 | it("reports an actual hungry recipient refusal promptly with the game reason", async () => {
+       99 |   const { state: s, person, player, item, page } = giftWorld(true);
+    > 100 |   await expect(waitForGiftDelivery(page, person, [])).rejects.toThrow(/Gift delivery ended without a handoff:.*meal/);
+          |         ^
+      101 |   expect(s.days).toBeLessThan(.375 + 1 / 24);
+      102 |   expect(s.ecs.controllable[item].controllerId).toBe(player);
+      103 |   expect(s.events?.some(e => e.type == "gift")).toBeFalsy();
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.<anonymous> (test/playtest_driver.test.js:100:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 3 passed, 6 total
+Snapshots:   0 total
+Time:        1.187 s, estimated 4 s
+Ran all test suites within paths "test/playtest_driver.test.js".

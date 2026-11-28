@@ -1,0 +1,32 @@
+[
+  {
+    "command": "node --check scripts/acceptance-selection.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "command": "node --check scripts/playtest.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "command": "node --check scripts/storyboard.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "command": "git diff --exit-code f071396 -- src/",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "command": "git diff --check",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "command": "python3 -m py_compile shots/drivers-14/run.py",
+    "exit": 0,
+    "output": ""
+  }
+]

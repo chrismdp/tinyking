@@ -1,0 +1,16 @@
+{
+  "name": "playtest-2",
+  "command": [
+    "flock",
+    "-w",
+    "7200",
+    "/tmp/27agents-gate.lock",
+    "npm",
+    "run",
+    "playtest",
+    "--",
+    "http://localhost:8194/"
+  ],
+  "started": "2026-11-28T21:06:17Z",
+  "pid": 150572
+}

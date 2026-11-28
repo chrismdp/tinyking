@@ -1,0 +1,21 @@
+{
+  "name": "storyboard",
+  "command": [
+    "flock",
+    "-w",
+    "7200",
+    "/tmp/27agents-gate.lock",
+    "npm",
+    "run",
+    "storyboard",
+    "--",
+    "http://localhost:8194/",
+    "shots/drivers-14/storyboard"
+  ],
+  "started": "2026-11-28T21:51:26Z",
+  "pid": 168885,
+  "exit": 1,
+  "finished": "2026-11-28T21:57:07Z",
+  "seconds": 340.054,
+  "failLines": []
+}

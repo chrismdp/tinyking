@@ -1,0 +1,8 @@
+{
+  "command": "npm ci",
+  "exit": 0,
+  "installedPackages": 1056,
+  "reportedSeconds": 10,
+  "nodeModules": "336 MiB",
+  "privateInstall": true
+}

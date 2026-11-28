@@ -1,0 +1,15 @@
+{
+  "pid": 139535,
+  "time": "2026-11-28T21:57:07Z",
+  "alreadyExited": null,
+  "cwd": "/home/cp/code/tk-drivers-14",
+  "command": [
+    "python3",
+    "scripts/serve-frozen.py",
+    "dist",
+    "--port",
+    "8194"
+  ],
+  "signal": "SIGTERM",
+  "exit": -15
+}

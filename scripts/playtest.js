@@ -19,7 +19,7 @@ const path = require("path");
 const fs = require("fs");
 const os = require("os");
 const { chromium } = require("playwright-core");
-const { snapshot, shelterCandidates, discoverTimber, earnTimberRights, returnToLocalView, waitForChatPanel, finishChatPanel, observeWork, waitForStartMenu, waitForCharacter } = require("./acceptance-selection");
+const { snapshot, shelterCandidates, discoverTimber, earnTimberRights, returnToLocalView, waitForChatPanel, finishChatPanel, waitForGiftDelivery, observeWork, waitForStartMenu, waitForCharacter } = require("./acceptance-selection");
 const { designationCandidates, treeCandidates, restartCandidates, worldIdentity, personApproach, chatCandidates } = require("./playtest-selection");
 const { decompressGame } = require("../src/game/save_game");
 const { browserClickPoint } = require("./click-selection");
@@ -361,25 +361,9 @@ async function play(page, alreadyStarted=false) {
     await giftButton.click();
     check("Gift chooser queues a real item for delivery", (await queued()).includes("give_gift"));
     const previousGiftEvents=await game(()=>window.tinyking.events.filter(e=>e.type=="gift").map(e=>e.id));
-    await page.evaluate(({personId,previousGiftEvents})=>{
-      const s=window.tinyking;
-      window.giftDelivery=null;
-      const watch=()=>{
-        // Only a new canonical event can prove this gift. Earlier oath gifts
-        // can leave the same accepted message visible for the same recipient.
-        const receipt=s.events.findLast(e=>e.type=="gift" && e.people[0]==s.ui.playerId && e.people[1]==personId && !previousGiftEvents.includes(e.id));
-        if(receipt) {
-          const a=receipt.positions[s.ui.playerId],b=receipt.positions[personId],delivered=receipt.gifts[0];
-          window.giftDelivery={itemId:delivered.id,type:delivered.type,owner:delivered.ownerId,personId,
-            distance:a&&b?Math.hypot(a.x-b.x,a.y-b.y):Infinity,receiptDay:receipt.day,observedDay:s.days};
-        } else requestAnimationFrame(watch);
-      };
-      requestAnimationFrame(watch);
-    },{personId:giftPerson,previousGiftEvents});
     await closePopup();
     await speed(NORMAL);
-    await observeWork(page,()=>page.waitForFunction(() => window.giftDelivery, null, { timeout: 180000 }));
-    const delivery = await page.evaluate(() => window.giftDelivery);
+    const delivery = await observeWork(page,()=>waitForGiftDelivery(page,giftPerson,previousGiftEvents));
     await speed(PAUSE);
     check("the player walks over and gives the gift", delivery.itemId && delivery.owner == giftPerson && delivery.distance <= 10, delivery);
   };

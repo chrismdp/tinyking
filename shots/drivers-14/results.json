@@ -1,0 +1,89 @@
+[
+  {
+    "name": "playtest-1",
+    "command": [
+      "flock",
+      "-w",
+      "7200",
+      "/tmp/27agents-gate.lock",
+      "npm",
+      "run",
+      "playtest",
+      "--",
+      "http://localhost:8194/"
+    ],
+    "started": "2026-11-28T20:43:19Z",
+    "pid": 139537,
+    "exit": 1,
+    "finished": "2026-11-28T21:06:17Z",
+    "seconds": 1377.512,
+    "failLines": [
+      "FAIL the playtest ran to the end - \"Gift delivery ended without a handoff: {\\\"personId\\\":\\\"w5_3-social-96\\\",\\\"day\\\":1.4229166666667306,\\\"job\\\":{\\\"gift\\\":{\\\"type\\\":\\\"wood\\\",\\\"amount\\\":1,\\\"id\\\":\\\"terrain5_3-4171\\\",\\\"sourceId\\\":\\\"terrain5_3-4171\\\"},\\\"id\\\":\\\"task-27\\\",\\\"job\\\":{\\\"key\\\":\\\"give_gift\\\"},\\\"targetId\\\":\\\"w5_3-social-96\\\",\\\"progress\\\":0,\\\"waiting\\\":\\\"The gift or recipient is unavailable. Choose an owned item you can reach, then offer the gift again.\\\",\\\"assignedId\\\":null,\\\"giftItem\\\":\\\"terrain5_3-4171\\\",\\\"detail\\\":\\\"The gift or recipient is unavailable. Choose an owned item you can reach, then offer the gift again.\\\",\\\"failed\\\":true}}\""
+    ]
+  },
+  {
+    "name": "playtest-2",
+    "command": [
+      "flock",
+      "-w",
+      "7200",
+      "/tmp/27agents-gate.lock",
+      "npm",
+      "run",
+      "playtest",
+      "--",
+      "http://localhost:8194/"
+    ],
+    "started": "2026-11-28T21:06:17Z",
+    "pid": 150572,
+    "exit": 1,
+    "finished": "2026-11-28T21:26:10Z",
+    "seconds": 1192.825,
+    "failLines": [
+      "FAIL the playtest ran to the end - \"Gift delivery ended without a handoff: {\\\"personId\\\":\\\"w5_3-social-96\\\",\\\"day\\\":1.4229166666667306,\\\"job\\\":{\\\"gift\\\":{\\\"type\\\":\\\"wood\\\",\\\"amount\\\":1,\\\"id\\\":\\\"terrain5_3-4171\\\",\\\"sourceId\\\":\\\"terrain5_3-4171\\\"},\\\"id\\\":\\\"task-26\\\",\\\"job\\\":{\\\"key\\\":\\\"give_gift\\\"},\\\"targetId\\\":\\\"w5_3-social-96\\\",\\\"progress\\\":0,\\\"waiting\\\":\\\"The gift or recipient is unavailable. Choose an owned item you can reach, then offer the gift again.\\\",\\\"assignedId\\\":null,\\\"giftItem\\\":\\\"terrain5_3-4171\\\",\\\"detail\\\":\\\"The gift or recipient is unavailable. Choose an owned item you can reach, then offer the gift again.\\\",\\\"failed\\\":true}}\""
+    ]
+  },
+  {
+    "name": "playtest-3",
+    "command": [
+      "flock",
+      "-w",
+      "7200",
+      "/tmp/27agents-gate.lock",
+      "npm",
+      "run",
+      "playtest",
+      "--",
+      "http://localhost:8194/"
+    ],
+    "started": "2026-11-28T21:26:10Z",
+    "pid": 158854,
+    "exit": 1,
+    "finished": "2026-11-28T21:51:26Z",
+    "seconds": 1516.728,
+    "failLines": [
+      "FAIL the arrival starts without camp, walks two hexes, makes camp and hands over standing in 4\u20136 seconds - {\"seconds\":6.054699999999254,\"noCamp\":true,\"steps\":2,\"walked\":true,\"nearCamp\":true,\"standing\":true,\"bundle\":true,\"locked\":true,\"gameDays\":0}"
+    ]
+  },
+  {
+    "name": "storyboard",
+    "command": [
+      "flock",
+      "-w",
+      "7200",
+      "/tmp/27agents-gate.lock",
+      "npm",
+      "run",
+      "storyboard",
+      "--",
+      "http://localhost:8194/",
+      "shots/drivers-14/storyboard"
+    ],
+    "started": "2026-11-28T21:51:26Z",
+    "pid": 168885,
+    "exit": 1,
+    "finished": "2026-11-28T21:57:07Z",
+    "seconds": 340.054,
+    "failLines": []
+  }
+]

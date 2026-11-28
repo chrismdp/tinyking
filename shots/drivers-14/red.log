@@ -1,0 +1,96 @@
+FAIL test/playtest_driver.test.js
+  ● finishes real UI Rest before returning already known timber ({"tiredness":1.689,"energy":75,"day":1.75})
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   "rest",
+    - ]
+    + Array []
+
+      56 |   const goods = JSON.stringify(s.ecs.good), known = JSON.stringify(s.ecs.playable[p].known);
+      57 |   const steps = await discoverTimber(page, 5);
+    > 58 |   expect(orders).toEqual(["rest"]);
+         |                  ^
+      59 |   expect(s.days).toBeGreaterThan(initial.day);
+      60 |   expect(s.ecs.personable[p].tiredness).toBeLessThanOrEqual(.9);
+      61 |   expect(s.ecs.personable[p].energy).toBeGreaterThanOrEqual(20);
+
+      at test/playtest_driver.test.js:58:18
+
+  ● finishes real UI Rest before returning already known timber ({"tiredness":0.5,"energy":19,"day":0.9166666666666666})
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   "rest",
+    - ]
+    + Array []
+
+      56 |   const goods = JSON.stringify(s.ecs.good), known = JSON.stringify(s.ecs.playable[p].known);
+      57 |   const steps = await discoverTimber(page, 5);
+    > 58 |   expect(orders).toEqual(["rest"]);
+         |                  ^
+      59 |   expect(s.days).toBeGreaterThan(initial.day);
+      60 |   expect(s.ecs.personable[p].tiredness).toBeLessThanOrEqual(.9);
+      61 |   expect(s.ecs.personable[p].energy).toBeGreaterThanOrEqual(20);
+
+      at test/playtest_driver.test.js:58:18
+
+  ● reports stalled rest without pretending timber preparation completed
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"commonWoodland": [], "day": 1.75, "edge": "2", "frontierPermitted": true, "known": 14, "logs": 8, "needs": {"energy": 75, "tiredness": 1.689}, "position": {"id": "15", "x": 0, "y": 0}, "trees": ["17"]}]
+
+      82 |   const { page, orders } = timberCare();
+      83 |   page.waitForFunction.mockRejectedValue(new Error("real rest made no progress"));
+    > 84 |   await expect(discoverTimber(page, 5)).rejects.toThrow("real rest made no progress");
+         |         ^
+      85 |   expect(orders).toEqual(["rest"]);
+      86 | });
+      87 |
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.<anonymous> (test/playtest_driver.test.js:84:9)
+
+  ● reports an actual hungry recipient refusal promptly with the game reason
+
+    TypeError: (0 , _acceptanceSelection.waitForGiftDelivery) is not a function
+
+       98 | it("reports an actual hungry recipient refusal promptly with the game reason", async () => {
+       99 |   const { state: s, person, player, item, page } = giftWorld(true);
+    > 100 |   await expect(waitForGiftDelivery(page, person, [])).rejects.toThrow(/Gift delivery ended without a handoff:.*meal/);
+          |                                   ^
+      101 |   expect(s.days).toBeLessThan(.375 + 1 / 24);
+      102 |   expect(s.ecs.controllable[item].controllerId).toBe(player);
+      103 |   expect(s.events?.some(e => e.type == "gift")).toBeFalsy();
+
+      at Object.<anonymous> (test/playtest_driver.test.js:100:35)
+
+  ● proves a gift only from its new canonical handoff receipt
+
+    TypeError: (0 , _acceptanceSelection.waitForGiftDelivery) is not a function
+
+      106 | it("proves a gift only from its new canonical handoff receipt", async () => {
+      107 |   const { state: s, person, item, page } = giftWorld();
+    > 108 |   const delivery = await waitForGiftDelivery(page, person, []);
+          |                                             ^
+      109 |   expect(delivery).toMatchObject({ itemId: item, type: "heirloom", owner: person, personId: person });
+      110 |   expect(delivery.distance).toBeLessThanOrEqual(10);
+      111 |   expect(s.events.filter(e => e.type == "gift")).toHaveLength(1);
+
+      at Object.<anonymous> (test/playtest_driver.test.js:108:45)
+
+Test Suites: 1 failed, 1 total
+Tests:       5 failed, 1 passed, 6 total
+Snapshots:   0 total
+Time:        3.279 s
+Ran all test suites within paths "test/playtest_driver.test.js".

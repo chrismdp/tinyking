@@ -1,0 +1,36 @@
+FAIL test/playtest_driver.test.js
+  ● Console
+
+    console.log
+      CARE actual Rest before work {"action":"rest","before":{"day":1.75,"needs":{"energy":75,"tiredness":1.689},"position":{"x":0,"y":0,"id":"15"},"forcedRest":false,"sleepHours":0},"after":{"day":2.250000000000078,"needs":{"energy":100,"tiredness":0.18904999999998878},"position":{"x":0,"y":0,"id":"15"},"forcedRest":false,"sleepHours":12.000000000000176}}
+
+      at restBeforeWork (scripts/acceptance-selection.js:266:17)
+
+    console.log
+      CARE actual Rest before work {"action":"rest","before":{"day":0.9166666666666666,"needs":{"energy":19,"tiredness":0.5},"position":{"x":0,"y":0,"id":"15"},"forcedRest":false,"sleepHours":0},"after":{"day":1.2500000000000386,"needs":{"energy":83.00000000000078,"tiredness":0.14166666666666666},"position":{"x":0,"y":0,"id":"15"},"forcedRest":false,"sleepHours":7.999999999999977}}
+
+      at restBeforeWork (scripts/acceptance-selection.js:266:17)
+
+  ● lets an existing native sleep finish while the UI Rest button is disabled
+
+    Rest button is disabled while sleeping
+
+      100 |   s.game_speed = "paused";
+      101 |   expect(s.ecs.planner[p].task?.[0]).toBe("sleep");
+    > 102 |   page.getByRole = () => { throw new Error("Rest button is disabled while sleeping"); };
+          |                                  ^
+      103 |   await discoverTimber(page, 5);
+      104 |   expect(orders).toEqual([]);
+      105 |   expect(s.ecs.planner[p].task?.[0]).not.toBe("sleep");
+
+      at Object.page.getByRole (test/playtest_driver.test.js:102:34)
+      at restBeforeWork (scripts/acceptance-selection.js:257:14)
+      at discoverTimber (scripts/acceptance-selection.js:424:17)
+      at Object.<anonymous> (test/playtest_driver.test.js:103:3)
+
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 20 passed, 21 total
+Snapshots:   0 total
+Time:        1.537 s, estimated 2 s
+Ran all test suites related to changed files.

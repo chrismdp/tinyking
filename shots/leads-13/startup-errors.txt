@@ -1,0 +1,11 @@
+Two browser startup attempts exited 1 before any game started.
+The first server was started as a background child of a short-lived tool shell.
+The shell ended and the server did not survive.
+Both attempts reported:
+page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8193/?seed=13
+The server was restarted in a persistent foreground tool session.
+No game state or result was lost or retried.
+One paused REPL command used require('../../scripts/playtest-selection') from
+<repl>, where relative paths resolve from the worktree. It failed with
+MODULE_NOT_FOUND before issuing any order. Correcting it to
+require('./scripts/playtest-selection') continued the same paused game.

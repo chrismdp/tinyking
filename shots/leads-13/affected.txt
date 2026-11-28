@@ -1,0 +1,6 @@
+
+Test Suites: 14 passed, 14 total
+Tests:       104 passed, 104 total
+Snapshots:   0 total
+Time:        6.355 s
+Ran all test suites matching test/family_leads.test.js|test/journal_milestones.test.js|test/journal_fair.test.js|test/mother_family.test.js|test/people_goals.test.js|test/shelter_placement.test.js|test/player_household.test.js|test/seasons.test.js|test/season_polish.test.js|test/simulation.test.js|test/fixed_simulation.test.js|test/player_day.test.js|test/ask_journal_view.test.js|test/chat_guidance.test.js.

@@ -1,0 +1,8 @@
+Browser closed through await browser.close(); process.exit(0).
+The browser tool session exited 0 and released /tmp/27agents-gate.lock.
+The persistent frozen-server session returned exit 143.
+At final cleanup, saved PID 139174 no longer existed under /proc.
+The ownership check stopped before sending any signal.
+ss -ltnp 'sport = :8193' showed no listener:
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+Ports 8080, 8081 and 8082 were never used or signalled.

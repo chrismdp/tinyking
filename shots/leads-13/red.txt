@@ -1,0 +1,138 @@
+FAIL test/journal_milestones.test.js
+  ● Test suite failed to run
+
+    Configuration error:
+
+    Could not locate module game/journal_milestones mapped as:
+    /home/cp/code/tk-leads-13/src/game/$1.
+
+    Please check your configuration for these entries:
+    {
+      "moduleNameMapper": {
+        "/game\/(.*)/": "/home/cp/code/tk-leads-13/src/game/$1"
+      },
+      "resolver": undefined
+    }
+
+      2 | import { peopleWorld } from "./support/people";
+      3 | import { peopleGoals, recogniseConversation } from "game/guidance";
+    > 4 | import { recordMilestone, journalMilestones, milestoneMorningSummary } from "game/journal_milestones";
+        | ^
+      5 | import { workOnShelter } from "game/construction";
+      6 | import { HOUR } from "game/time";
+      7 |
+
+      at createNoMappedModuleFoundError (node_modules/jest-resolve/build/index.js:1322:17)
+      at Object.<anonymous> (test/journal_milestones.test.js:4:1)
+
+FAIL test/family_leads.test.js
+  ● Test suite failed to run
+
+    Configuration error:
+
+    Could not locate module game/family_leads mapped as:
+    /home/cp/code/tk-leads-13/src/game/$1.
+
+    Please check your configuration for these entries:
+    {
+      "moduleNameMapper": {
+        "/game\/(.*)/": "/home/cp/code/tk-leads-13/src/game/$1"
+      },
+      "resolver": undefined
+    }
+
+      1 | /* global it, expect */
+      2 | import { peopleWorld } from "./support/people";
+    > 3 | import { familyLeads, familyLocation } from "game/family_leads";
+        | ^
+      4 | import { familyGoal, familySearchFacts } from "game/mother_family";
+      5 | import { openingGuidance } from "game/guidance";
+      6 |
+
+      at createNoMappedModuleFoundError (node_modules/jest-resolve/build/index.js:1322:17)
+      at Object.<anonymous> (test/family_leads.test.js:3:1)
+
+FAIL test/journal_fair.test.js
+  ● selects the coming or ongoing fair at 0.375
+
+    TypeError: (0 , _seasons.upcomingFestival) is not a function
+
+      2 | import { upcomingFestival } from "game/seasons";
+      3 | it.each([[.375,6.75,"spring"],[6.74,6.75,"spring"],[6.8,6.75,"spring"],[6+23/24,13.75,"summer"],[7.25,13.75,"summer"],[27.99,34.75,"spring"]])("selects the coming or ongoing fair at %s",(days,day,kind)=>{
+    > 4 |   expect(upcomingFestival({days})).toMatchObject({day,kind});
+        |                          ^
+      5 | });
+      6 |
+
+      at test/journal_fair.test.js:4:26
+
+  ● selects the coming or ongoing fair at 6.74
+
+    TypeError: (0 , _seasons.upcomingFestival) is not a function
+
+      2 | import { upcomingFestival } from "game/seasons";
+      3 | it.each([[.375,6.75,"spring"],[6.74,6.75,"spring"],[6.8,6.75,"spring"],[6+23/24,13.75,"summer"],[7.25,13.75,"summer"],[27.99,34.75,"spring"]])("selects the coming or ongoing fair at %s",(days,day,kind)=>{
+    > 4 |   expect(upcomingFestival({days})).toMatchObject({day,kind});
+        |                          ^
+      5 | });
+      6 |
+
+      at test/journal_fair.test.js:4:26
+
+  ● selects the coming or ongoing fair at 6.8
+
+    TypeError: (0 , _seasons.upcomingFestival) is not a function
+
+      2 | import { upcomingFestival } from "game/seasons";
+      3 | it.each([[.375,6.75,"spring"],[6.74,6.75,"spring"],[6.8,6.75,"spring"],[6+23/24,13.75,"summer"],[7.25,13.75,"summer"],[27.99,34.75,"spring"]])("selects the coming or ongoing fair at %s",(days,day,kind)=>{
+    > 4 |   expect(upcomingFestival({days})).toMatchObject({day,kind});
+        |                          ^
+      5 | });
+      6 |
+
+      at test/journal_fair.test.js:4:26
+
+  ● selects the coming or ongoing fair at 6.958333333333333
+
+    TypeError: (0 , _seasons.upcomingFestival) is not a function
+
+      2 | import { upcomingFestival } from "game/seasons";
+      3 | it.each([[.375,6.75,"spring"],[6.74,6.75,"spring"],[6.8,6.75,"spring"],[6+23/24,13.75,"summer"],[7.25,13.75,"summer"],[27.99,34.75,"spring"]])("selects the coming or ongoing fair at %s",(days,day,kind)=>{
+    > 4 |   expect(upcomingFestival({days})).toMatchObject({day,kind});
+        |                          ^
+      5 | });
+      6 |
+
+      at test/journal_fair.test.js:4:26
+
+  ● selects the coming or ongoing fair at 7.25
+
+    TypeError: (0 , _seasons.upcomingFestival) is not a function
+
+      2 | import { upcomingFestival } from "game/seasons";
+      3 | it.each([[.375,6.75,"spring"],[6.74,6.75,"spring"],[6.8,6.75,"spring"],[6+23/24,13.75,"summer"],[7.25,13.75,"summer"],[27.99,34.75,"spring"]])("selects the coming or ongoing fair at %s",(days,day,kind)=>{
+    > 4 |   expect(upcomingFestival({days})).toMatchObject({day,kind});
+        |                          ^
+      5 | });
+      6 |
+
+      at test/journal_fair.test.js:4:26
+
+  ● selects the coming or ongoing fair at 27.99
+
+    TypeError: (0 , _seasons.upcomingFestival) is not a function
+
+      2 | import { upcomingFestival } from "game/seasons";
+      3 | it.each([[.375,6.75,"spring"],[6.74,6.75,"spring"],[6.8,6.75,"spring"],[6+23/24,13.75,"summer"],[7.25,13.75,"summer"],[27.99,34.75,"spring"]])("selects the coming or ongoing fair at %s",(days,day,kind)=>{
+    > 4 |   expect(upcomingFestival({days})).toMatchObject({day,kind});
+        |                          ^
+      5 | });
+      6 |
+
+      at test/journal_fair.test.js:4:26
+
+Test Suites: 3 failed, 3 total
+Tests:       6 failed, 6 total
+Snapshots:   0 total
+Time:        3.519 s
+Ran all test suites matching test/family_leads.test.js|test/journal_milestones.test.js|test/journal_fair.test.js.

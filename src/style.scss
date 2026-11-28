@@ -1230,3 +1230,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #e2c879; outline-offs
 @media (max-width: 700px), (max-height: 500px) {
   #game:has(.popper[style*="visibility: visible"]) #day-notices { display: none; }
 }
+
+.journal-leads, .journal-fair, .journal-milestones { border-top: 1px solid #78686b; padding: 8px 0; }
+.journal-leads h3, .journal-fair h3, .journal-milestones h3 { margin: 4px 0; }
+.milestone-notice { border-color: #d0b873; color: #ffe6a8; }

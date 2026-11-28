@@ -1,0 +1,11 @@
+{
+  "command": [
+    "npx",
+    "eslint",
+    "test/family_leads.test.js",
+    "test/journal_milestones.test.js",
+    "test/journal_fair.test.js"
+  ],
+  "exitCode": 0,
+  "output": ""
+}

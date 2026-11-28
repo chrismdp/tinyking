@@ -1,3 +1,4 @@
+import { familyLeads, familyLocation } from "game/family_leads";
 import { HOUSEHOLD_CAPACITY } from "game/household_capacity";
 import { isAdult, canBearChild, canFatherChild, canParentTogether, LIFE_STAGES, LIFE_YEARS_PER_SEASON } from "game/life_stages";
 import { updateDirectoryPerson } from "game/person_storage";
@@ -142,7 +143,11 @@ export function seedMotherFamily(s,actor,seed) {
 export function familyGoal(s,actor=s.ui.playerId) {
   const b=backstoryFor(s,actor);if(!b)return null;
   const met=s.knowledge?.[actor]?.maternalFamily?.met||[];
-  return {met,total:b.relatives.length,text:fullName(s,b.motherId)+" sent you here to find family and work. "+(met.length?"Found "+met.length+" of "+b.relatives.length+" of your mother’s family: ":"Find your mother’s family: ")+b.relatives.map(r=>"your "+r.term+" "+r.name).join(", ")+"."};
+  const leads=familyLeads(s,actor),search=b.relatives.filter(r=>!met.includes(r.id)&&!leads.some(l=>l.personId==r.id));
+  const broadSearch=!leads.length&&search.length>0;
+  return {met,total:b.relatives.length,leads,search,broadSearch,text:fullName(s,b.motherId)+" sent you here to find family and work. "+
+    (met.length?"Found "+met.length+" of "+b.relatives.length+" of your mother’s family. ":"")+
+    (leads.length?"Follow the family directions below.":broadSearch?"Find "+search.map(r=>"your "+r.term+" "+r.name).join(", ")+".":"You have found your mother’s family.")};
 }
 export function maternalIntroduction(s,actor,npc) {
   const b=backstoryFor(s,actor),r=b?.relatives.find(r=>r.id==npc);
@@ -165,10 +170,11 @@ export function familySearchFacts(s,actor,npc) {
   const b=backstoryFor(s,actor);if(!b)return [];
   const knows=(a,id)=>a==id||!!s.ecs.relationships?.[a]?.known[id]||!!s.knowledge?.[a]?.people?.[id]&&!s.knowledge[a].people[id].nameOnly;
   return b.relatives.filter(r=>r.id!=npc&&!s.knowledge?.[actor]?.maternalFamily?.met?.includes(r.id)).map(r=>{
-    const home=s.ecs.household?.[r.id]?.houseId,village=s.villages?.[s.ecs.village?.[r.id]?.villageId];
+    const village=s.villages?.[s.ecs.village?.[r.id]?.villageId];
     const known=knows(npc,r.id),contact=!known&&Object.keys(s.ecs.relationships?.[npc]?.known||{}).sort().find(id=>alive(s,id)&&knows(id,r.id));
-    return {...r,answer:known&&home&&village?"known":contact?"referral":"unknown",village_id:known?village?.id||s.ecs.village[r.id].villageId:undefined,village_name:known?village?.name:undefined,
-      direction:known&&s.ecs.spatial[home]?localDirection(s.ecs.spatial[npc],s.ecs.spatial[home]):undefined,where_phrase:known?(localDirection(s.ecs.spatial[npc],s.ecs.spatial[home])?"to the "+localDirection(s.ecs.spatial[npc],s.ecs.spatial[home]):"close by"):undefined,contact_id:contact,contact_name:contact?fullName(s,contact):undefined};
+    const place=known&&familyLocation(s,r.id),direction=place&&localDirection(s.ecs.spatial[npc],place.point);
+    return {...r,place_id:place?.placeId,place_name:place?.placeName,answer:place&&village?"known":contact?"referral":"unknown",village_id:known?village?.id||s.ecs.village[r.id].villageId:undefined,village_name:known?village?.name:undefined,
+      direction:direction||undefined,where_phrase:place?"at "+r.name+"’s "+(place.kind=="home"?"door ("+place.placeName+")":place.placeName)+(direction?", to the "+direction:""):undefined,contact_id:contact,contact_name:contact?fullName(s,contact):undefined};
   });
 }
 export function firstFamilyRequest(s,actor,npc) {

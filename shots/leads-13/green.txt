@@ -1,0 +1,22 @@
+FAIL test/journal_milestones.test.js
+  ● announces each actual shelter completion once, including upgrades, never a funded unfinished frame
+
+    TypeError: Cannot set properties of undefined (setting 'shelter')
+
+      152 |   ecs.shelter[targetId].stage = site.stage;
+      153 |   ecs.nameable[targetId].nickname = site.stage == "lean-to" ? "Lean-to" : site.stage == "hut" ? "Hut" : "House";
+    > 154 |   ecs.sleepable[targetId] = { id: targetId, capacity: site.stage == "house" ? 6 : 1, level: 1, occupiers: [] };
+          |                          ^
+      155 |   ecs.container[targetId] = { id: targetId, capacity: stage.capacity, amounts: ecs.container[targetId]?.amounts || {} };
+      156 |   ecs.household ||= {};
+      157 |   const owner = topController(ecs, targetId);
+
+      at workOnShelter (src/game/construction.js:154:26)
+      at Object.<anonymous> (test/journal_milestones.test.js:34:16)
+
+
+Test Suites: 1 failed, 2 passed, 3 total
+Tests:       1 failed, 13 passed, 14 total
+Snapshots:   0 total
+Time:        2.384 s
+Ran all test suites matching test/family_leads.test.js|test/journal_milestones.test.js|test/journal_fair.test.js.

@@ -16,6 +16,13 @@ import EVENT_TYPES from "data/event_types.json";
 
 export const FESTIVAL_NAMES={spring:"Seedwake Fair",summer:"Midsummer Gathering",autumn:"Harvest Hearth",winter:"Longest-night Vigil"};
 export const FESTIVAL_MOODS={spring:"Seeds, shared plans and a place in the coming work.",summer:"An evening for courting, promises and weddings.",autumn:"A feast to honour the hands that brought the harvest home.",winter:"Every door is open. We keep the names of those who died this year."};
+// Keep today's festival visible until it closes; then name the next season's.
+export function upcomingFestival(s) {
+  let n=Math.floor(s.days/DAYS_IN_SEASON);
+  if(s.days>=n*DAYS_IN_SEASON+DAYS_IN_SEASON-1+23/24)n++;
+  const day=n*DAYS_IN_SEASON+DAYS_IN_SEASON-1+18/24,kind=season(day);
+  return {day,kind,title:FESTIVAL_NAMES[kind]};
+}
 const near=(s,a,point,reach=75)=>s.ecs.spatial?.[a] && squaredDistance(s.ecs.spatial[a],point)<=reach**2;
 export function festivalPlace(s,v) {
   const green=v.sharedPlaces?.find(id=>s.ecs.meetingPlace?.[id]?.kind=="green");

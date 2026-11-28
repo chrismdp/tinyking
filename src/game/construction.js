@@ -1,3 +1,4 @@
+import { recordMilestone } from "game/journal_milestones";
 import { spendEnergy } from "game/energy";
 import { TIMBER } from "game/goods";
 import { setTileElevation } from "game/biome_field";
@@ -171,6 +172,7 @@ export function workOnShelter(state, actorId, world, dt, firstRun, targetId) {
     growthRecord(state,targetId).construction = {timber:stage.logs,workHours:stage.hours};
     recordEvent(state,"house_built",[owner],[targetId],{houseId:targetId,timber:stage.logs,reason:"completed player construction"});
   }
+  recordMilestone(state,owner,"shelter:"+targetId+":"+site.stage,{kind:"shelter",placeId:targetId,stage:site.stage});
   delete ecs.planner[owner].world.places.sleep;
   delete ecs.construction[targetId];
   state.redraws.push(targetId);

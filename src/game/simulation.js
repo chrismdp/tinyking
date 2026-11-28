@@ -1,3 +1,5 @@
+import { recogniseTrust } from "game/guidance";
+import { morningMessage } from "game/journal_milestones";
 import { isDependent, canHelpAtHome } from "game/life_stages";
 import { householdMembers, trackPopulation } from "game/population_index";
 import { updateFestival, seasonTurnAt } from "game/seasons";
@@ -210,6 +212,10 @@ export function createSimulation(state, { onHour, onDay, onTravel, onError, onSl
           planner.world.days = state.days;
         }
 
+        if(time.hour_of_day(state.days)==6 && state.ui.playerId) {
+          state.ui.dayMessage=morningMessage(state);
+          delete state.ui.restSummary;
+        }
         updateNeeds(state);
 
         const nowWinter = time.season(state.days) == "winter";
@@ -242,6 +248,7 @@ export function createSimulation(state, { onHour, onDay, onTravel, onError, onSl
   };
 
   const stepWorld = (frameMod, realSeconds) => {
+    if(state.ui.playerId && !introActive(state))recogniseTrust(state);
     if(pending || state.travelError || state.chat?.active || state.seasonTurn) return pending;
     if(playerDied(state))return background(async()=>{await resolveSuccession(state);if(onTravel)onTravel();});
     const arriving = introActive(state);
@@ -288,7 +295,7 @@ export function createSimulation(state, { onHour, onDay, onTravel, onError, onSl
         state.days = Math.max(state.days, sleep.dawn);
         // Finish the sleep task at the dawn boundary without advancing the clock.
         updatePlanners(state,0);
-        state.ui.dayMessage = "Morning. The village stirs in the first light. "+(state.ui.restSummary||"");
+        state.ui.dayMessage = morningMessage(state);
         delete state.ui.restSummary;
       }
       delete state.nightSleep;

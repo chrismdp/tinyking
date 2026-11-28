@@ -1,3 +1,4 @@
+import { FamilyLeads, ComingFair, EarnedMilestones } from "./journal_places";
 import { playerWeddings } from "game/player_wedding";
 import { TALK_MINUTES } from "game/player";
 import { isDependent } from "game/life_stages";
@@ -135,6 +136,9 @@ export function Journal() {
       <p>Your heir: {heir ? displayName(state,heir) : "No living heir"}</p>
       <button className="your-family" onClick={()=>state.ui.actions.show_family(id)}>Your family</button>
       {goals.family && <p className="family-goal" role="status">{goals.family.text}</p>}
+      <FamilyLeads leads={goals.family?.leads}/>
+      <ComingFair/>
+      <EarnedMilestones/>
       <section className="people-goals"><h3>Life here · {goals.completed.length}/4</h3><p>{goals.hint}</p>{goals.labels.map(text=><p key={text}>✓ {text}</p>)}</section>
       {playerWeddings(state).map(event=><p key={event.id} className="your-wedding">{event.text}</p>)}
       <ActivityDetails/>

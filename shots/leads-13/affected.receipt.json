@@ -1,0 +1,29 @@
+{
+  "command": [
+    "flock",
+    "-w",
+    "7200",
+    "/tmp/27agents-gate.lock",
+    "npx",
+    "jest",
+    "--runInBand",
+    "test/family_leads.test.js",
+    "test/journal_milestones.test.js",
+    "test/journal_fair.test.js",
+    "test/mother_family.test.js",
+    "test/people_goals.test.js",
+    "test/shelter_placement.test.js",
+    "test/player_household.test.js",
+    "test/seasons.test.js",
+    "test/season_polish.test.js",
+    "test/simulation.test.js",
+    "test/fixed_simulation.test.js",
+    "test/player_day.test.js",
+    "test/ask_journal_view.test.js",
+    "test/chat_guidance.test.js"
+  ],
+  "toolWrapperExitCode": 0,
+  "jestSummary": "14 suites passed; 104 tests passed",
+  "output": "\nTest Suites: 14 passed, 14 total\nTests:       104 passed, 104 total\nSnapshots:   0 total\nTime:        6.355 s\nRan all test suites matching test/family_leads.test.js|test/journal_milestones.test.js|test/journal_fair.test.js|test/mother_family.test.js|test/people_goals.test.js|test/shelter_placement.test.js|test/player_household.test.js|test/seasons.test.js|test/season_polish.test.js|test/simulation.test.js|test/fixed_simulation.test.js|test/player_day.test.js|test/ask_journal_view.test.js|test/chat_guidance.test.js.\n",
+  "note": "The shell printed the saved Jest output with cat. The wrapper exit code is recorded; the child exit code was not separately captured."
+}

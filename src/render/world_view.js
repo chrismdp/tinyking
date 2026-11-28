@@ -1,3 +1,4 @@
+import { familyLeads } from "game/family_leads";
 import { villageArea } from "game/settlement_details";
 import { label } from "render/labels";
 import { commonBoundary } from "render/customs_bounds";
@@ -82,6 +83,7 @@ export function createWorldView(renderer, state, { t, onSelect }) {
   const settlementOverlay=new THREE.Group();
   scene.add(settlementOverlay);
   const villageLabels=new Map();
+  const familyLabels=new Map();
   let areaOutline=null, areaKey=null;
   const updateSettlements = () => {
     for(const village of Object.values(state.villages || {})) {
@@ -96,6 +98,22 @@ export function createWorldView(renderer, state, { t, onSelect }) {
       const p=state.ecs.spatial[centre];
       name.position.set(p.x,ground.heightAt(p.x,p.y)+90,p.y);
       name.visible=isKnown(p) && !introActive(state);
+    }
+    const leads=familyLeads(state),keys=new Set(leads.map(l=>l.personId+":"+l.placeId));
+    for(const [key,marker] of familyLabels)if(!keys.has(key)) {
+      settlementOverlay.remove(marker);models.disposeObject(marker);familyLabels.delete(key);
+    }
+    for(const lead of leads) {
+      const key=lead.personId+":"+lead.placeId;
+      let marker=familyLabels.get(key);
+      if(!marker) {
+        marker=label("◆ "+lead.name+" · "+(lead.kind=="home"?"door":lead.placeName),{height:23,fontSize:12,colour:"#ffe29a",background:"rgba(49,38,29,0.94)"});
+        marker.name="family-lead";marker.userData.entityId=lead.placeId;
+        familyLabels.set(key,marker);settlementOverlay.add(marker);
+      }
+      const same=leads.filter(l=>l.placeId==lead.placeId).findIndex(l=>l.personId==lead.personId);
+      marker.position.set(lead.point.x,ground.heightAt(lead.point.x,lead.point.y)+115+same*26,lead.point.y);
+      marker.visible=!introActive(state);
     }
     const villageId=state.ecs.village?.[state.ui.selected]?.villageId;
     const key=[villageId,state.landUseRevision,state.ui.playerId,knownCount,revealAll,[...arrivalKnown].join("|")].join(":");
@@ -491,6 +509,8 @@ export function createWorldView(renderer, state, { t, onSelect }) {
       deferredBuilds.clear();
       for (const name of villageLabels.values()) { settlementOverlay.remove(name); models.disposeObject(name); }
       villageLabels.clear();
+      for(const marker of familyLabels.values()){settlementOverlay.remove(marker);models.disposeObject(marker);}
+      familyLabels.clear();
       if (areaOutline) { settlementOverlay.remove(areaOutline); models.disposeObject(areaOutline); }
       areaOutline = null; areaKey = null;
       if (campSetup) { nightLights.remove("arrival-camp"); scene.remove(campSetup); models.disposeObject(campSetup); }
@@ -705,6 +725,10 @@ export function createWorldView(renderer, state, { t, onSelect }) {
       nightLights.dispose();
       for (const name of villageLabels.values()) { settlementOverlay.remove(name); models.disposeObject(name); }
       villageLabels.clear();
+      for(const marker of familyLabels.values()){settlementOverlay.remove(marker);models.disposeObject(marker);}
+      familyLabels.clear();
+      for(const marker of familyLabels.values())models.disposeObject(marker);
+      familyLabels.clear();
       if (areaOutline) models.disposeObject(areaOutline);
       canvas.style.filter = "";
     }

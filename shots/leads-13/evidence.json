@@ -1,0 +1,5975 @@
+{
+  "url": "http://127.0.0.1:8193/?seed=13",
+  "actions": [
+    {
+      "label": "Arrival Journal fair link",
+      "before": {
+        "days": 0.375,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2008,
+          "y": 227.84609690826525,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {}
+          }
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": []
+      },
+      "after": {
+        "days": 0.375,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2008,
+          "y": 227.84609690826525,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {}
+          }
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": []
+      },
+      "cameraReceipt": {
+        "before": {
+          "x": 1658.9238631552757,
+          "y": 677.4274033076367,
+          "z": -314.68426994904166
+        },
+        "after": {
+          "x": 1980,
+          "y": 600.1088467549745,
+          "z": 1076.3976518004533
+        },
+        "selected": "terrain5_3-3905"
+      }
+    },
+    {
+      "label": "Walk toward a neighbour through known ground",
+      "before": {
+        "days": 0.375,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2008,
+          "y": 227.84609690826525,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {}
+          }
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": []
+      },
+      "after": {
+        "days": 0.375,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2008,
+          "y": 227.84609690826525,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {}
+          }
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [
+          {
+            "id": "task-1",
+            "job": {
+              "key": "move_to_here"
+            },
+            "targetId": "terrain5_3-789",
+            "progress": 0
+          }
+        ]
+      }
+    },
+    {
+      "label": "Ask Simon for family directions",
+      "before": {
+        "days": 0.4062499999999999,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2065.969904734361,
+          "y": 673.1698937979999,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {}
+          }
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": []
+      },
+      "after": {
+        "days": 0.40694444444444433,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2067.1543381453707,
+          "y": 689.1259934935672,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {}
+          }
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [
+          {
+            "id": "task-2",
+            "job": {
+              "key": "chat"
+            },
+            "targetId": "w5_3-social-91",
+            "progress": 0,
+            "chatStartedAt": 0.4062499999999999,
+            "waiting": null,
+            "assignedId": "terrain5_3-person-4145"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Return to Simon when his ordinary work leaves him free",
+      "before": {
+        "days": 0.5187499999999995,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2205,
+          "y": 753.4421012924615,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {}
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.5
+            }
+          }
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [],
+        "talkResult": {
+          "personId": "terrain5_3-person-4147",
+          "message": "They are walking.",
+          "availability": true
+        }
+      },
+      "after": {
+        "days": 0.5187499999999995,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2205,
+          "y": 753.4421012924615,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {}
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.5
+            }
+          }
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [
+          {
+            "id": "task-4",
+            "job": {
+              "key": "chat"
+            },
+            "targetId": "w5_3-social-91",
+            "progress": 0,
+            "chatStartedAt": 0.5187499999999995
+          }
+        ]
+      }
+    },
+    {
+      "label": "Choose the spoken question about uncle Hugh",
+      "before": {
+        "days": 0.536805555555555,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2215,
+          "y": 961.2881982007268,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": []
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {}
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.5
+            }
+          }
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [
+          {
+            "id": "task-4",
+            "job": {
+              "key": "chat"
+            },
+            "targetId": "w5_3-social-91",
+            "progress": 0,
+            "chatStartedAt": 0.5187499999999995,
+            "waiting": null,
+            "assignedId": "terrain5_3-person-4145"
+          }
+        ],
+        "chat": {
+          "npc": "w5_3-social-91",
+          "transcript": [
+            {
+              "id": "npc.greeting.first_meeting.humble.01",
+              "family": "greeting",
+              "situation": "first_meeting",
+              "speaker": "npc",
+              "text": "I'm only Simon. Nobody special in Reedbrook.",
+              "icons": [
+                {
+                  "kind": "topic",
+                  "key": "village"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-91"
+                }
+              ],
+              "pops": [],
+              "requestIds": [],
+              "presentation": {
+                "before": {
+                  "row": [],
+                  "regard": 16,
+                  "learned": {}
+                },
+                "icons": [
+                  {
+                    "kind": "topic",
+                    "key": "village"
+                  },
+                  {
+                    "kind": "person",
+                    "personId": "w5_3-social-91"
+                  }
+                ],
+                "after": {
+                  "row": [
+                    {
+                      "kind": "topic",
+                      "key": "village"
+                    },
+                    {
+                      "kind": "person",
+                      "personId": "w5_3-social-91"
+                    }
+                  ],
+                  "regard": 16,
+                  "learned": {
+                    "traits": []
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "after": {
+        "days": 0.536805555555555,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2215,
+          "y": 961.2881982007268,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.5
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [
+          {
+            "id": "task-4",
+            "job": {
+              "key": "chat"
+            },
+            "targetId": "w5_3-social-91",
+            "progress": 0,
+            "chatStartedAt": 0.5187499999999995,
+            "waiting": null,
+            "assignedId": "terrain5_3-person-4145"
+          }
+        ],
+        "milestoneNotices": [
+          {
+            "id": "trust",
+            "day": 0.536805555555555,
+            "kind": "trust",
+            "personId": "w5_3-social-91",
+            "text": "Simon Seesi trusts you now."
+          }
+        ],
+        "chat": {
+          "npc": "w5_3-social-91",
+          "transcript": [
+            {
+              "id": "npc.greeting.first_meeting.humble.01",
+              "family": "greeting",
+              "situation": "first_meeting",
+              "speaker": "npc",
+              "text": "I'm only Simon. Nobody special in Reedbrook.",
+              "icons": [
+                {
+                  "kind": "topic",
+                  "key": "village"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-91"
+                }
+              ],
+              "pops": [],
+              "requestIds": [],
+              "presentation": {
+                "before": {
+                  "row": [],
+                  "regard": 16,
+                  "learned": {}
+                },
+                "icons": [
+                  {
+                    "kind": "topic",
+                    "key": "village"
+                  },
+                  {
+                    "kind": "person",
+                    "personId": "w5_3-social-91"
+                  }
+                ],
+                "after": {
+                  "row": [
+                    {
+                      "kind": "topic",
+                      "key": "village"
+                    },
+                    {
+                      "kind": "person",
+                      "personId": "w5_3-social-91"
+                    }
+                  ],
+                  "regard": 16,
+                  "learned": {
+                    "traits": []
+                  }
+                }
+              }
+            },
+            {
+              "id": "player.maternal_search.named_relative.base.01",
+              "family": "maternal_search",
+              "situation": "named_relative",
+              "speaker": "player",
+              "text": "Do you know my uncle, Hugh Seesi?",
+              "icons": [
+                {
+                  "kind": "topic",
+                  "key": "family"
+                }
+              ],
+              "pops": [],
+              "requestIds": [],
+              "presentation": {
+                "before": {
+                  "row": [
+                    {
+                      "kind": "topic",
+                      "key": "village"
+                    },
+                    {
+                      "kind": "person",
+                      "personId": "w5_3-social-91"
+                    }
+                  ],
+                  "regard": 16,
+                  "learned": {
+                    "traits": []
+                  }
+                },
+                "icons": [
+                  {
+                    "kind": "topic",
+                    "key": "family"
+                  }
+                ],
+                "after": {
+                  "row": [
+                    {
+                      "kind": "topic",
+                      "key": "village"
+                    },
+                    {
+                      "kind": "person",
+                      "personId": "w5_3-social-91"
+                    },
+                    {
+                      "kind": "topic",
+                      "key": "family"
+                    }
+                  ],
+                  "regard": 16,
+                  "learned": {
+                    "traits": [],
+                    "conversation": {
+                      "day": 0.536805555555555,
+                      "position": {
+                        "x": 2215,
+                        "y": 961.2881982007268
+                      },
+                      "otherPosition": {
+                        "x": 2156.5692193816535,
+                        "y": 933.3266739736606
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "npc.maternal_whereabouts.known.base.01",
+              "family": "maternal_whereabouts",
+              "situation": "known",
+              "speaker": "npc",
+              "text": "I know Hugh Seesi. The household lives in Reedbrook, at Hugh Seesi’s door (Family cottage), to the north-west.",
+              "icons": [
+                {
+                  "kind": "topic",
+                  "key": "family"
+                }
+              ],
+              "pops": [
+                {
+                  "kind": "topic",
+                  "key": "family",
+                  "score": 2,
+                  "amount": 2,
+                  "listenerId": "w5_3-social-91"
+                }
+              ],
+              "requestIds": [],
+              "presentation": {
+                "before": {
+                  "row": [
+                    {
+                      "kind": "topic",
+                      "key": "village"
+                    },
+                    {
+                      "kind": "person",
+                      "personId": "w5_3-social-91"
+                    },
+                    {
+                      "kind": "topic",
+                      "key": "family"
+                    }
+                  ],
+                  "regard": 16,
+                  "learned": {
+                    "traits": [],
+                    "conversation": {
+                      "day": 0.536805555555555,
+                      "position": {
+                        "x": 2215,
+                        "y": 961.2881982007268
+                      },
+                      "otherPosition": {
+                        "x": 2156.5692193816535,
+                        "y": 933.3266739736606
+                      }
+                    }
+                  }
+                },
+                "icons": [
+                  {
+                    "kind": "topic",
+                    "key": "family"
+                  }
+                ],
+                "after": {
+                  "row": [
+                    {
+                      "kind": "topic",
+                      "key": "village"
+                    },
+                    {
+                      "kind": "person",
+                      "personId": "w5_3-social-91"
+                    }
+                  ],
+                  "regard": 18,
+                  "learned": {
+                    "traits": [],
+                    "conversation": {
+                      "day": 0.536805555555555,
+                      "position": {
+                        "x": 2215,
+                        "y": 961.2881982007268
+                      },
+                      "otherPosition": {
+                        "x": 2156.5692193816535,
+                        "y": 933.3266739736606
+                      }
+                    },
+                    "topicTastes": {
+                      "family": 2
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Follow Hugh’s disclosed door from Journal",
+      "before": {
+        "days": 0.5381944444444439,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2215,
+          "y": 961.2881982007268,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.5
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [],
+        "milestoneNotices": [
+          {
+            "id": "trust",
+            "day": 0.536805555555555,
+            "kind": "trust",
+            "personId": "w5_3-social-91",
+            "text": "Simon Seesi trusts you now."
+          }
+        ]
+      },
+      "cameraReceipt": {
+        "before": {
+          "x": 2149.0947043686465,
+          "y": 619.6606809964755,
+          "z": 1289.9825973985915
+        },
+        "after": {
+          "camera": {
+            "x": 2070,
+            "y": 613.9330165434676,
+            "z": 1232.282224481652
+          },
+          "selected": "w5_3-home-6"
+        }
+      },
+      "after": {
+        "days": 0.5381944444444439,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2215,
+          "y": 961.2881982007268,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.5
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [],
+        "milestoneNotices": [
+          {
+            "id": "trust",
+            "day": 0.536805555555555,
+            "kind": "trust",
+            "personId": "w5_3-social-91",
+            "text": "Simon Seesi trusts you now."
+          }
+        ]
+      }
+    },
+    {
+      "label": "Start a real lean-to near camp",
+      "before": {
+        "days": 0.5381944444444439,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2215,
+          "y": 961.2881982007268,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.5
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [],
+        "milestoneNotices": []
+      },
+      "after": {
+        "days": 0.5381944444444439,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2215,
+          "y": 961.2881982007268,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.5
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [
+          {
+            "id": "task-5",
+            "job": {
+              "key": "build_shelter"
+            },
+            "targetId": "terrain5_3-4245",
+            "progress": 0,
+            "buildStage": "lean-to"
+          }
+        ],
+        "milestoneNotices": []
+      }
+    },
+    {
+      "label": "Cut an unclaimed tree and deliver its real timber home",
+      "before": {
+        "days": 0.5395833333333327,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2215,
+          "y": 961.2881982007268,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.5
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [
+          {
+            "id": "task-5",
+            "job": {
+              "key": "build_shelter"
+            },
+            "targetId": "terrain5_3-4245",
+            "progress": 0,
+            "buildStage": "lean-to",
+            "waiting": "Waiting for logs",
+            "detail": "Waiting for logs · 0 of 4"
+          }
+        ],
+        "milestoneNotices": []
+      },
+      "after": {
+        "days": 0.5402777777777772,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2205,
+          "y": 961.2881982007268,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.5
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [
+          {
+            "id": "task-6",
+            "job": {
+              "key": "cut_tree_down"
+            },
+            "targetId": "terrain5_3-2263",
+            "progress": 0,
+            "waiting": null,
+            "assignedId": "terrain5_3-person-4145",
+            "workTileId": "terrain5_3-652"
+          }
+        ],
+        "milestoneNotices": []
+      }
+    },
+    {
+      "label": "Cut a second unclaimed tree for the fourth log",
+      "before": {
+        "days": 0.6756944444444434,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 1976.6650346964143,
+          "y": 209.39733343210082,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.625
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.6666666666666666
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [],
+        "milestoneNotices": []
+      },
+      "after": {
+        "days": 0.6756944444444434,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 1976.6650346964143,
+          "y": 209.39733343210082,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.625
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.6666666666666666
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [
+          {
+            "id": "task-7",
+            "job": {
+              "key": "cut_tree_down"
+            },
+            "targetId": "terrain5_3-3879",
+            "progress": 0
+          }
+        ],
+        "milestoneNotices": []
+      }
+    },
+    {
+      "label": "Resume the same lean-to with gathered timber",
+      "before": {
+        "days": 0.7430555555555542,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 1980.1427373265556,
+          "y": 201.80766903141156,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.625
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.6666666666666666
+            },
+            "w5_3-social-93:peace": {
+              "speakerId": "w5_3-social-93",
+              "kind": "peace",
+              "householdId": "w5_3-home-26",
+              "day": 0.7083333333333333
+            },
+            "w5_3-social-93:find": {
+              "speakerId": "w5_3-social-93",
+              "kind": "find",
+              "householdId": "w5_3-home-26",
+              "day": 0.7083333333333333
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [],
+        "milestoneNotices": []
+      },
+      "after": {
+        "days": 0.7430555555555542,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 1980.1427373265556,
+          "y": 201.80766903141156,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.625
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.6666666666666666
+            },
+            "w5_3-social-93:peace": {
+              "speakerId": "w5_3-social-93",
+              "kind": "peace",
+              "householdId": "w5_3-home-26",
+              "day": 0.7083333333333333
+            },
+            "w5_3-social-93:find": {
+              "speakerId": "w5_3-social-93",
+              "kind": "find",
+              "householdId": "w5_3-home-26",
+              "day": 0.7083333333333333
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [
+          {
+            "id": "task-8",
+            "job": {
+              "key": "build_shelter"
+            },
+            "targetId": "terrain5_3-4245",
+            "progress": 0,
+            "buildStage": "lean-to"
+          }
+        ],
+        "milestoneNotices": []
+      }
+    },
+    {
+      "label": "Use the Journal’s Rest in your lean-to action",
+      "before": {
+        "days": 0.8819444444444426,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 1980.1216159283877,
+          "y": 305.95693548688143,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4245"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.875
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.6666666666666666
+            },
+            "w5_3-social-93:peace": {
+              "speakerId": "w5_3-social-93",
+              "kind": "peace",
+              "householdId": "w5_3-home-26",
+              "day": 0.75
+            },
+            "w5_3-social-93:find": {
+              "speakerId": "w5_3-social-93",
+              "kind": "find",
+              "householdId": "w5_3-home-26",
+              "day": 0.75
+            },
+            "w5_3-social-81:peace": {
+              "speakerId": "w5_3-social-81",
+              "kind": "peace",
+              "householdId": "w5_3-home-31",
+              "day": 0.75
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            },
+            "shelter:terrain5_3-4245:lean-to": {
+              "id": "shelter:terrain5_3-4245:lean-to",
+              "day": 0.8812499999999982,
+              "kind": "shelter",
+              "placeId": "terrain5_3-4245",
+              "stage": "lean-to"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [],
+        "milestoneNotices": [
+          {
+            "id": "shelter:terrain5_3-4245:lean-to",
+            "day": 0.8812499999999982,
+            "kind": "shelter",
+            "placeId": "terrain5_3-4245",
+            "stage": "lean-to",
+            "text": "Your lean-to is finished. You have a bed of your own."
+          }
+        ]
+      },
+      "after": {
+        "days": 0.8819444444444426,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 1980.1216159283877,
+          "y": 305.95693548688143,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4245"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.875
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.6666666666666666
+            },
+            "w5_3-social-93:peace": {
+              "speakerId": "w5_3-social-93",
+              "kind": "peace",
+              "householdId": "w5_3-home-26",
+              "day": 0.75
+            },
+            "w5_3-social-93:find": {
+              "speakerId": "w5_3-social-93",
+              "kind": "find",
+              "householdId": "w5_3-home-26",
+              "day": 0.75
+            },
+            "w5_3-social-81:peace": {
+              "speakerId": "w5_3-social-81",
+              "kind": "peace",
+              "householdId": "w5_3-home-31",
+              "day": 0.75
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            },
+            "shelter:terrain5_3-4245:lean-to": {
+              "id": "shelter:terrain5_3-4245:lean-to",
+              "day": 0.8812499999999982,
+              "kind": "shelter",
+              "placeId": "terrain5_3-4245",
+              "stage": "lean-to"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [
+          {
+            "id": "task-9",
+            "job": {
+              "key": "rest"
+            },
+            "targetId": "terrain5_3-person-4145",
+            "progress": 0
+          }
+        ],
+        "milestoneNotices": [
+          {
+            "id": "shelter:terrain5_3-4245:lean-to",
+            "day": 0.8812499999999982,
+            "kind": "shelter",
+            "placeId": "terrain5_3-4245",
+            "stage": "lean-to",
+            "text": "Your lean-to is finished. You have a bed of your own."
+          }
+        ]
+      }
+    }
+  ],
+  "frames": [
+    {
+      "name": "01-arrival-journal",
+      "state": {
+        "days": 0.375,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2008,
+          "y": 227.84609690826525,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {}
+          }
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": []
+      },
+      "journal": [
+        "JournalCloseWilliam ClebasiYou · Stranger · Camp at the edgeYour heir: an unknown personYour familyDionisia Seesi sent you here to find family and work. Find your uncle Hugh Seesi, your aunt Margaret Seesi, your uncle Humphrey Seesi.Seedwake Fair6pm, day 7 of spring, year 1 · until 11pmMeet the neighbours at Village green.Show Village greenLife here · 0/4Chat with someone in your arrival village and earn their trust.Favours · 0 requestsNo requests just now. Meet people nearby.Answer requests in Chat. A delivery starts when you agree. Other promises stay here as events unfold."
+      ],
+      "notices": [
+        "Select the edge of visible ground and choose Move here to find another neighbour."
+      ]
+    },
+    {
+      "name": "02-fair-green",
+      "state": {
+        "days": 0.375,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2008,
+          "y": 227.84609690826525,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {}
+          }
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": []
+      },
+      "journal": [],
+      "notices": [
+        "Select the edge of visible ground and choose Move here to find another neighbour."
+      ]
+    },
+    {
+      "name": "03-first-visit-refusals",
+      "state": {
+        "days": 0.4180555555555554,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2205,
+          "y": 753.4421012924615,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {}
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            }
+          }
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [],
+        "talkResult": {
+          "personId": "terrain5_3-person-4147",
+          "message": "They are walking.",
+          "availability": true
+        }
+      },
+      "journal": [],
+      "notices": [
+        "A nearby neighbour will be free around 11am."
+      ]
+    },
+    {
+      "name": "04-specific-family-directions",
+      "state": {
+        "days": 0.536805555555555,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2215,
+          "y": 961.2881982007268,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.5
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [
+          {
+            "id": "task-4",
+            "job": {
+              "key": "chat"
+            },
+            "targetId": "w5_3-social-91",
+            "progress": 0,
+            "chatStartedAt": 0.5187499999999995,
+            "waiting": null,
+            "assignedId": "terrain5_3-person-4145"
+          }
+        ],
+        "milestoneNotices": [
+          {
+            "id": "trust",
+            "day": 0.536805555555555,
+            "kind": "trust",
+            "personId": "w5_3-social-91",
+            "text": "Simon Seesi trusts you now."
+          }
+        ],
+        "chat": {
+          "npc": "w5_3-social-91",
+          "transcript": [
+            {
+              "id": "npc.greeting.first_meeting.humble.01",
+              "family": "greeting",
+              "situation": "first_meeting",
+              "speaker": "npc",
+              "text": "I'm only Simon. Nobody special in Reedbrook.",
+              "icons": [
+                {
+                  "kind": "topic",
+                  "key": "village"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-91"
+                }
+              ],
+              "pops": [],
+              "requestIds": [],
+              "presentation": {
+                "before": {
+                  "row": [],
+                  "regard": 16,
+                  "learned": {}
+                },
+                "icons": [
+                  {
+                    "kind": "topic",
+                    "key": "village"
+                  },
+                  {
+                    "kind": "person",
+                    "personId": "w5_3-social-91"
+                  }
+                ],
+                "after": {
+                  "row": [
+                    {
+                      "kind": "topic",
+                      "key": "village"
+                    },
+                    {
+                      "kind": "person",
+                      "personId": "w5_3-social-91"
+                    }
+                  ],
+                  "regard": 16,
+                  "learned": {
+                    "traits": []
+                  }
+                }
+              }
+            },
+            {
+              "id": "player.maternal_search.named_relative.base.01",
+              "family": "maternal_search",
+              "situation": "named_relative",
+              "speaker": "player",
+              "text": "Do you know my uncle, Hugh Seesi?",
+              "icons": [
+                {
+                  "kind": "topic",
+                  "key": "family"
+                }
+              ],
+              "pops": [],
+              "requestIds": [],
+              "presentation": {
+                "before": {
+                  "row": [
+                    {
+                      "kind": "topic",
+                      "key": "village"
+                    },
+                    {
+                      "kind": "person",
+                      "personId": "w5_3-social-91"
+                    }
+                  ],
+                  "regard": 16,
+                  "learned": {
+                    "traits": []
+                  }
+                },
+                "icons": [
+                  {
+                    "kind": "topic",
+                    "key": "family"
+                  }
+                ],
+                "after": {
+                  "row": [
+                    {
+                      "kind": "topic",
+                      "key": "village"
+                    },
+                    {
+                      "kind": "person",
+                      "personId": "w5_3-social-91"
+                    },
+                    {
+                      "kind": "topic",
+                      "key": "family"
+                    }
+                  ],
+                  "regard": 16,
+                  "learned": {
+                    "traits": [],
+                    "conversation": {
+                      "day": 0.536805555555555,
+                      "position": {
+                        "x": 2215,
+                        "y": 961.2881982007268
+                      },
+                      "otherPosition": {
+                        "x": 2156.5692193816535,
+                        "y": 933.3266739736606
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "npc.maternal_whereabouts.known.base.01",
+              "family": "maternal_whereabouts",
+              "situation": "known",
+              "speaker": "npc",
+              "text": "I know Hugh Seesi. The household lives in Reedbrook, at Hugh Seesi’s door (Family cottage), to the north-west.",
+              "icons": [
+                {
+                  "kind": "topic",
+                  "key": "family"
+                }
+              ],
+              "pops": [
+                {
+                  "kind": "topic",
+                  "key": "family",
+                  "score": 2,
+                  "amount": 2,
+                  "listenerId": "w5_3-social-91"
+                }
+              ],
+              "requestIds": [],
+              "presentation": {
+                "before": {
+                  "row": [
+                    {
+                      "kind": "topic",
+                      "key": "village"
+                    },
+                    {
+                      "kind": "person",
+                      "personId": "w5_3-social-91"
+                    },
+                    {
+                      "kind": "topic",
+                      "key": "family"
+                    }
+                  ],
+                  "regard": 16,
+                  "learned": {
+                    "traits": [],
+                    "conversation": {
+                      "day": 0.536805555555555,
+                      "position": {
+                        "x": 2215,
+                        "y": 961.2881982007268
+                      },
+                      "otherPosition": {
+                        "x": 2156.5692193816535,
+                        "y": 933.3266739736606
+                      }
+                    }
+                  }
+                },
+                "icons": [
+                  {
+                    "kind": "topic",
+                    "key": "family"
+                  }
+                ],
+                "after": {
+                  "row": [
+                    {
+                      "kind": "topic",
+                      "key": "village"
+                    },
+                    {
+                      "kind": "person",
+                      "personId": "w5_3-social-91"
+                    }
+                  ],
+                  "regard": 18,
+                  "learned": {
+                    "traits": [],
+                    "conversation": {
+                      "day": 0.536805555555555,
+                      "position": {
+                        "x": 2215,
+                        "y": 961.2881982007268
+                      },
+                      "otherPosition": {
+                        "x": 2156.5692193816535,
+                        "y": 933.3266739736606
+                      }
+                    },
+                    "topicTastes": {
+                      "family": 2
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "journal": [],
+      "notices": [
+        "Simon Seesi trusts you now.×Choose a reply in the conversation, or End chat."
+      ]
+    },
+    {
+      "name": "05-trust-notice",
+      "state": {
+        "days": 0.5381944444444439,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2215,
+          "y": 961.2881982007268,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.5
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [],
+        "milestoneNotices": [
+          {
+            "id": "trust",
+            "day": 0.536805555555555,
+            "kind": "trust",
+            "personId": "w5_3-social-91",
+            "text": "Simon Seesi trusts you now."
+          }
+        ]
+      },
+      "journal": [],
+      "notices": [
+        "Simon Seesi trusts you now.×Visit your uncle Hugh Seesi at Family cottage.Show Hugh Seesi’s door"
+      ]
+    },
+    {
+      "name": "06-followable-family-journal",
+      "state": {
+        "days": 0.5381944444444439,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2215,
+          "y": 961.2881982007268,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.5
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [],
+        "milestoneNotices": [
+          {
+            "id": "trust",
+            "day": 0.536805555555555,
+            "kind": "trust",
+            "personId": "w5_3-social-91",
+            "text": "Simon Seesi trusts you now."
+          }
+        ]
+      },
+      "journal": [
+        "JournalCloseWilliam ClebasiYou · Stranger · Camp at the edgeYour heir: an unknown personYour familyDionisia Seesi sent you here to find family and work. Follow the family directions below.Family directionsYour uncle Hugh Seesi · Family cottageShow Hugh Seesi’s doorSeedwake Fair6pm, day 7 of spring, year 1 · until 11pmMeet the neighbours at Village green.Show Village greenMaking a life here✓ Simon Seesi trusts you now.Visit Simon SeesiLife here · 1/4Ask a trusted local about a relative to learn their story.✓ You earned someone's trust in your arrival village.Favours · 0 requestsNo requests just now. Meet people nearby.Answer requests in Chat. A delivery starts when you agree. Other promises stay here as events unfold."
+      ],
+      "notices": [
+        "Simon Seesi trusts you now.×Visit your uncle Hugh Seesi at Family cottage.Show Hugh Seesi’s door"
+      ]
+    },
+    {
+      "name": "07-disclosed-door-marker",
+      "state": {
+        "days": 0.5381944444444439,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 2215,
+          "y": 961.2881982007268,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.4583333333333333
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.5
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [],
+        "milestoneNotices": [
+          {
+            "id": "trust",
+            "day": 0.536805555555555,
+            "kind": "trust",
+            "personId": "w5_3-social-91",
+            "text": "Simon Seesi trusts you now."
+          }
+        ]
+      },
+      "journal": [],
+      "notices": [
+        "Simon Seesi trusts you now.×Visit your uncle Hugh Seesi at Family cottage.Show Hugh Seesi’s door"
+      ]
+    },
+    {
+      "name": "08-real-timber-delivered",
+      "state": {
+        "days": 0.7430555555555542,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 1980.1427373265556,
+          "y": 201.80766903141156,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4151"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.625
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.6666666666666666
+            },
+            "w5_3-social-93:peace": {
+              "speakerId": "w5_3-social-93",
+              "kind": "peace",
+              "householdId": "w5_3-home-26",
+              "day": 0.7083333333333333
+            },
+            "w5_3-social-93:find": {
+              "speakerId": "w5_3-social-93",
+              "kind": "find",
+              "householdId": "w5_3-home-26",
+              "day": 0.7083333333333333
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [],
+        "milestoneNotices": []
+      },
+      "journal": [],
+      "notices": [
+        "Visit your uncle Hugh Seesi at Family cottage.Show Hugh Seesi’s door"
+      ]
+    },
+    {
+      "name": "09-shelter-completion-notice",
+      "state": {
+        "days": 0.8819444444444426,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 1980.1216159283877,
+          "y": 305.95693548688143,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4245"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.875
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.6666666666666666
+            },
+            "w5_3-social-93:peace": {
+              "speakerId": "w5_3-social-93",
+              "kind": "peace",
+              "householdId": "w5_3-home-26",
+              "day": 0.75
+            },
+            "w5_3-social-93:find": {
+              "speakerId": "w5_3-social-93",
+              "kind": "find",
+              "householdId": "w5_3-home-26",
+              "day": 0.75
+            },
+            "w5_3-social-81:peace": {
+              "speakerId": "w5_3-social-81",
+              "kind": "peace",
+              "householdId": "w5_3-home-31",
+              "day": 0.75
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            },
+            "shelter:terrain5_3-4245:lean-to": {
+              "id": "shelter:terrain5_3-4245:lean-to",
+              "day": 0.8812499999999982,
+              "kind": "shelter",
+              "placeId": "terrain5_3-4245",
+              "stage": "lean-to"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [],
+        "milestoneNotices": [
+          {
+            "id": "shelter:terrain5_3-4245:lean-to",
+            "day": 0.8812499999999982,
+            "kind": "shelter",
+            "placeId": "terrain5_3-4245",
+            "stage": "lean-to",
+            "text": "Your lean-to is finished. You have a bed of your own."
+          }
+        ]
+      },
+      "journal": [],
+      "notices": [
+        "Your lean-to is finished. You have a bed of your own.×You can work or visit after dark. At zero energy you return to your fire. Rest to turn in early."
+      ]
+    },
+    {
+      "name": "10-earned-milestones-and-next-action",
+      "state": {
+        "days": 0.8819444444444426,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 1980.1216159283877,
+          "y": 305.95693548688143,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4245"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.875
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.6666666666666666
+            },
+            "w5_3-social-93:peace": {
+              "speakerId": "w5_3-social-93",
+              "kind": "peace",
+              "householdId": "w5_3-home-26",
+              "day": 0.75
+            },
+            "w5_3-social-93:find": {
+              "speakerId": "w5_3-social-93",
+              "kind": "find",
+              "householdId": "w5_3-home-26",
+              "day": 0.75
+            },
+            "w5_3-social-81:peace": {
+              "speakerId": "w5_3-social-81",
+              "kind": "peace",
+              "householdId": "w5_3-home-31",
+              "day": 0.75
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            },
+            "shelter:terrain5_3-4245:lean-to": {
+              "id": "shelter:terrain5_3-4245:lean-to",
+              "day": 0.8812499999999982,
+              "kind": "shelter",
+              "placeId": "terrain5_3-4245",
+              "stage": "lean-to"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [],
+        "milestoneNotices": [
+          {
+            "id": "shelter:terrain5_3-4245:lean-to",
+            "day": 0.8812499999999982,
+            "kind": "shelter",
+            "placeId": "terrain5_3-4245",
+            "stage": "lean-to",
+            "text": "Your lean-to is finished. You have a bed of your own."
+          }
+        ]
+      },
+      "journal": [
+        "JournalCloseWilliam ClebasiYou · Stranger · lean-toYour heir: an unknown personYour familyDionisia Seesi sent you here to find family and work. Follow the family directions below.Family directionsYour uncle Hugh Seesi · Family cottageShow Hugh Seesi’s doorSeedwake Fair6pm, day 7 of spring, year 1 · until 11pmMeet the neighbours at Village green.Show Village greenMaking a life here✓ Simon Seesi trusts you now.✓ Your lean-to is finished. You have a bed of your own.Rest in your lean-toLife here · 1/4Ask a trusted local about a relative to learn their story.✓ You earned someone's trust in your arrival village.Favours · 0 requestsNo requests just now. Meet people nearby.Answer requests in Chat. A delivery starts when you agree. Other promises stay here as events unfold."
+      ],
+      "notices": [
+        "Your lean-to is finished. You have a bed of your own.×You can work or visit after dark. At zero energy you return to your fire. Rest to turn in early."
+      ]
+    },
+    {
+      "name": "11-morning-remembers-trust-and-shelter",
+      "state": {
+        "days": 1.2500000000000369,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 1980.1216159283877,
+          "y": 305.95693548688143,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4245"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.875
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.6666666666666666
+            },
+            "w5_3-social-93:peace": {
+              "speakerId": "w5_3-social-93",
+              "kind": "peace",
+              "householdId": "w5_3-home-26",
+              "day": 0.75
+            },
+            "w5_3-social-93:find": {
+              "speakerId": "w5_3-social-93",
+              "kind": "find",
+              "householdId": "w5_3-home-26",
+              "day": 0.75
+            },
+            "w5_3-social-81:peace": {
+              "speakerId": "w5_3-social-81",
+              "kind": "peace",
+              "householdId": "w5_3-home-31",
+              "day": 0.75
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            },
+            "shelter:terrain5_3-4245:lean-to": {
+              "id": "shelter:terrain5_3-4245:lean-to",
+              "day": 0.8812499999999982,
+              "kind": "shelter",
+              "placeId": "terrain5_3-4245",
+              "stage": "lean-to"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [],
+        "milestoneNotices": [
+          {
+            "id": "shelter:terrain5_3-4245:lean-to",
+            "day": 0.8812499999999982,
+            "kind": "shelter",
+            "placeId": "terrain5_3-4245",
+            "stage": "lean-to",
+            "text": "Your lean-to is finished. You have a bed of your own."
+          }
+        ],
+        "morning": "Morning. The village stirs in the first light. You rested in a bed. Energy 100. Simon Seesi trusts you now. Your lean-to is finished. You have a bed of your own."
+      },
+      "journal": [],
+      "notices": [
+        "Your lean-to is finished. You have a bed of your own.×Morning. The village stirs in the first light. You rested in a bed. Energy 100. Simon Seesi trusts you now. Your lean-to is finished. You have a bed of your own.×Visit your uncle Hugh Seesi at Family cottage.Show Hugh Seesi’s door"
+      ]
+    },
+    {
+      "name": "12-morning-summary-after-notice-dismissal",
+      "state": {
+        "days": 1.2500000000000369,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 1980.1216159283877,
+          "y": 305.95693548688143,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4245"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.875
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.6666666666666666
+            },
+            "w5_3-social-93:peace": {
+              "speakerId": "w5_3-social-93",
+              "kind": "peace",
+              "householdId": "w5_3-home-26",
+              "day": 0.75
+            },
+            "w5_3-social-93:find": {
+              "speakerId": "w5_3-social-93",
+              "kind": "find",
+              "householdId": "w5_3-home-26",
+              "day": 0.75
+            },
+            "w5_3-social-81:peace": {
+              "speakerId": "w5_3-social-81",
+              "kind": "peace",
+              "householdId": "w5_3-home-31",
+              "day": 0.75
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            },
+            "shelter:terrain5_3-4245:lean-to": {
+              "id": "shelter:terrain5_3-4245:lean-to",
+              "day": 0.8812499999999982,
+              "kind": "shelter",
+              "placeId": "terrain5_3-4245",
+              "stage": "lean-to"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [],
+        "milestoneNotices": [],
+        "morning": "Morning. The village stirs in the first light. You rested in a bed. Energy 100. Simon Seesi trusts you now. Your lean-to is finished. You have a bed of your own."
+      },
+      "journal": [],
+      "notices": [
+        "Morning. The village stirs in the first light. You rested in a bed. Energy 100. Simon Seesi trusts you now. Your lean-to is finished. You have a bed of your own.×Visit your uncle Hugh Seesi at Family cottage.Show Hugh Seesi’s door"
+      ]
+    },
+    {
+      "name": "13-next-morning-family-lead",
+      "state": {
+        "days": 1.2500000000000369,
+        "seed": 13,
+        "actor": "terrain5_3-person-4145",
+        "name": "William Clebasi",
+        "position": {
+          "x": 1980.1216159283877,
+          "y": 305.95693548688143,
+          "id": "terrain5_3-person-4145"
+        },
+        "home": {
+          "id": "terrain5_3-person-4145",
+          "houseId": "terrain5_3-4245"
+        },
+        "knowledge": {
+          "people": {
+            "terrain5_3-backstory-4146": {
+              "traits": []
+            },
+            "w5_3-social-66": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-69": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "terrain5_3-person-4147": {
+              "traits": [],
+              "nameOnly": true
+            },
+            "w5_3-social-91": {
+              "traits": [],
+              "conversation": {
+                "day": 0.536805555555555,
+                "position": {
+                  "x": 2215,
+                  "y": 961.2881982007268
+                },
+                "otherPosition": {
+                  "x": 2156.5692193816535,
+                  "y": 933.3266739736606
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "feelings": {},
+          "maternalFamily": {
+            "motherId": "terrain5_3-backstory-4146",
+            "origin": "this region",
+            "met": []
+          },
+          "peopleGoals": {
+            "villageId": "w5_3-village-1",
+            "earned": {
+              "trust": {
+                "personId": "w5_3-social-91",
+                "day": 0.536805555555555
+              }
+            }
+          },
+          "noticedNeeds": {
+            "w5_3-social-78:food": {
+              "speakerId": "w5_3-social-78",
+              "kind": "food",
+              "householdId": "w5_3-home-16",
+              "day": 0.41666666666666663
+            },
+            "w5_3-social-65:food": {
+              "speakerId": "w5_3-social-65",
+              "kind": "food",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-65:visit": {
+              "speakerId": "w5_3-social-65",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-66:word": {
+              "speakerId": "w5_3-social-66",
+              "kind": "word",
+              "householdId": "w5_3-home-6",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-69:visit": {
+              "speakerId": "w5_3-social-69",
+              "kind": "visit",
+              "householdId": "w5_3-social-82",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-78:visit": {
+              "speakerId": "w5_3-social-78",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.5416666666666666
+            },
+            "w5_3-social-96:visit": {
+              "speakerId": "w5_3-social-96",
+              "kind": "visit",
+              "householdId": "w5_3-home-16",
+              "day": 0.875
+            },
+            "w5_3-social-76:visit": {
+              "speakerId": "w5_3-social-76",
+              "kind": "visit",
+              "householdId": "w5_3-home-11",
+              "day": 0.6666666666666666
+            },
+            "w5_3-social-93:peace": {
+              "speakerId": "w5_3-social-93",
+              "kind": "peace",
+              "householdId": "w5_3-home-26",
+              "day": 0.75
+            },
+            "w5_3-social-93:find": {
+              "speakerId": "w5_3-social-93",
+              "kind": "find",
+              "householdId": "w5_3-home-26",
+              "day": 0.75
+            },
+            "w5_3-social-81:peace": {
+              "speakerId": "w5_3-social-81",
+              "kind": "peace",
+              "householdId": "w5_3-home-31",
+              "day": 0.75
+            }
+          },
+          "journalMilestones": {
+            "trust": {
+              "id": "trust",
+              "day": 0.536805555555555,
+              "kind": "trust",
+              "personId": "w5_3-social-91"
+            },
+            "shelter:terrain5_3-4245:lean-to": {
+              "id": "shelter:terrain5_3-4245:lean-to",
+              "day": 0.8812499999999982,
+              "kind": "shelter",
+              "placeId": "terrain5_3-4245",
+              "stage": "lean-to"
+            }
+          },
+          "familyWhereabouts": {
+            "w5_3-social-66": {
+              "villageId": "w5_3-village-1",
+              "direction": "north-west",
+              "day": 0.536805555555555,
+              "speakerId": "w5_3-social-91"
+            }
+          },
+          "villages": [
+            "w5_3-village-1"
+          ]
+        },
+        "backstory": {
+          "motherId": "terrain5_3-backstory-4146",
+          "fatherId": "terrain5_3-backstory-4148",
+          "queenId": "terrain5_3-backstory-4149",
+          "halfBrotherId": "terrain5_3-backstory-4150",
+          "homeVillageId": "w5_3-village-1",
+          "relatives": [
+            {
+              "id": "w5_3-social-66",
+              "name": "Hugh Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            },
+            {
+              "id": "w5_3-social-69",
+              "name": "Margaret Seesi",
+              "term": "aunt",
+              "inverse": "nephew"
+            },
+            {
+              "id": "terrain5_3-person-4147",
+              "name": "Humphrey Seesi",
+              "term": "uncle",
+              "inverse": "nephew"
+            }
+          ]
+        },
+        "jobs": [],
+        "milestoneNotices": [],
+        "morning": "Morning. The village stirs in the first light. You rested in a bed. Energy 100. Simon Seesi trusts you now. Your lean-to is finished. You have a bed of your own."
+      },
+      "journal": [
+        "JournalCloseWilliam ClebasiYou · Stranger · lean-toYour heir: an unknown personYour familyDionisia Seesi sent you here to find family and work. Follow the family directions below.Family directionsYour uncle Hugh Seesi · Family cottageShow Hugh Seesi’s doorSeedwake Fair6pm, day 7 of spring, year 1 · until 11pmMeet the neighbours at Village green.Show Village greenMaking a life here✓ Simon Seesi trusts you now.✓ Your lean-to is finished. You have a bed of your own.Rest in your lean-toLife here · 1/4Ask a trusted local about a relative to learn their story.✓ You earned someone's trust in your arrival village.Favours · 0 requestsNo requests just now. Meet people nearby.Answer requests in Chat. A delivery starts when you agree. Other promises stay here as events unfold."
+      ],
+      "notices": [
+        "Morning. The village stirs in the first light. You rested in a bed. Energy 100. Simon Seesi trusts you now. Your lean-to is finished. You have a bed of your own.×Visit your uncle Hugh Seesi at Family cottage.Show Hugh Seesi’s door"
+      ]
+    }
+  ],
+  "errors": [],
+  "final": {
+    "seed": 13,
+    "days": 1.2500000000000369,
+    "home": {
+      "id": "terrain5_3-person-4145",
+      "houseId": "terrain5_3-4245"
+    },
+    "shelter": {
+      "stage": "lean-to",
+      "id": "terrain5_3-4245"
+    },
+    "bed": {
+      "id": "terrain5_3-4245",
+      "capacity": 1,
+      "level": 1,
+      "occupiers": []
+    },
+    "construction": null,
+    "energy": 100,
+    "morning": "Morning. The village stirs in the first light. You rested in a bed. Energy 100. Simon Seesi trusts you now. Your lean-to is finished. You have a bed of your own.",
+    "notices": [],
+    "jobs": [],
+    "tree1": null
+  },
+  "complete": true
+}

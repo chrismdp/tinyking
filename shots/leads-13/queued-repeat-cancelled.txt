@@ -1,0 +1,4 @@
+Cancelled own waiting flock PID 145475 before it started Jest.
+Owned cwd: /home/cp/code/tk-leads-13
+No child processes existed. The lock request was waiting, not held.
+The original affected run remains 14 suites and 104 tests passed.

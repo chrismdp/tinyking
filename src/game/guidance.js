@@ -1,5 +1,6 @@
+import { recordMilestone } from "game/journal_milestones";
 import { isAdult, LIFE_STAGES } from "game/life_stages";
-import { familyGoal, backstoryFor } from "game/mother_family";
+import { familyGoal } from "game/mother_family";
 import { chatUnavailable, chatUnfriendly, canReachTask, canChatSoon } from "game/manager";
 import { ownsField } from "game/farming";
 import { householdAccess } from "game/playable";
@@ -103,6 +104,8 @@ export function openingGuidance(state) {
     }
     return {actorId,key:"help_lead",targetId:giver,text:"Chat with "+n+" and ask how you can help.",action:"Chat with "+n};
   }
+  const family=familyGoal(state),familyLead=family?.leads[0];
+  if(familyLead && !task)return {actorId,key:"family_lead",text:"Visit your "+familyLead.term+" "+familyLead.name+" at "+familyLead.placeName+".",action:"Show "+familyLead.name+"’s "+(familyLead.kind=="home"?"door":familyLead.placeName),selectId:familyLead.placeId,point:familyLead.point};
   const player=ecs.spatial[actorId];
   const explored=new Set((ecs.playable?.[actorId]?.known||[]).map(h=>h.x+","+h.y));
   const candidates=Object.keys(ecs.planner||{}).filter(id=>id!=actorId&&!ecs.personable[id]?.dead&&ecs.spatial[id]&&explored.has(String(Hex().fromPoint(ecs.spatial[id]))));
@@ -117,7 +120,7 @@ export function openingGuidance(state) {
     if(n=="an unknown person") text=anyContact?"Chat with the nearby neighbour to meet someone new.":"Chat with the nearby neighbour to make your first acquaintance.";
     if(walking) text="Let your character walk over to start the conversation.";
     if(accepted?.kind=="harvest") text="Chat with the nearby neighbour while your harvest waits.";
-    const relative=backstoryFor(state)?.relatives.find(r=>!familyGoal(state).met.includes(r.id));
+    const relative=!familyLead && family?.search[0];
     if(relative)text="Ask the neighbours whether they know your "+relative.term+" "+relative.name+".";
     return {actorId,key:"chat",targetId:target,relativeId:relative?.id,text,action:walking?null:"Chat with "+(n=="an unknown person"?"nearby neighbour":n)};
   }
@@ -148,18 +151,28 @@ export function goalEvidence(s,actor) {
   const k=s.knowledge[actor] ||= {people:{},feelings:{}};
   return k.peopleGoals ||= {villageId:arrivalVillage(s,actor),earned:{}};
 }
-export function peopleGoals(s) {
-  const actor=s.ui.playerId,g=goalEvidence(s,actor);
+export function recogniseTrust(s,actor=s.ui.playerId) {
+  const g=goalEvidence(s,actor);
   if(!g.earned.trust)for(const [id,p] of Object.entries(s.knowledge[actor].people||{}))if(p.conversation && s.ecs.village?.[id]?.villageId==g.villageId && ["social","personal","intimate"].includes(s.ecs.relationships[id]?.known[actor]?.ring)) {
-    g.earned.trust={personId:id,day:s.days};break;
+    earnTrust(s,actor,id);break;
   }
+  return g;
+}
+export function peopleGoals(s) {
+  const actor=s.ui.playerId,g=recogniseTrust(s,actor);
   const completed=Object.keys(PEOPLE_GOALS).filter(key=>g.earned[key]);
   const next=Object.keys(PEOPLE_GOALS).find(key=>!g.earned[key]);
   return {family:familyGoal(s),completed,labels:completed.map(key=>PEOPLE_GOALS[key]),hint:{trust:"Chat with someone in your arrival village and earn their trust.",story:"Ask a trusted local about a relative to learn their story.",help:"Friends can help once your building has materials or your field needs work.",wedding:"Keep an eye out for a live wedding between other people."}[next] || "Your life here is yours to shape."};
 }
+function earnTrust(s,actor,personId) {
+  const g=goalEvidence(s,actor);
+  if(g.earned.trust)return;
+  g.earned.trust={personId,day:s.days};
+  recordMilestone(s,actor,"trust",{kind:"trust",personId});
+}
 export function recogniseConversation(s,actor,speaker,events) {
   const g=goalEvidence(s,actor),k=s.knowledge[actor];
-  if(s.ecs.village?.[speaker]?.villageId==g.villageId && ["social","personal","intimate"].includes(s.ecs.relationships[speaker]?.known[actor]?.ring))g.earned.trust ||= {personId:speaker,day:s.days};
+  if(s.ecs.village?.[speaker]?.villageId==g.villageId && ["social","personal","intimate"].includes(s.ecs.relationships[speaker]?.known[actor]?.ring))earnTrust(s,actor,speaker);
   for(const e of events)if(["birth","marriage","death","inheritance","move","quarrel","reconciliation"].includes(e.type) && e.people.length && e.people.every(id=>id==actor || k.people?.[id])) {
     g.earned.story ||= {speakerId:speaker,eventId:e.id,day:s.days};
   }

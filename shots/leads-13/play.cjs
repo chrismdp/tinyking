@@ -1,0 +1,35 @@
+/* eslint-disable no-undef */
+const fs=require("fs");
+const path=require("path");
+const repl=require("repl");
+const {chromium}=require("playwright-core");
+const helpers=require("../../scripts/acceptance-selection");
+const {treeCandidates}=require("../../scripts/playtest-selection");
+const {familyLeads}=require("../../src/game/family_leads");
+const {canReachTask}=require("../../src/game/manager");
+const {Hex}=require("../../src/game/hex");
+const out=__dirname;
+(async()=>{
+  const browser=await chromium.launch({executablePath:"/home/cp/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",args:["--use-gl=swiftshader","--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]});
+  const page=await browser.newPage({viewport:{width:1440,height:900}});
+  await page.addInitScript(()=>{window.__TINYKING_PLAYTEST__=true;});
+  const evidence={url:"http://127.0.0.1:8193/?seed=13",actions:[],frames:[],errors:[]};
+  page.on("pageerror",e=>evidence.errors.push(e.message));
+  const save=()=>fs.writeFileSync(path.join(out,"evidence.json"),JSON.stringify(evidence,null,2));
+  const observe=()=>page.evaluate(()=>{const s=window.tinyking,a=s.ui.playerId;return {days:s.days,seed:s.travel?.seed,actor:a,name:s.personName(a),position:s.ecs.spatial[a],home:s.ecs.household?.[a],knowledge:s.knowledge?.[a],backstory:s.backstories?.[a],jobs:s.ecs.manager[a]?.jobs,milestoneNotices:s.ui.milestoneNotices,morning:s.ui.dayMessage,chat:s.chat?.active&&{npc:s.chat.active.npcId,transcript:s.chat.active.transcript},talkResult:s.ui.talkResult};});
+  const shot=async name=>{await page.screenshot({path:path.join(out,name+".png")});const row={name,state:await observe(),journal:await page.locator("#journal").allTextContents(),notices:await page.locator("#day-notices").allTextContents()};evidence.frames.push(row);save();console.log(JSON.stringify(row));};
+  const act=async(label,fn)=>{evidence.actions.push({label,before:await observe()});save();const result=await fn();evidence.actions.at(-1).after=await observe();save();console.log(label,JSON.stringify(result));return result;};
+  const pause=()=>page.evaluate(()=>window.tinyking.ui.actions.set_speed("paused"));
+  const normal=()=>page.evaluate(()=>window.tinyking.ui.actions.set_speed("normal"));
+  await page.goto(evidence.url);
+  await helpers.waitForStartMenu(page);
+  await page.getByText("Start new game",{exact:true}).click();
+  await helpers.waitForCharacter(page);
+  await page.getByRole("button",{name:"Start game",exact:true}).click();
+  await page.waitForFunction(()=>window.tinyking.intro&&!window.tinyking.intro.active);
+  await pause();
+  console.log("READY",JSON.stringify(await observe()));
+  const r=repl.start({prompt:"leads> ",useGlobal:true});
+  Object.assign(r.context,{browser,page,helpers,treeCandidates,familyLeads,canReachTask,Hex,evidence,save,shot,observe,act,pause,normal,fs,out});
+  r.on("exit",async()=>{save();await browser.close();});
+})();

@@ -1,0 +1,8 @@
+{
+  "command": [
+    "python3",
+    "shots/leads-13/validate-evidence.py"
+  ],
+  "exitCode": 0,
+  "output": "Validated 13 frames from one real seed-13 actor through day 2 dawn.\nValidated 13 PNG files at 1440x900 or 1280x800.\nValidated 24 local report links.\n"
+}

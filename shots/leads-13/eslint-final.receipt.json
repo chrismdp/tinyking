@@ -1,0 +1,20 @@
+{
+  "command": [
+    "npx",
+    "eslint",
+    "src/game/family_leads.js",
+    "src/game/journal_milestones.js",
+    "src/game/guidance.js",
+    "src/game/mother_family.js",
+    "src/game/seasons.js",
+    "src/game/simulation.js",
+    "src/game/construction.js",
+    "src/components/journal_places.js",
+    "src/components/status_strip.js",
+    "src/components/user_interface.js",
+    "src/components/opening_guidance.js",
+    "src/render/world_view.js"
+  ],
+  "exitCode": 0,
+  "output": ""
+}

@@ -13,6 +13,19 @@ import { Hex } from "game/hex";
 import { displayName } from "game/knowledge";
 import { chatReadyAt, chatReadyLabel } from "game/chat_availability";
 
+function chatNeighbours(state, actorId) {
+  const ecs=state.ecs,player=ecs.spatial[actorId];
+  const explored=new Set((ecs.playable?.[actorId]?.known||[]).map(h=>String(Hex(h))));
+  return Object.keys(ecs.planner||{}).filter(id=>id!=actorId&&!ecs.personable[id]?.dead&&ecs.spatial[id]&&explored.has(String(Hex().fromPoint(ecs.spatial[id]))))
+    .sort((a,b)=>Math.hypot(ecs.spatial[a].x-player.x,ecs.spatial[a].y-player.y)-Math.hypot(ecs.spatial[b].x-player.x,ecs.spatial[b].y-player.y));
+}
+
+export function nearbyChatTarget(state, actorId, excludeId=null) {
+  const available=chatNeighbours(state,actorId).filter(id=>id!=excludeId&&!chatUnavailable(state,actorId,id)&&canChatSoon(state,actorId,id));
+  return available.find(id=>!state.knowledge?.[actorId]?.people?.[id]?.conversation) ||
+    available.sort((a,b)=>(state.chat?.pairs?.[actorId+":"+a]?.encounters||0)-(state.chat?.pairs?.[actorId+":"+b]?.encounters||0))[0] || null;
+}
+
 export function soonestChatNeighbour(state, actor, candidates) {
   let soonest=null;
   for(const id of candidates) {
@@ -106,12 +119,7 @@ export function openingGuidance(state) {
   }
   const family=familyGoal(state),familyLead=family?.leads[0];
   if(familyLead && !task)return {actorId,key:"family_lead",text:"Visit your "+familyLead.term+" "+familyLead.name+" at "+familyLead.placeName+".",action:"Show "+familyLead.name+"’s "+(familyLead.kind=="home"?"door":familyLead.placeName),selectId:familyLead.placeId,point:familyLead.point};
-  const player=ecs.spatial[actorId];
-  const explored=new Set((ecs.playable?.[actorId]?.known||[]).map(h=>h.x+","+h.y));
-  const candidates=Object.keys(ecs.planner||{}).filter(id=>id!=actorId&&!ecs.personable[id]?.dead&&ecs.spatial[id]&&explored.has(String(Hex().fromPoint(ecs.spatial[id]))));
-  candidates.sort((a,b)=>Math.hypot(ecs.spatial[a].x-player.x,ecs.spatial[a].y-player.y)-Math.hypot(ecs.spatial[b].x-player.x,ecs.spatial[b].y-player.y));
-  const available=candidates.filter(id=>!chatUnavailable(state,actorId,id)&&canChatSoon(state,actorId,id));
-  const target=available.find(id=>!state.knowledge?.[actorId]?.people?.[id]?.conversation) || available.sort((a,b)=>(state.chat?.pairs?.[actorId+":"+a]?.encounters||0)-(state.chat?.pairs?.[actorId+":"+b]?.encounters||0))[0];
+  const target=nearbyChatTarget(state,actorId);
   if(target && !chatUnavailable(state,actorId,target)) {
     const n=displayName(state,target);
     const walking=task?.job.key=="chat";
@@ -124,6 +132,7 @@ export function openingGuidance(state) {
     if(relative)text="Ask the neighbours whether they know your "+relative.term+" "+relative.name+".";
     return {actorId,key:"chat",targetId:target,relativeId:relative?.id,text,action:walking?null:"Chat with "+(n=="an unknown person"?"nearby neighbour":n)};
   }
+  const candidates=chatNeighbours(state,actorId);
   const soonest=soonestChatNeighbour(state,actorId,candidates);
   if(soonest) {
     const n=displayName(state,soonest.personId),name=n=="an unknown person"?"A nearby neighbour":n;

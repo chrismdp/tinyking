@@ -37,9 +37,10 @@ export function createCameraRig(camera, dom, { bounds, groundHeight, onClick, en
   let tapTimer = null;
   let following = true;
   let recentering = false;
+  let focused = null;
   const originalTouchAction = dom.style?.touchAction;
   if (dom.style) dom.style.touchAction = "none";
-  const inspect = () => { following = false; recentering = false; };
+  const inspect = () => { following = false; recentering = false; focused = null; };
 
   const raycaster = new THREE.Raycaster();
   const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
@@ -253,18 +254,25 @@ export function createCameraRig(camera, dom, { bounds, groundHeight, onClick, en
       rig.x = point.x; rig.z = point.y; rig.y = groundHeight(point.x, point.y);
       rig.distance = 1000; rig.pitch = .8;
       following = true; recentering = true; keepInBounds(); place();
+      focused = null;
     },
     get following() { return following; },
     suspendFollow: inspect,
-    resumeFollow(center = false) { following = true; recentering = center; },
+    resumeFollow(center = false) { focused = null; following = true; recentering = center; },
     // A directed shot can target the traveller outside the normal pan bounds.
     shot({ x, z, y, distance, yaw, pitch }) {
+      focused = null;
       keys.clear();
       pointers.clear();
       press = null;
       pinch = null;
       Object.assign(rig, { x, z, y, distance, yaw, pitch });
       place();
+    },
+    focusOn(point, distance) {
+      this.shot({ x:point.x, z:point.y, y:groundHeight(point.x,point.y), distance, yaw:0, pitch:.8 });
+      following=false;
+      focused={...point};
     },
     lookAt(x, z, distance) {
       rig.x = x;
@@ -309,15 +317,17 @@ export function createCameraRig(camera, dom, { bounds, groundHeight, onClick, en
       const target = groundHeight(rig.x, rig.z);
       rig.y += (target - rig.y) * Math.min(1, dt * 4);
       place();
-      const person = following && followTarget();
+      const person = focused || following && followTarget();
       if (person && enabled()) {
-        const point = new THREE.Vector3(person.x, groundHeight(person.x, person.y) + 20, person.y);
+        // Family-door labels sit above the roof. Keep that marker in the open
+        // map area as well as the ground when a Journal place is focused.
+        const point = new THREE.Vector3(person.x, groundHeight(person.x, person.y) + (focused ? 70 : 20), person.y);
         const depth = -point.clone().applyMatrix4(camera.matrixWorldInverse).z;
         const projected = point.project(camera);
         const rect = usableRect();
         const width = Math.max(1, rect.right - rect.left), height = Math.max(1, rect.bottom - rect.top);
         const screenX = (projected.x + 1) * dom.clientWidth / 2, screenY = (1 - projected.y) * dom.clientHeight / 2;
-        const box = recentering ? [rect.left + width / 2, rect.top + height / 2, rect.left + width / 2, rect.top + height / 2] :
+        const box = focused || recentering ? [rect.left + width / 2, rect.top + height / 2, rect.left + width / 2, rect.top + height / 2] :
           [rect.left + width * .28, rect.top + height * .28, rect.left + width * .72, rect.top + height * .72];
         const dx = screenX - clamp(screenX, box[0], box[2]), dy = screenY - clamp(screenY, box[1], box[3]);
         if (recentering && Math.hypot(dx, dy) < 2) recentering = false;

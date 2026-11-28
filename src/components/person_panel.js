@@ -18,6 +18,7 @@ import PropTypes from "prop-types";
 import { useTranslate } from "react-polyglot";
 import { currentActivity } from "game/person_activity";
 import { giftChoices } from "game/gift_choices";
+import { nearbyChatTarget } from "game/guidance";
 import { GameState } from "components/contexts";
 import { name } from "game/name";
 import { RINGS, RELATIONSHIP_NAMES, relationshipSentence, relationshipCap, GOODWILL_STEPS, feelingHint, knownFamilyTree, siblingsOf, trusts, patienceLeft, TALK_TIRED, SOCIAL_REQUIRED } from "game/people";
@@ -130,12 +131,19 @@ export function PersonPanel({ entityId }) {
     personComponent(state, "household", houseId)?.farming ? "Farming household" : null;
   const approach = ecs.manager[player]?.jobs.find(j=>j.job.key=="chat" && j.targetId==entityId);
   const approachMessage = approach?.waiting || chatResultMessage(state,entityId);
+  const alternative = approachMessage && nearbyChatTarget(state,player,entityId);
   const activity = approachMessage ? null : !present ? "Away in another world hex" : currentActivity(ecs, entityId, t, id => knownDisplayName(state, id, id => displayName(state, id)), state.ui.debug);
   return <Sheet label={personName + "'s panel"} onClose={close} className="person-window">
     <header className="people-header"><div><h3>{personName}</h3>
       <p className="person-meta">{identified ? <>{lifeStageLabel(personComponent(state, "personable", entityId).age)} · {village}<br/>{home.home} · {home.family} household</> : "Identity and household not yet known"}{dead ? " · † Dead" : ""}<br/>{[occupation, activity].filter(Boolean).join(" · ")}</p></div>
     <button className="sheet-close" aria-label={"Close " + personName + "'s panel"} onClick={close}>×</button></header>
-    {approachMessage && <p className="talk-result" role="status">{approachMessage}</p>}
+    {approachMessage && <div className="talk-result" role="status"><p>{approachMessage}</p>
+      {alternative && <button onClick={()=>{
+        state.ui.returnToPerson={actorId:player,personId:entityId};
+        state.ui.actions.select_entity(alternative,false);
+        state.ui.actions.talk_to(alternative,"chat");
+      }}>Chat with {knownName(alternative)=="an unknown person"?"nearby neighbour":knownName(alternative)}</button>}
+    </div>}
     {state.ui.talkResult?.personId==entityId && <OpeningGuidance recoveryOnly/>}
     <div className="person-body">
       {!dead && personComponent(state, "kinship", player)?.spouse == entityId && <p className="talk-note">You are married.</p>}

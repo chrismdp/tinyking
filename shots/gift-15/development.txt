@@ -1,0 +1,221 @@
+FAIL test/gift_delivery.test.js
+  ● delivers to an awake hungry recipient, indoors: true
+
+    TypeError: Cannot read properties of undefined (reading 'filter')
+
+      36 |     expect(s.ecs.interior[person]).toBeDefined();
+      37 |     expect(s.ecs.controllable[item].controllerId).toBe(player);
+    > 38 |     expect(s.events.filter(e => e.type == "gift")).toHaveLength(0);
+         |                     ^
+      39 |     const a = s.ecs.spatial[player], b = doorstep(s, home);
+      40 |     expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeLessThanOrEqual(10);
+      41 |   }
+
+      at test/gift_delivery.test.js:38:21
+
+  ● refuses sleep before walking or replacing the current order
+
+    TypeError: Cannot read properties of undefined (reading 'filter')
+
+      77 |   // Timed obligations reuse the chat estimate, rather than losing the reason.
+      78 |   if (["eat", "eat_food", "chop_tree"].includes(reason)) expect(order.waiting).toMatch(/around/);
+    > 79 |   expect(s.events.filter(e => e.type == "gift")).toHaveLength(0);
+         |                   ^
+      80 | });
+      81 |
+      82 | it("rechecks a recipient who starts eating during collection and keeps the gift", () => {
+
+      at test/gift_delivery.test.js:79:19
+
+  ● refuses eat before walking or replacing the current order
+
+    TypeError: Cannot read properties of undefined (reading 'filter')
+
+      77 |   // Timed obligations reuse the chat estimate, rather than losing the reason.
+      78 |   if (["eat", "eat_food", "chop_tree"].includes(reason)) expect(order.waiting).toMatch(/around/);
+    > 79 |   expect(s.events.filter(e => e.type == "gift")).toHaveLength(0);
+         |                   ^
+      80 | });
+      81 |
+      82 | it("rechecks a recipient who starts eating during collection and keeps the gift", () => {
+
+      at test/gift_delivery.test.js:79:19
+
+  ● refuses eat_food before walking or replacing the current order
+
+    TypeError: Cannot read properties of undefined (reading 'filter')
+
+      77 |   // Timed obligations reuse the chat estimate, rather than losing the reason.
+      78 |   if (["eat", "eat_food", "chop_tree"].includes(reason)) expect(order.waiting).toMatch(/around/);
+    > 79 |   expect(s.events.filter(e => e.type == "gift")).toHaveLength(0);
+         |                   ^
+      80 | });
+      81 |
+      82 | it("rechecks a recipient who starts eating during collection and keeps the gift", () => {
+
+      at test/gift_delivery.test.js:79:19
+
+  ● refuses chop_tree before walking or replacing the current order
+
+    TypeError: Cannot read properties of undefined (reading 'filter')
+
+      77 |   // Timed obligations reuse the chat estimate, rather than losing the reason.
+      78 |   if (["eat", "eat_food", "chop_tree"].includes(reason)) expect(order.waiting).toMatch(/around/);
+    > 79 |   expect(s.events.filter(e => e.type == "gift")).toHaveLength(0);
+         |                   ^
+      80 | });
+      81 |
+      82 | it("rechecks a recipient who starts eating during collection and keeps the gift", () => {
+
+      at test/gift_delivery.test.js:79:19
+
+  ● refuses captured before walking or replacing the current order
+
+    TypeError: Cannot read properties of undefined (reading 'filter')
+
+      77 |   // Timed obligations reuse the chat estimate, rather than losing the reason.
+      78 |   if (["eat", "eat_food", "chop_tree"].includes(reason)) expect(order.waiting).toMatch(/around/);
+    > 79 |   expect(s.events.filter(e => e.type == "gift")).toHaveLength(0);
+         |                   ^
+      80 | });
+      81 |
+      82 | it("rechecks a recipient who starts eating during collection and keeps the gift", () => {
+
+      at test/gift_delivery.test.js:79:19
+
+  ● refuses dead before walking or replacing the current order
+
+    TypeError: Cannot read properties of undefined (reading 'filter')
+
+      77 |   // Timed obligations reuse the chat estimate, rather than losing the reason.
+      78 |   if (["eat", "eat_food", "chop_tree"].includes(reason)) expect(order.waiting).toMatch(/around/);
+    > 79 |   expect(s.events.filter(e => e.type == "gift")).toHaveLength(0);
+         |                   ^
+      80 | });
+      81 |
+      82 | it("rechecks a recipient who starts eating during collection and keeps the gift", () => {
+
+      at test/gift_delivery.test.js:79:19
+
+  ● refuses gone before walking or replacing the current order
+
+    TypeError: Cannot read properties of undefined (reading 'filter')
+
+      77 |   // Timed obligations reuse the chat estimate, rather than losing the reason.
+      78 |   if (["eat", "eat_food", "chop_tree"].includes(reason)) expect(order.waiting).toMatch(/around/);
+    > 79 |   expect(s.events.filter(e => e.type == "gift")).toHaveLength(0);
+         |                   ^
+      80 | });
+      81 |
+      82 | it("rechecks a recipient who starts eating during collection and keeps the gift", () => {
+
+      at test/gift_delivery.test.js:79:19
+
+  ● refuses unowned before walking or replacing the current order
+
+    TypeError: Cannot read properties of undefined (reading 'filter')
+
+      77 |   // Timed obligations reuse the chat estimate, rather than losing the reason.
+      78 |   if (["eat", "eat_food", "chop_tree"].includes(reason)) expect(order.waiting).toMatch(/around/);
+    > 79 |   expect(s.events.filter(e => e.type == "gift")).toHaveLength(0);
+         |                   ^
+      80 | });
+      81 |
+      82 | it("rechecks a recipient who starts eating during collection and keeps the gift", () => {
+
+      at test/gift_delivery.test.js:79:19
+
+  ● refuses route before walking or replacing the current order
+
+    TypeError: Cannot read properties of undefined (reading 'filter')
+
+      77 |   // Timed obligations reuse the chat estimate, rather than losing the reason.
+      78 |   if (["eat", "eat_food", "chop_tree"].includes(reason)) expect(order.waiting).toMatch(/around/);
+    > 79 |   expect(s.events.filter(e => e.type == "gift")).toHaveLength(0);
+         |                   ^
+      80 | });
+      81 |
+      82 | it("rechecks a recipient who starts eating during collection and keeps the gift", () => {
+
+      at test/gift_delivery.test.js:79:19
+
+  ● refuses source-route before walking or replacing the current order
+
+    TypeError: Cannot read properties of undefined (reading 'filter')
+
+      77 |   // Timed obligations reuse the chat estimate, rather than losing the reason.
+      78 |   if (["eat", "eat_food", "chop_tree"].includes(reason)) expect(order.waiting).toMatch(/around/);
+    > 79 |   expect(s.events.filter(e => e.type == "gift")).toHaveLength(0);
+         |                   ^
+      80 | });
+      81 |
+      82 | it("rechecks a recipient who starts eating during collection and keeps the gift", () => {
+
+      at test/gift_delivery.test.js:79:19
+
+  ● refuses full before walking or replacing the current order
+
+    TypeError: Cannot read properties of undefined (reading 'filter')
+
+      77 |   // Timed obligations reuse the chat estimate, rather than losing the reason.
+      78 |   if (["eat", "eat_food", "chop_tree"].includes(reason)) expect(order.waiting).toMatch(/around/);
+    > 79 |   expect(s.events.filter(e => e.type == "gift")).toHaveLength(0);
+         |                   ^
+      80 | });
+      81 |
+      82 | it("rechecks a recipient who starts eating during collection and keeps the gift", () => {
+
+      at test/gift_delivery.test.js:79:19
+
+  ● rechecks a recipient who starts eating during collection and keeps the gift
+
+    TypeError: Cannot read properties of undefined (reading 'filter')
+
+      90 |   expect(s.ecs.controllable[item].controllerId).toBe(player);
+      91 |   expect(s.ecs.planner[person].world.capturedBy).toBeFalsy();
+    > 92 |   expect(s.events.filter(e => e.type == "gift")).toHaveLength(0);
+         |                   ^
+      93 | });
+      94 |
+      95 | it("releases a resident if the gift is cancelled after knocking", () => {
+
+      at Object.<anonymous> (test/gift_delivery.test.js:92:19)
+
+  ● releases a resident if the gift is cancelled after knocking
+
+    TypeError: Cannot read properties of undefined (reading 'filter')
+
+      100 |   expect(s.ecs.planner[person].world.capturedBy).toBeFalsy();
+      101 |   expect(s.ecs.haulable[item].heldBy).toBe(player);
+    > 102 |   expect(s.events.filter(e => e.type == "gift")).toHaveLength(0);
+          |                   ^
+      103 | });
+      104 |
+      105 | it("derives collection, carrying and physical handoff from the selected order and positions", () => {
+
+      at Object.<anonymous> (test/gift_delivery.test.js:102:19)
+
+FAIL test/people_orders.test.js
+  ● keeps a gift in hand when a meal replaces it and accepts a fresh delivery order
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      136 |   const delivery=enqueueTask(state,{key:"give_gift"},person,{gift:task.gift,giftItem:item});
+      137 |   step(3);
+    > 138 |   expect(delivery.progress).toBe(1);
+          |                             ^
+      139 |   expect(task.progress).toBeLessThan(1);
+      140 |   expect(state.ecs.controllable[item].controllerId).toBe(person);
+      141 |   expect(state.ecs.personable[player].energy).toBeGreaterThan(20);
+
+      at Object.<anonymous> (test/people_orders.test.js:138:29)
+
+
+Test Suites: 2 failed, 1 passed, 3 total
+Tests:       15 failed, 33 passed, 48 total
+Snapshots:   0 total
+Time:        3.928 s
+Ran all test suites matching test/gift_delivery.test.js|test/social_gifts.test.js|test/people_orders.test.js.

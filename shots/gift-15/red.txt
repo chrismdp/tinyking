@@ -1,0 +1,278 @@
+FAIL test/gift_delivery.test.js
+  ● delivers to an awake hungry recipient, indoors: false
+
+    expect(received).toBeTruthy()
+
+    Received: false
+
+      26 | }
+      27 |
+    > 28 | const until = (w, f) => { for (let i = 0; i < 2000 && !f(); i++) w.step(.005); expect(f()).toBeTruthy(); };
+         |                                                                                            ^
+      29 |
+      30 | it.each([false, true])("delivers to an awake hungry recipient, indoors: %s", indoor => {
+      31 |   const w = setup({ indoor, hungry: true }), { state: s, player, person, item, gift, home } = w;
+
+      at until (test/gift_delivery.test.js:28:92)
+      at test/gift_delivery.test.js:42:3
+
+  ● delivers to an awake hungry recipient, indoors: true
+
+    expect(received).toBeTruthy()
+
+    Received: false
+
+      26 | }
+      27 |
+    > 28 | const until = (w, f) => { for (let i = 0; i < 2000 && !f(); i++) w.step(.005); expect(f()).toBeTruthy(); };
+         |                                                                                            ^
+      29 |
+      30 | it.each([false, true])("delivers to an awake hungry recipient, indoors: %s", indoor => {
+      31 |   const w = setup({ indoor, hungry: true }), { state: s, player, person, item, gift, home } = w;
+
+      at until (test/gift_delivery.test.js:28:92)
+      at test/gift_delivery.test.js:35:5
+
+  ● refuses sleep before walking or replacing the current order
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      70 |   if (reason == "full") { s.ecs.holder[player] = { held: ["a", "b"], capacity: 2 }; }
+      71 |   const before = { ...s.ecs.spatial[player] }, order = enqueueTask(s, { key: "give_gift" }, person, { gift });
+    > 72 |   expect(order.failed).toBe(true);
+         |                        ^
+      73 |   expect(order.waiting).toBeTruthy();
+      74 |   expect(s.ecs.manager[player].jobs).toEqual([previous]);
+      75 |   expect(s.ecs.spatial[player]).toEqual(before);
+
+      at test/gift_delivery.test.js:72:24
+
+  ● refuses eat before walking or replacing the current order
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      70 |   if (reason == "full") { s.ecs.holder[player] = { held: ["a", "b"], capacity: 2 }; }
+      71 |   const before = { ...s.ecs.spatial[player] }, order = enqueueTask(s, { key: "give_gift" }, person, { gift });
+    > 72 |   expect(order.failed).toBe(true);
+         |                        ^
+      73 |   expect(order.waiting).toBeTruthy();
+      74 |   expect(s.ecs.manager[player].jobs).toEqual([previous]);
+      75 |   expect(s.ecs.spatial[player]).toEqual(before);
+
+      at test/gift_delivery.test.js:72:24
+
+  ● refuses eat_food before walking or replacing the current order
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      70 |   if (reason == "full") { s.ecs.holder[player] = { held: ["a", "b"], capacity: 2 }; }
+      71 |   const before = { ...s.ecs.spatial[player] }, order = enqueueTask(s, { key: "give_gift" }, person, { gift });
+    > 72 |   expect(order.failed).toBe(true);
+         |                        ^
+      73 |   expect(order.waiting).toBeTruthy();
+      74 |   expect(s.ecs.manager[player].jobs).toEqual([previous]);
+      75 |   expect(s.ecs.spatial[player]).toEqual(before);
+
+      at test/gift_delivery.test.js:72:24
+
+  ● refuses chop_tree before walking or replacing the current order
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      70 |   if (reason == "full") { s.ecs.holder[player] = { held: ["a", "b"], capacity: 2 }; }
+      71 |   const before = { ...s.ecs.spatial[player] }, order = enqueueTask(s, { key: "give_gift" }, person, { gift });
+    > 72 |   expect(order.failed).toBe(true);
+         |                        ^
+      73 |   expect(order.waiting).toBeTruthy();
+      74 |   expect(s.ecs.manager[player].jobs).toEqual([previous]);
+      75 |   expect(s.ecs.spatial[player]).toEqual(before);
+
+      at test/gift_delivery.test.js:72:24
+
+  ● refuses captured before walking or replacing the current order
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      70 |   if (reason == "full") { s.ecs.holder[player] = { held: ["a", "b"], capacity: 2 }; }
+      71 |   const before = { ...s.ecs.spatial[player] }, order = enqueueTask(s, { key: "give_gift" }, person, { gift });
+    > 72 |   expect(order.failed).toBe(true);
+         |                        ^
+      73 |   expect(order.waiting).toBeTruthy();
+      74 |   expect(s.ecs.manager[player].jobs).toEqual([previous]);
+      75 |   expect(s.ecs.spatial[player]).toEqual(before);
+
+      at test/gift_delivery.test.js:72:24
+
+  ● refuses dead before walking or replacing the current order
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      70 |   if (reason == "full") { s.ecs.holder[player] = { held: ["a", "b"], capacity: 2 }; }
+      71 |   const before = { ...s.ecs.spatial[player] }, order = enqueueTask(s, { key: "give_gift" }, person, { gift });
+    > 72 |   expect(order.failed).toBe(true);
+         |                        ^
+      73 |   expect(order.waiting).toBeTruthy();
+      74 |   expect(s.ecs.manager[player].jobs).toEqual([previous]);
+      75 |   expect(s.ecs.spatial[player]).toEqual(before);
+
+      at test/gift_delivery.test.js:72:24
+
+  ● refuses gone before walking or replacing the current order
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      70 |   if (reason == "full") { s.ecs.holder[player] = { held: ["a", "b"], capacity: 2 }; }
+      71 |   const before = { ...s.ecs.spatial[player] }, order = enqueueTask(s, { key: "give_gift" }, person, { gift });
+    > 72 |   expect(order.failed).toBe(true);
+         |                        ^
+      73 |   expect(order.waiting).toBeTruthy();
+      74 |   expect(s.ecs.manager[player].jobs).toEqual([previous]);
+      75 |   expect(s.ecs.spatial[player]).toEqual(before);
+
+      at test/gift_delivery.test.js:72:24
+
+  ● refuses unowned before walking or replacing the current order
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      70 |   if (reason == "full") { s.ecs.holder[player] = { held: ["a", "b"], capacity: 2 }; }
+      71 |   const before = { ...s.ecs.spatial[player] }, order = enqueueTask(s, { key: "give_gift" }, person, { gift });
+    > 72 |   expect(order.failed).toBe(true);
+         |                        ^
+      73 |   expect(order.waiting).toBeTruthy();
+      74 |   expect(s.ecs.manager[player].jobs).toEqual([previous]);
+      75 |   expect(s.ecs.spatial[player]).toEqual(before);
+
+      at test/gift_delivery.test.js:72:24
+
+  ● refuses route before walking or replacing the current order
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      70 |   if (reason == "full") { s.ecs.holder[player] = { held: ["a", "b"], capacity: 2 }; }
+      71 |   const before = { ...s.ecs.spatial[player] }, order = enqueueTask(s, { key: "give_gift" }, person, { gift });
+    > 72 |   expect(order.failed).toBe(true);
+         |                        ^
+      73 |   expect(order.waiting).toBeTruthy();
+      74 |   expect(s.ecs.manager[player].jobs).toEqual([previous]);
+      75 |   expect(s.ecs.spatial[player]).toEqual(before);
+
+      at test/gift_delivery.test.js:72:24
+
+  ● refuses source-route before walking or replacing the current order
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      70 |   if (reason == "full") { s.ecs.holder[player] = { held: ["a", "b"], capacity: 2 }; }
+      71 |   const before = { ...s.ecs.spatial[player] }, order = enqueueTask(s, { key: "give_gift" }, person, { gift });
+    > 72 |   expect(order.failed).toBe(true);
+         |                        ^
+      73 |   expect(order.waiting).toBeTruthy();
+      74 |   expect(s.ecs.manager[player].jobs).toEqual([previous]);
+      75 |   expect(s.ecs.spatial[player]).toEqual(before);
+
+      at test/gift_delivery.test.js:72:24
+
+  ● refuses full before walking or replacing the current order
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      70 |   if (reason == "full") { s.ecs.holder[player] = { held: ["a", "b"], capacity: 2 }; }
+      71 |   const before = { ...s.ecs.spatial[player] }, order = enqueueTask(s, { key: "give_gift" }, person, { gift });
+    > 72 |   expect(order.failed).toBe(true);
+         |                        ^
+      73 |   expect(order.waiting).toBeTruthy();
+      74 |   expect(s.ecs.manager[player].jobs).toEqual([previous]);
+      75 |   expect(s.ecs.spatial[player]).toEqual(before);
+
+      at test/gift_delivery.test.js:72:24
+
+  ● rechecks a recipient who starts eating during collection and keeps the gift
+
+    expect(received).toBeTruthy()
+
+    Received: false
+
+      26 | }
+      27 |
+    > 28 | const until = (w, f) => { for (let i = 0; i < 2000 && !f(); i++) w.step(.005); expect(f()).toBeTruthy(); };
+         |                                                                                            ^
+      29 |
+      30 | it.each([false, true])("delivers to an awake hungry recipient, indoors: %s", indoor => {
+      31 |   const w = setup({ indoor, hungry: true }), { state: s, player, person, item, gift, home } = w;
+
+      at until (test/gift_delivery.test.js:28:92)
+      at Object.<anonymous> (test/gift_delivery.test.js:88:3)
+
+  ● releases a resident if the gift is cancelled after knocking
+
+    expect(received).toBeTruthy()
+
+    Received: false
+
+      26 | }
+      27 |
+    > 28 | const until = (w, f) => { for (let i = 0; i < 2000 && !f(); i++) w.step(.005); expect(f()).toBeTruthy(); };
+         |                                                                                            ^
+      29 |
+      30 | it.each([false, true])("delivers to an awake hungry recipient, indoors: %s", indoor => {
+      31 |   const w = setup({ indoor, hungry: true }), { state: s, player, person, item, gift, home } = w;
+
+      at until (test/gift_delivery.test.js:28:92)
+      at Object.<anonymous> (test/gift_delivery.test.js:98:3)
+
+  ● derives collection, carrying and physical handoff from the selected order and positions
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "carrying"
+    Received: "fetching"
+
+      108 |   expect(giftPhase(s, order)).toBe("fetching");
+      109 |   give(s.ecs, item, player);
+    > 110 |   expect(giftPhase(s, order)).toBe("carrying");
+          |                               ^
+      111 |   order.giftItem = item;
+      112 |   s.ecs.spatial[player] = { ...s.ecs.spatial[person], x: s.ecs.spatial[person].x - 6 };
+      113 |   expect(giftPhase(s, order)).toBe("handoff");
+
+      at Object.<anonymous> (test/gift_delivery.test.js:110:31)
+
+Test Suites: 1 failed, 1 total
+Tests:       16 failed, 16 total
+Snapshots:   0 total
+Time:        2.341 s
+Ran all test suites matching test/gift_delivery.test.js.

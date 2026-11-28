@@ -1,0 +1,10 @@
+127.0.0.1 - - [28/Nov/2026 22:21:09] "GET /?seed=13&intro=skip HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 22:21:09] "GET /runtime.42ef496b93112205a055.js HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 22:21:09] "GET /vendors.735462fcf6f21438b365.js HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 22:21:09] "GET /app.1b75be27d68e7699fdd3.js HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 22:21:09] "GET /save-worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 22:21:10] "GET /worlds HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 22:21:10] code 404, message File not found
+127.0.0.1 - - [28/Nov/2026 22:21:10] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 22:21:10] "GET /save-worker.js HTTP/1.1" 304 -
+127.0.0.1 - - [28/Nov/2026 22:21:11] "GET /?seed=13 HTTP/1.1" 200 -

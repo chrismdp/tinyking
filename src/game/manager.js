@@ -18,6 +18,7 @@ import { HEX_SIZE } from "game/hex";
 import { careSpeed } from "game/hunger";
 import { chatReadyAt, chatReadyLabel } from "game/chat_availability";
 import { displayName } from "game/knowledge";
+import { giftRecipientUnavailable, giftSourceLabel } from "game/gift_task";
 
 export const CHAT_APPROACH_JOBS = ["chat"];
 const CHAT_APPROACH_HOURS = .5;
@@ -64,6 +65,16 @@ export function enqueueTask(state, job, targetId, metadata = {}) {
       return entry;
     }
   }
+  if (job.key == "give_gift") {
+    delete state.ui.talkResult;
+    const reason = giftUnavailable(state, state.ui.playerId, entry);
+    if (reason) {
+      entry.failed = true; entry.waiting = entry.detail = reason;
+      state.ui.talkResult = { personId: targetId, message: reason };
+      return entry;
+    }
+    entry.giftSource = giftSourceLabel(state, entry.gift);
+  }
   wakePlayer(state);
   for (const previous of [...manager.jobs]) {
     const request = requestForTask(state, previous);
@@ -105,6 +116,7 @@ function interruptOrder(state, wake=false) {
   }
   world.currentJob = null;
   delete world.doorCall;
+  delete world.giftWalk;
   delete world.chatWalk;
   delete world.chatOpened;
   delete world.chatActivity;
@@ -196,18 +208,11 @@ function waitingReason(state, actorId, job) {
     return !canReachTask(state, actorId, home) || (next && !canReachTask(state, actorId, next)) ? "No path there" : null;
   }
   if (job.job.key=="eat_food" && job.assignedId==actorId && ecs.planner[actorId].task?.[0]=="eat_food")return null;
+  if (job.job.key == "give_gift") return giftUnavailable(state, actorId, job);
   if (!ecs.spatial[target]) return "Target gone";
   if (job.job.key == "cut_tree_down" && !ecs.good[target]) return "Target gone";
   if (["chat", "ask_about", "give_gift", "play", "invite_home"].includes(job.job.key) && (!ecs.personable[target] || ecs.personable[target].dead || !ecs.planner[target])) return "Target gone";
   if(job.job.key=="chat" && chatUnreachable(state, target)) return chatUnreachable(state, target);
-  if (job.job.key == "give_gift") {
-    const item=job.giftItem, cargo=ecs.haulable?.[item];
-    const gift = item ? ecs.good[item] && cargo && (cargo.heldBy == actorId || !cargo.heldBy && householdAccess(ecs,actorId,item)) :
-      giftOptions(state, actorId).some(g => g.sourceId == job.gift.sourceId && g.type == job.gift.type);
-    if (!gift) return "Gift no longer available";
-    const source=item || job.gift.sourceId;
-    if (ecs.haulable?.[source]?.heldBy != actorId && !canReachTask(state, actorId, source)) return "No path to gift";
-  }
   if (job.job.key == "forage" && !ecs.forageable?.[target]) return "Target gone";
   if (job.job.key == "build_shelter" && !ecs.construction?.[target]) return "Site gone";
   if (!canReachTask(state, actorId, target)) return "No path there";
@@ -218,6 +223,27 @@ function waitingReason(state, actorId, job) {
     if (!source) return "Waiting for logs";
     if (!reachableShelterLog(state, actorId)) return "No path to logs";
   }
+  return null;
+}
+
+// Check both legs before replacing an order or walking to fetch its gift.
+export function giftUnavailable(state, actor, order) {
+  const e = state.ecs, target = order.targetId;
+  const recipient = giftRecipientUnavailable(state, actor, target);
+  if (recipient) return recipient;
+  const source = order.giftItem || order.gift?.sourceId;
+  const available = giftOptions(state, actor).some(g => g.sourceId == source && g.type == order.gift?.type);
+  if (!available) return "The selected gift is no longer yours or has been used. Choose another owned item.";
+  const held = e.haulable?.[source]?.heldBy == actor;
+  if ((!held || e.good[source]?.amount > 1) && e.holder[actor].held.length >= e.holder[actor].capacity)
+    return "Your hands are full. Deliver or give away a carried item before fetching this gift.";
+  if (!held && !e.possession?.[source]?.carried && !canReachTask(state, actor, e.haulable?.[source]?.heldBy || source))
+    return "There is no path to the selected gift. Choose an owned item you can reach.";
+  const home = e.interior?.[target]?.buildingId;
+  const point = home && home != e.interior?.[actor]?.buildingId ? doorstep(state, home) : e.spatial[target];
+  const tile = point && (state.space[Hex().fromPoint(point)] || []).find(id => e.walkable[id]);
+  if (!tile || !canReachTask(state, actor, tile))
+    return `There is no path to ${displayName(state, target)}${home ? "'s door" : ""}. Move onto clear ground before offering the gift.`;
   return null;
 }
 
@@ -364,6 +390,7 @@ const retrySteps = {
 function runtimeWaiting(state, id, job) {
   if(job.favourId && job.failureReason)return job.failureReason;
   const ecs=state.ecs,key=job.job.key,target=job.targetId;
+  if (key == "give_gift") return giftUnavailable(state, id, job) || `The handoff to ${displayName(state, target)} is blocked. Move closer on clear ground and offer the carried gift again.`;
   const holder=ecs.holder?.[id];
   if(holder && holder.held.length>=holder.capacity && ["forage","cut_tree_down","build_shelter","give_gift","harvest_field","sow_field"].includes(key))
     return "Your hands are full. Deliver or give away carried goods, then choose this task again.";
@@ -392,10 +419,11 @@ export function deferPlayerTask(state) {
     return;
   }
   const blocked = waitingReason(state, id, job);
-  const reason = blocked ? blocked.replace(/\.$/, "")+". "+(retrySteps[job.job.key] || "Cancel this order and choose a reachable target again.") : runtimeWaiting(state,id,job);
+  const reason = job.job.key == "give_gift" ? blocked || runtimeWaiting(state,id,job) : blocked ? blocked.replace(/\.$/, "")+". "+(retrySteps[job.job.key] || "Cancel this order and choose a reachable target again.") : runtimeWaiting(state,id,job);
   interruptOrder(state);
   job.waiting = job.detail = reason;
   job.failed = !job.favourId;
+  if (job.job.key == "give_gift") state.ui.talkResult = { personId: job.targetId, message: reason };
 }
 
 // Recheck at the edge for promises/orders added during the walk out. Keep the

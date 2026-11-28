@@ -191,6 +191,7 @@ export function recover_meal(world, expected) {
 }
 
 export function approach_chat(world, expected, targetId) { world.capturedAttentionOf=targetId; }
+export function approach_gift(world, expected, targetId) { world.capturedAttentionOf=targetId; }
 export function chat_visit() {}
 
 export function settle_fire() {}

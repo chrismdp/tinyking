@@ -1,0 +1,88 @@
+FAIL test/people_orders.test.js
+  ● Console
+
+    console.log
+      gift delivery diagnostic {
+        gift: { sourceId: '11', type: 'wood' },
+        giftItem: '11',
+        id: 'task-3',
+        job: { key: 'give_gift' },
+        targetId: '8',
+        progress: 0,
+        failed: true,
+        detail: 'They is walking. Offer the gift after they finish.',
+        waiting: 'They is walking. Offer the gift after they finish.'
+      } {
+        id: '8',
+        world: {
+          places: { socialDestination: [Object] },
+          no_place_for: {
+            container_with_space: 0.5416666666666666,
+            stockpile_open_slot: 0.5416666666666666,
+            harvestable_field: 0.5416666666666666,
+            sowable_field: 0.5416666666666666,
+            ploughable_field: 0.5416666666666666,
+            meet: null
+          },
+          feeling: {},
+          holding: {},
+          days: 0.5,
+          ordered: false,
+          actorId: '8',
+          stationaryPlayer: false,
+          child: false,
+          gardenHelp: null,
+          friendOffer: null,
+          tradeReady: true,
+          label: undefined,
+          target: { x: 237, y: 25.980762113533157 },
+          blockedWalkEdges: {},
+          failedWalkTargets: {},
+          walkRevision: '0:',
+          route: [ [Object], [Object], [Object] ],
+          routeLandUse: 0,
+          routeFences: '',
+          fenceSegment: '6:405:25.980762113533157',
+          wait_until: 0.5223842012459899,
+          social: {
+            partnerId: '10',
+            visitor: true,
+            homeId: '4',
+            stage: 'outbound',
+            expires: 0.875
+          },
+          fenceWaypoints: [ [Object] ]
+        },
+        plan: [
+          [ 'socialise', '10' ],
+          [ 'return_from_visit' ],
+          [ 'walk_to', '4' ],
+          [ 'end_visit' ]
+        ],
+        task: [ 'walk_to', 'socialDestination' ]
+      }
+
+      at Object.<anonymous> (test/people_orders.test.js:137:11)
+
+  ● keeps a gift in hand when a meal replaces it and accepts a fresh delivery order
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      137 |   console.log("gift delivery diagnostic", delivery, state.ecs.planner[person]);
+      138 |   step(3);
+    > 139 |   expect(delivery.progress).toBe(1);
+          |                             ^
+      140 |   expect(task.progress).toBeLessThan(1);
+      141 |   expect(state.ecs.controllable[item].controllerId).toBe(person);
+      142 |   expect(state.ecs.personable[player].energy).toBeGreaterThan(20);
+
+      at Object.<anonymous> (test/people_orders.test.js:139:29)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 34 passed, 35 total
+Snapshots:   0 total
+Time:        3.902 s, estimated 4 s
+Ran all test suites matching test/gift_delivery.test.js|test/people_orders.test.js.

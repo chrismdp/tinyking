@@ -1,0 +1,6 @@
+
+Test Suites: 2 passed, 2 total
+Tests:       68 passed, 68 total
+Snapshots:   0 total
+Time:        1.411 s, estimated 5 s
+Ran all test suites matching test/camera_framing.test.js|test/refusal_activity.test.js.

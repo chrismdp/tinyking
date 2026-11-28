@@ -1,0 +1,2339 @@
+{
+  "url": "http://localhost:8198/?seed=13",
+  "chrome": "/home/cp/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+  "args": [
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader"
+  ],
+  "actions": [
+    {
+      "code": "await helpers.waitForStartMenu(page); await page.getByText('Start new game',{exact:true}).click(); await helpers.waitForCharacter(page); await page.getByRole('button',{name:'Start game',exact:true}).click(); await page.waitForFunction(()=>window.tinyking.intro && !window.tinyking.intro.active,{},{timeout:30000}); await page.evaluate(()=>window.tinyking.ui.actions.set_speed('paused')); return await page.evaluate(()=>{const s=window.tinyking;return {day:s.days,people:Object.keys(s.ecs.personable).filter(id=>s.ecs.nameable[id]?.family=='Jobari'||s.ecs.nameable[id]?.nickname=='Geoffrey').map(id=>({id,name:s.ecs.nameable[id],task:s.ecs.planner[id].task})),places:Object.keys(s.ecs.building).slice(0,3)};});",
+      "result": {
+        "day": 0.375,
+        "people": [],
+        "places": [
+          "w5_3-home-1",
+          "w5_3-home-6",
+          "w5_3-home-11"
+        ]
+      }
+    },
+    {
+      "code": "return {text:(await page.locator('body').innerText()).slice(0,2500),stage:await page.evaluate(()=>({generating:window.tinyking?.generating,worldBusy:window.tinyking?.worldBusy,menu:window.tinyking?.ui?.show,day:window.tinyking?.days}))};",
+      "result": {
+        "text": "Welcome to\nTiny King\nArrive in a valley, find your mother’s family and meet the people you come to care about.\nStart new game\nTechnical Demo 0.18.5-595-g1b38667\n© 2026 chrismdp ltd. A Chris Parsons project.\nSelect the edge of visible ground and choose Move here to find another neighbour.\n◇ World map · M\n◎ You\nDebug\nEnergy 75 / 100\nReady\nStop\nRest\nJournal · J\nVillage news 1",
+        "stage": {
+          "generating": false,
+          "worldBusy": false,
+          "menu": {
+            "clock": true,
+            "main_menu": false,
+            "mapgen": false,
+            "tutorial": false
+          },
+          "day": 0.375
+        }
+      }
+    },
+    {
+      "code": "const s=await helpers.snapshot(page); const {name}=process.mainModule.require('../../src/game/name'); return Object.keys(s.ecs.personable).filter(id=>id!=s.ui.playerId).map(id=>({id,name:name(s.ecs.nameable[id]),task:s.ecs.planner[id]?.task})).filter(p=>p.name.includes('Geoffrey')||p.name.includes('Hugh')); ",
+      "result": [
+        {
+          "id": "w5_3-social-66",
+          "name": "Hugh Seesi"
+        },
+        {
+          "id": "w5_3-social-74",
+          "name": "Geoffrey Jobari"
+        }
+      ]
+    },
+    {
+      "frame": "preview-popup-phone",
+      "day": 0.375,
+      "player": "terrain5_3-person-4145",
+      "selected": "w5_3-home-6",
+      "view": {
+        "width": 390,
+        "height": 844
+      },
+      "popup": [
+        {
+          "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesRooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 16Controlled by: an unknown person(debug)",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 258,
+            "top": 160,
+            "right": 380,
+            "bottom": 418,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 258,
+          "clientHeight": 258,
+          "scrollTop": 0
+        }
+      ],
+      "content": [
+        {
+          "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesRooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 16Controlled by: an unknown person(debug)",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 258,
+            "top": 160,
+            "right": 380,
+            "bottom": 418,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 258,
+          "clientHeight": 258,
+          "scrollTop": 0
+        }
+      ],
+      "strip": [
+        {
+          "text": "Energy 75 / 100ReadyStopRestJournal · J",
+          "rect": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91,
+            "top": 627,
+            "right": 380,
+            "bottom": 718,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 89,
+          "clientHeight": 89,
+          "scrollTop": 0
+        }
+      ],
+      "notices": [
+        {
+          "text": "Select the edge of visible ground and choose Move here to find another neighbour.",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0
+        }
+      ],
+      "person": [],
+      "camera": {
+        "x": 2070,
+        "y": 610.0786790704556,
+        "z": 1099.611721029059
+      }
+    },
+    {
+      "code": "await page.evaluate(()=>{const s=window.tinyking;s.ui.actions.select_entity('w5_3-home-6',false);s.renderer.focusOn(s.ecs.spatial['w5_3-home-6'],650);});await page.waitForTimeout(2000);return await frame('preview-popup-phone');",
+      "result": {
+        "day": 0.375,
+        "player": "terrain5_3-person-4145",
+        "selected": "w5_3-home-6",
+        "view": {
+          "width": 390,
+          "height": 844
+        },
+        "popup": [
+          {
+            "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesRooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 16Controlled by: an unknown person(debug)",
+            "rect": {
+              "x": 10,
+              "y": 160,
+              "width": 370,
+              "height": 258,
+              "top": 160,
+              "right": 380,
+              "bottom": 418,
+              "left": 10
+            },
+            "visibility": "visible",
+            "display": "block",
+            "scrollHeight": 258,
+            "clientHeight": 258,
+            "scrollTop": 0
+          }
+        ],
+        "content": [
+          {
+            "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesRooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 16Controlled by: an unknown person(debug)",
+            "rect": {
+              "x": 10,
+              "y": 160,
+              "width": 370,
+              "height": 258,
+              "top": 160,
+              "right": 380,
+              "bottom": 418,
+              "left": 10
+            },
+            "visibility": "visible",
+            "display": "block",
+            "scrollHeight": 258,
+            "clientHeight": 258,
+            "scrollTop": 0
+          }
+        ],
+        "strip": [
+          {
+            "text": "Energy 75 / 100ReadyStopRestJournal · J",
+            "rect": {
+              "x": 10,
+              "y": 627,
+              "width": 370,
+              "height": 91,
+              "top": 627,
+              "right": 380,
+              "bottom": 718,
+              "left": 10
+            },
+            "visibility": "visible",
+            "display": "block",
+            "scrollHeight": 89,
+            "clientHeight": 89,
+            "scrollTop": 0
+          }
+        ],
+        "notices": [
+          {
+            "text": "Select the edge of visible ground and choose Move here to find another neighbour.",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "visibility": "visible",
+            "display": "flex",
+            "scrollHeight": 0,
+            "clientHeight": 0,
+            "scrollTop": 0
+          }
+        ],
+        "person": [],
+        "camera": {
+          "x": 2070,
+          "y": 610.0786790704556,
+          "z": 1099.611721029059
+        }
+      }
+    },
+    {
+      "code": "await page.getByRole('button',{name:'Close menu',exact:true}).click(); await page.evaluate(()=>{const s=window.tinyking;s.ui.actions.select_entity('w5_3-social-74',false);s.ui.actions.talk_to('w5_3-social-74','chat');}); await helpers.waitForChatPanel(page,'w5_3-social-74'); return (await page.locator('.chat-panel').innerText()).slice(0,6000);",
+      "result": "G\nWorld paused\nGeoffrey Jobari\nOld · Reedbrook\nRegard\n0\nGEOFFREY JOBARI\nPeace to you, stranger. I'm Geoffrey. Keeping well this spring?\nWhat you know:\nnothing yet\nGeoffrey adds\nSeason\nG\nGeoffrey\nThe row · match two of the same to clear them\n6 of 6 slots free\nOther subjects\nKnown tastes and spoken lines\nEnd chat\n0 occupied · 0 resting · 6 patience slots"
+    },
+    {
+      "code": "await page.locator('.chat-choices').waitFor(); await page.locator('.chat-extras summary').click();await page.getByRole('button',{name:'Family',exact:true}).click();return await page.locator('.chat-panel').innerText();",
+      "result": "G\nWorld paused\nGeoffrey Jobari\nOld · Reedbrook\nRegard\n0\nGEOFFREY JOBARI\nPeace to you, stranger. I'm Geoffrey. Keeping well this spring?\nWhat you know:\nnothing yet\nIcons spoken appear here, then drop into the row.\nThe row · match two of the same to clear them\n4 of 6 slots free\nSeason\nG\nGeoffrey\nI'll manage. Thank you for asking.\nSeason\n◆\nMatches row\n?\nAnswers what he said\n1 icon · 1 match\nHow have you been, truly?\nG\nGeoffrey\n◆\nMatches row\n?\n1 icon · 1 match\nDo you know my uncle, Hugh Seesi?\nFamily\n?\n1 icon · 0 matches\nHave you kin hereabouts?\nFamily\n?\nG\nGeoffrey\n◆\nMatches row\n?\n2 icons · 1 match\nOther subjects\nFamily\nWork\nNews\nTell\nMoods\nHelp\nVillage\nSeason\nAsk about \nThe village\nDionisia Seesi\nyour uncle Hugh Seesi\nyour aunt Margaret Seesi\nyour uncle Humphrey Seesi\nKnown tastes and spoken lines\nEnd chat\n2 occupied · 0 resting · 6 patience slots"
+    },
+    {
+      "frame": "01-family-reply-phone",
+      "day": 0.4548611111111108,
+      "player": "terrain5_3-person-4145",
+      "selected": "w5_3-social-74",
+      "view": {
+        "width": 390,
+        "height": 844
+      },
+      "popup": [
+        {
+          "text": "",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 45,
+            "top": 160,
+            "right": 380,
+            "bottom": 205,
+            "left": 10
+          },
+          "visibility": "hidden",
+          "display": "block",
+          "scrollHeight": 45,
+          "clientHeight": 45,
+          "scrollTop": 0
+        }
+      ],
+      "content": [
+        {
+          "text": "",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 45,
+            "top": 160,
+            "right": 380,
+            "bottom": 205,
+            "left": 10
+          },
+          "visibility": "hidden",
+          "display": "block",
+          "scrollHeight": 45,
+          "clientHeight": 45,
+          "scrollTop": 0
+        }
+      ],
+      "strip": [
+        {
+          "text": "Energy 73 / 100ChattingStopRestJournal · J",
+          "rect": {
+            "x": 10,
+            "y": 627,
+            "width": 370,
+            "height": 91,
+            "top": 627,
+            "right": 380,
+            "bottom": 718,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 89,
+          "clientHeight": 89,
+          "scrollTop": 0
+        }
+      ],
+      "notices": [
+        {
+          "text": "Choose a reply in the conversation, or End chat.",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0
+        }
+      ],
+      "person": [],
+      "camera": {
+        "x": 2413.4065056052004,
+        "y": 647.6723737557502,
+        "z": 1709.726140285977
+      }
+    },
+    {
+      "code": "await page.getByRole('button',{name:'Do you know my uncle, Hugh Seesi?',exact:true}).click(); await page.waitForFunction(()=>window.tinyking.knowledge[window.tinyking.ui.playerId].familyWhereabouts?.['w5_3-social-66']);await page.waitForTimeout(1800);await frame('01-family-reply-phone');await page.getByRole('button',{name:'End chat',exact:true}).click();await page.evaluate(()=>window.tinyking.ui.actions.set_speed('paused'));const s=await helpers.snapshot(page);return {sites:helpers.shelterCandidates(s,'w5_3-home-1').slice(0,4),day:await page.evaluate(()=>window.tinyking.days),jobs:await page.evaluate(()=>window.tinyking.ecs.manager[window.tinyking.ui.playerId].jobs)};",
+      "result": {
+        "sites": [
+          "terrain5_3-786",
+          "terrain5_3-741",
+          "terrain5_3-654",
+          "terrain5_3-830"
+        ],
+        "day": 0.4548611111111108,
+        "jobs": []
+      }
+    },
+    {
+      "frame": "02-journal-door-home-phone",
+      "day": 0.4548611111111108,
+      "player": "terrain5_3-person-4145",
+      "selected": null,
+      "view": {
+        "width": 390,
+        "height": 844
+      },
+      "popup": [
+        {
+          "text": "",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 45,
+            "top": 160,
+            "right": 380,
+            "bottom": 205,
+            "left": 10
+          },
+          "visibility": "hidden",
+          "display": "block",
+          "scrollHeight": 45,
+          "clientHeight": 45,
+          "scrollTop": 0
+        }
+      ],
+      "content": [
+        {
+          "text": "",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 45,
+            "top": 160,
+            "right": 380,
+            "bottom": 205,
+            "left": 10
+          },
+          "visibility": "hidden",
+          "display": "block",
+          "scrollHeight": 45,
+          "clientHeight": 45,
+          "scrollTop": 0
+        }
+      ],
+      "strip": [
+        {
+          "text": "Energy 73 / 100Chopping and deliveryStopRestJournal · JYour lean-toNeeds logs0/4 logs delivered · 120m work leftBring logs from your camp or stores. Cut an unclaimed tree if you need more.Resume building",
+          "rect": {
+            "x": 10,
+            "y": 514.8125,
+            "width": 370,
+            "height": 203.1875,
+            "top": 514.8125,
+            "right": 380,
+            "bottom": 718,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 201,
+          "clientHeight": 201,
+          "scrollTop": 0
+        }
+      ],
+      "notices": [
+        {
+          "text": "Chat with the nearby neighbour to meet someone new.Chat with nearby neighbour",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0
+        }
+      ],
+      "person": [],
+      "camera": {
+        "x": 2408.150612759115,
+        "y": 647.3544668653356,
+        "z": 1476.562881331543
+      }
+    },
+    {
+      "frame": "03-door-popup-home-phone",
+      "day": 0.4548611111111108,
+      "player": "terrain5_3-person-4145",
+      "selected": "w5_3-home-6",
+      "view": {
+        "width": 390,
+        "height": 844
+      },
+      "popup": [
+        {
+          "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesBuilt Spring, year 1 · Original buildingResidents, productive work and food reserves: 0 seasons towards the next addition.Next addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.Rooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 15Controlled by: an unknown person(debug)",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 236.3125,
+            "top": 160,
+            "right": 380,
+            "bottom": 396.3125,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 236,
+          "clientHeight": 236,
+          "scrollTop": 0
+        }
+      ],
+      "content": [
+        {
+          "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesBuilt Spring, year 1 · Original buildingResidents, productive work and food reserves: 0 seasons towards the next addition.Next addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.Rooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 15Controlled by: an unknown person(debug)",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 236.3125,
+            "top": 160,
+            "right": 380,
+            "bottom": 396.3125,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 399,
+          "clientHeight": 236,
+          "scrollTop": 0
+        }
+      ],
+      "strip": [
+        {
+          "text": "Energy 73 / 100Chopping and deliveryStopRestJournal · JYour lean-toNeeds logs0/4 logs delivered · 120m work leftBring logs from your camp or stores. Cut an unclaimed tree if you need more.Resume building",
+          "rect": {
+            "x": 10,
+            "y": 514.8125,
+            "width": 370,
+            "height": 203.1875,
+            "top": 514.8125,
+            "right": 380,
+            "bottom": 718,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 201,
+          "clientHeight": 201,
+          "scrollTop": 0
+        }
+      ],
+      "notices": [
+        {
+          "text": "Chat with the nearby neighbour to meet someone new.Chat with nearby neighbour",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0
+        }
+      ],
+      "person": [],
+      "camera": {
+        "x": 2070,
+        "y": 610.0191497863254,
+        "z": 1097.7892762604513
+      }
+    },
+    {
+      "code": "await page.evaluate(()=>{const s=window.tinyking;s.ui.actions.choose_job(s.ui.playerId,{key:'build_shelter'},'terrain5_3-786');}); const tree=await page.evaluate(()=>{const s=window.tinyking,p=s.ecs.spatial[s.ui.playerId],known=new Set(s.ecs.playable[s.ui.playerId].known.map(k=>k.x+','+k.y));return Object.keys(s.ecs.good).filter(id=>s.ecs.good[id].type=='wood'&&!s.ecs.haulable?.[id]&&s.ecs.spatial[id]&&known.has(String(window.tinykingGeography.Hex().fromPoint(s.ecs.spatial[id])))&&window.tinykingCustoms.resourcePermission(s,s.ui.playerId,id).permitted).sort((a,b)=>Math.hypot(s.ecs.spatial[a].x-p.x,s.ecs.spatial[a].y-p.y)-Math.hypot(s.ecs.spatial[b].x-p.x,s.ecs.spatial[b].y-p.y))[0];});await page.evaluate(id=>{const s=window.tinyking;s.ui.actions.choose_job(s.ui.playerId,{key:'cut_tree_down'},id);},tree);await page.getByRole('button',{name:'Journal · J',exact:true}).click();await frame('02-journal-door-home-phone');await page.getByRole('button',{name:'Show Hugh Seesi’s door',exact:true}).click();await page.waitForTimeout(3500);return await frame('03-door-popup-home-phone');",
+      "result": {
+        "day": 0.4548611111111108,
+        "player": "terrain5_3-person-4145",
+        "selected": "w5_3-home-6",
+        "view": {
+          "width": 390,
+          "height": 844
+        },
+        "popup": [
+          {
+            "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesBuilt Spring, year 1 · Original buildingResidents, productive work and food reserves: 0 seasons towards the next addition.Next addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.Rooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 15Controlled by: an unknown person(debug)",
+            "rect": {
+              "x": 10,
+              "y": 160,
+              "width": 370,
+              "height": 236.3125,
+              "top": 160,
+              "right": 380,
+              "bottom": 396.3125,
+              "left": 10
+            },
+            "visibility": "visible",
+            "display": "block",
+            "scrollHeight": 236,
+            "clientHeight": 236,
+            "scrollTop": 0
+          }
+        ],
+        "content": [
+          {
+            "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesBuilt Spring, year 1 · Original buildingResidents, productive work and food reserves: 0 seasons towards the next addition.Next addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.Rooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 15Controlled by: an unknown person(debug)",
+            "rect": {
+              "x": 10,
+              "y": 160,
+              "width": 370,
+              "height": 236.3125,
+              "top": 160,
+              "right": 380,
+              "bottom": 396.3125,
+              "left": 10
+            },
+            "visibility": "visible",
+            "display": "block",
+            "scrollHeight": 399,
+            "clientHeight": 236,
+            "scrollTop": 0
+          }
+        ],
+        "strip": [
+          {
+            "text": "Energy 73 / 100Chopping and deliveryStopRestJournal · JYour lean-toNeeds logs0/4 logs delivered · 120m work leftBring logs from your camp or stores. Cut an unclaimed tree if you need more.Resume building",
+            "rect": {
+              "x": 10,
+              "y": 514.8125,
+              "width": 370,
+              "height": 203.1875,
+              "top": 514.8125,
+              "right": 380,
+              "bottom": 718,
+              "left": 10
+            },
+            "visibility": "visible",
+            "display": "block",
+            "scrollHeight": 201,
+            "clientHeight": 201,
+            "scrollTop": 0
+          }
+        ],
+        "notices": [
+          {
+            "text": "Chat with the nearby neighbour to meet someone new.Chat with nearby neighbour",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "visibility": "visible",
+            "display": "flex",
+            "scrollHeight": 0,
+            "clientHeight": 0,
+            "scrollTop": 0
+          }
+        ],
+        "person": [],
+        "camera": {
+          "x": 2070,
+          "y": 610.0191497863254,
+          "z": 1097.7892762604513
+        }
+      }
+    },
+    {
+      "frame": "04-door-popup-home-desktop",
+      "day": 0.4548611111111108,
+      "player": "terrain5_3-person-4145",
+      "selected": "w5_3-home-6",
+      "view": {
+        "width": 1440,
+        "height": 900
+      },
+      "popup": [
+        {
+          "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesBuilt Spring, year 1 · Original buildingResidents, productive work and food reserves: 0 seasons towards the next addition.Next addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.Rooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 15Controlled by: an unknown person(debug)",
+          "rect": {
+            "x": 180,
+            "y": 376,
+            "width": 380,
+            "height": 399,
+            "top": 376,
+            "right": 560,
+            "bottom": 775,
+            "left": 180
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 399,
+          "clientHeight": 399,
+          "scrollTop": 0
+        }
+      ],
+      "content": [
+        {
+          "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesBuilt Spring, year 1 · Original buildingResidents, productive work and food reserves: 0 seasons towards the next addition.Next addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.Rooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 15Controlled by: an unknown person(debug)",
+          "rect": {
+            "x": 180,
+            "y": 376,
+            "width": 380,
+            "height": 399,
+            "top": 376,
+            "right": 560,
+            "bottom": 775,
+            "left": 180
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 399,
+          "clientHeight": 399,
+          "scrollTop": 0
+        }
+      ],
+      "strip": [
+        {
+          "text": "Energy 73 / 100Chopping and deliveryStopRestJournal · JYour lean-toNeeds logs0/4 logs delivered · 120m work leftBring logs from your camp or stores. Cut an unclaimed tree if you need more.Resume building",
+          "rect": {
+            "x": 25,
+            "y": 674.8125,
+            "width": 442,
+            "height": 203.1875,
+            "top": 674.8125,
+            "right": 467,
+            "bottom": 878,
+            "left": 25
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 201,
+          "clientHeight": 201,
+          "scrollTop": 0
+        }
+      ],
+      "notices": [
+        {
+          "text": "Chat with the nearby neighbour to meet someone new.Chat with nearby neighbour",
+          "rect": {
+            "x": 505,
+            "y": 104,
+            "width": 430,
+            "height": 60,
+            "top": 104,
+            "right": 935,
+            "bottom": 164,
+            "left": 505
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 60,
+          "clientHeight": 60,
+          "scrollTop": 0
+        }
+      ],
+      "person": [],
+      "camera": {
+        "x": 1966.6568757292343,
+        "y": 599.7695580656864,
+        "z": 1082.5892226519727
+      }
+    },
+    {
+      "frame": "05-popup-scrolled-phone",
+      "day": 0.4548611111111108,
+      "player": "terrain5_3-person-4145",
+      "selected": "w5_3-home-6",
+      "view": {
+        "width": 390,
+        "height": 844
+      },
+      "popup": [
+        {
+          "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesBuilt Spring, year 1 · Original buildingResidents, productive work and food reserves: 0 seasons towards the next addition.Next addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.Rooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 15Controlled by: an unknown person(debug)",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 236.3125,
+            "top": 160,
+            "right": 380,
+            "bottom": 396.3125,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 236,
+          "clientHeight": 236,
+          "scrollTop": 0
+        }
+      ],
+      "content": [
+        {
+          "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesBuilt Spring, year 1 · Original buildingResidents, productive work and food reserves: 0 seasons towards the next addition.Next addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.Rooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 15Controlled by: an unknown person(debug)",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 236.3125,
+            "top": 160,
+            "right": 380,
+            "bottom": 396.3125,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 399,
+          "clientHeight": 236,
+          "scrollTop": 163
+        }
+      ],
+      "strip": [
+        {
+          "text": "Energy 73 / 100Chopping and deliveryStopRestJournal · JYour lean-toNeeds logs0/4 logs delivered · 120m work leftBring logs from your camp or stores. Cut an unclaimed tree if you need more.Resume building",
+          "rect": {
+            "x": 10,
+            "y": 514.8125,
+            "width": 370,
+            "height": 203.1875,
+            "top": 514.8125,
+            "right": 380,
+            "bottom": 718,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 201,
+          "clientHeight": 201,
+          "scrollTop": 0
+        }
+      ],
+      "notices": [
+        {
+          "text": "Chat with the nearby neighbour to meet someone new.Chat with nearby neighbour",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0
+        }
+      ],
+      "person": [],
+      "camera": {
+        "x": 2069.9996848132523,
+        "y": 610.0179287765344,
+        "z": 1097.7820857824897
+      }
+    },
+    {
+      "code": "await page.setViewportSize({width:1440,height:900});await page.waitForTimeout(3000);await frame('04-door-popup-home-desktop');await page.setViewportSize({width:390,height:844});await page.waitForTimeout(2500);await page.locator('.popper-content').hover();await page.mouse.wheel(0,600);await page.waitForTimeout(400);return await frame('05-popup-scrolled-phone');",
+      "result": {
+        "day": 0.4548611111111108,
+        "player": "terrain5_3-person-4145",
+        "selected": "w5_3-home-6",
+        "view": {
+          "width": 390,
+          "height": 844
+        },
+        "popup": [
+          {
+            "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesBuilt Spring, year 1 · Original buildingResidents, productive work and food reserves: 0 seasons towards the next addition.Next addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.Rooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 15Controlled by: an unknown person(debug)",
+            "rect": {
+              "x": 10,
+              "y": 160,
+              "width": 370,
+              "height": 236.3125,
+              "top": 160,
+              "right": 380,
+              "bottom": 396.3125,
+              "left": 10
+            },
+            "visibility": "visible",
+            "display": "block",
+            "scrollHeight": 236,
+            "clientHeight": 236,
+            "scrollTop": 0
+          }
+        ],
+        "content": [
+          {
+            "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesBuilt Spring, year 1 · Original buildingResidents, productive work and food reserves: 0 seasons towards the next addition.Next addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.Rooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 15Controlled by: an unknown person(debug)",
+            "rect": {
+              "x": 10,
+              "y": 160,
+              "width": 370,
+              "height": 236.3125,
+              "top": 160,
+              "right": 380,
+              "bottom": 396.3125,
+              "left": 10
+            },
+            "visibility": "visible",
+            "display": "block",
+            "scrollHeight": 399,
+            "clientHeight": 236,
+            "scrollTop": 163
+          }
+        ],
+        "strip": [
+          {
+            "text": "Energy 73 / 100Chopping and deliveryStopRestJournal · JYour lean-toNeeds logs0/4 logs delivered · 120m work leftBring logs from your camp or stores. Cut an unclaimed tree if you need more.Resume building",
+            "rect": {
+              "x": 10,
+              "y": 514.8125,
+              "width": 370,
+              "height": 203.1875,
+              "top": 514.8125,
+              "right": 380,
+              "bottom": 718,
+              "left": 10
+            },
+            "visibility": "visible",
+            "display": "block",
+            "scrollHeight": 201,
+            "clientHeight": 201,
+            "scrollTop": 0
+          }
+        ],
+        "notices": [
+          {
+            "text": "Chat with the nearby neighbour to meet someone new.Chat with nearby neighbour",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "visibility": "visible",
+            "display": "flex",
+            "scrollHeight": 0,
+            "clientHeight": 0,
+            "scrollTop": 0
+          }
+        ],
+        "person": [],
+        "camera": {
+          "x": 2069.9996848132523,
+          "y": 610.0179287765344,
+          "z": 1097.7820857824897
+        }
+      }
+    },
+    {
+      "frame": "06-tall-popup-scrolled-phone",
+      "day": 0.4548611111111108,
+      "player": "terrain5_3-person-4145",
+      "selected": "w5_3-home-6",
+      "view": {
+        "width": 390,
+        "height": 844
+      },
+      "popup": [
+        {
+          "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesBuilt Spring, year 1 · Original buildingResidents, productive work and food reserves: 0 seasons towards the next addition.Next addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.Rooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 15Controlled by: an unknown person(debug)id: \"w5_3-home-6\"nameable: {\"nickname\":\"Family cottage\",\"id\":\"w5_3-home-6\"}controllable: {\"id\":\"w5_3-home-6\",\"controllerId\":\"w5_3-social-66\"}household: {\"id\":\"w5_3-home-6\",\"storeId\":\"w5_3-store-7\",\"trade\":\"smith\",\"workplaceId\":\"terrain5_3-3920\",\"summaryFields\":2,\"fields\":[\"terrain5_3-3923\"],\"backyards\":[\"terrain5_3-3911\"],\"farming\":true,\"workYardTiles\":[\"terrain5_3-833\"],\"yardPoint\":{\"x\":2160,\"y\":831.384387633061},\"plot\":{\"hexes\":[\"23,7\",\"24,8\",\"24,7\",\"25,8\"]}}village: {\"villageId\":\"w5_3-village-1\",\"id\":\"w5_3-home-6\"}spatial: {\"id\":\"w5_3-home-6\",\"x\":2070,\"y\":779.4228634059947,\"immovable\":true}building: {\"entrance\":1,\"rooms\":[\"terrain5_3-3897\",\"w5_3-store-7\"],\"builtDay\":-336,\"id\":\"w5_3-home-6\"}treeClearance: {\"id\":\"w5_3-home-6\",\"x\":2070,\"y\":779.4228634059947,\"halfWidth\":45.5,\"halfDepth\":30.1,\"angle\":0,\"door\":{\"halfWidth\":15,\"from\":30.1,\"to\":108}}growth: {\"id\":\"w5_3-home-6\",\"stage\":0,\"builtDay\":0.4027777777777777,\"additions\":[],\"production\":6,\"supportedSeasons\":0,\"lastProduction\":0,\"meetings\":{},\"lastOutput\":{\"person\":\"w5_3-social-66\",\"type\":\"smith service\",\"amount\":2,\"day\":0.4444444444444442}}",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 236.3125,
+            "top": 160,
+            "right": 380,
+            "bottom": 396.3125,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 236,
+          "clientHeight": 236,
+          "scrollTop": 0
+        }
+      ],
+      "content": [
+        {
+          "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesBuilt Spring, year 1 · Original buildingResidents, productive work and food reserves: 0 seasons towards the next addition.Next addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.Rooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 15Controlled by: an unknown person(debug)id: \"w5_3-home-6\"nameable: {\"nickname\":\"Family cottage\",\"id\":\"w5_3-home-6\"}controllable: {\"id\":\"w5_3-home-6\",\"controllerId\":\"w5_3-social-66\"}household: {\"id\":\"w5_3-home-6\",\"storeId\":\"w5_3-store-7\",\"trade\":\"smith\",\"workplaceId\":\"terrain5_3-3920\",\"summaryFields\":2,\"fields\":[\"terrain5_3-3923\"],\"backyards\":[\"terrain5_3-3911\"],\"farming\":true,\"workYardTiles\":[\"terrain5_3-833\"],\"yardPoint\":{\"x\":2160,\"y\":831.384387633061},\"plot\":{\"hexes\":[\"23,7\",\"24,8\",\"24,7\",\"25,8\"]}}village: {\"villageId\":\"w5_3-village-1\",\"id\":\"w5_3-home-6\"}spatial: {\"id\":\"w5_3-home-6\",\"x\":2070,\"y\":779.4228634059947,\"immovable\":true}building: {\"entrance\":1,\"rooms\":[\"terrain5_3-3897\",\"w5_3-store-7\"],\"builtDay\":-336,\"id\":\"w5_3-home-6\"}treeClearance: {\"id\":\"w5_3-home-6\",\"x\":2070,\"y\":779.4228634059947,\"halfWidth\":45.5,\"halfDepth\":30.1,\"angle\":0,\"door\":{\"halfWidth\":15,\"from\":30.1,\"to\":108}}growth: {\"id\":\"w5_3-home-6\",\"stage\":0,\"builtDay\":0.4027777777777777,\"additions\":[],\"production\":6,\"supportedSeasons\":0,\"lastProduction\":0,\"meetings\":{},\"lastOutput\":{\"person\":\"w5_3-social-66\",\"type\":\"smith service\",\"amount\":2,\"day\":0.4444444444444442}}",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 236.3125,
+            "top": 160,
+            "right": 380,
+            "bottom": 396.3125,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 1037,
+          "clientHeight": 236,
+          "scrollTop": 801
+        }
+      ],
+      "strip": [
+        {
+          "text": "Energy 73 / 100Chopping and deliveryStopRestJournal · JYour lean-toNeeds logs0/4 logs delivered · 120m work leftBring logs from your camp or stores. Cut an unclaimed tree if you need more.Resume building",
+          "rect": {
+            "x": 10,
+            "y": 514.8125,
+            "width": 370,
+            "height": 203.1875,
+            "top": 514.8125,
+            "right": 380,
+            "bottom": 718,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 201,
+          "clientHeight": 201,
+          "scrollTop": 0
+        }
+      ],
+      "notices": [
+        {
+          "text": "Chat with the nearby neighbour to meet someone new.Chat with nearby neighbour",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0
+        }
+      ],
+      "person": [],
+      "camera": {
+        "x": 2069.9999999999995,
+        "y": 610.0185394723179,
+        "z": 1097.7849813886353
+      }
+    },
+    {
+      "frame": "07-tall-popup-scrolled-desktop",
+      "day": 0.4548611111111108,
+      "player": "terrain5_3-person-4145",
+      "selected": "w5_3-home-6",
+      "view": {
+        "width": 1440,
+        "height": 900
+      },
+      "popup": [
+        {
+          "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesBuilt Spring, year 1 · Original buildingResidents, productive work and food reserves: 0 seasons towards the next addition.Next addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.Rooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 15Controlled by: an unknown person(debug)id: \"w5_3-home-6\"nameable: {\"nickname\":\"Family cottage\",\"id\":\"w5_3-home-6\"}controllable: {\"id\":\"w5_3-home-6\",\"controllerId\":\"w5_3-social-66\"}household: {\"id\":\"w5_3-home-6\",\"storeId\":\"w5_3-store-7\",\"trade\":\"smith\",\"workplaceId\":\"terrain5_3-3920\",\"summaryFields\":2,\"fields\":[\"terrain5_3-3923\"],\"backyards\":[\"terrain5_3-3911\"],\"farming\":true,\"workYardTiles\":[\"terrain5_3-833\"],\"yardPoint\":{\"x\":2160,\"y\":831.384387633061},\"plot\":{\"hexes\":[\"23,7\",\"24,8\",\"24,7\",\"25,8\"]}}village: {\"villageId\":\"w5_3-village-1\",\"id\":\"w5_3-home-6\"}spatial: {\"id\":\"w5_3-home-6\",\"x\":2070,\"y\":779.4228634059947,\"immovable\":true}building: {\"entrance\":1,\"rooms\":[\"terrain5_3-3897\",\"w5_3-store-7\"],\"builtDay\":-336,\"id\":\"w5_3-home-6\"}treeClearance: {\"id\":\"w5_3-home-6\",\"x\":2070,\"y\":779.4228634059947,\"halfWidth\":45.5,\"halfDepth\":30.1,\"angle\":0,\"door\":{\"halfWidth\":15,\"from\":30.1,\"to\":108}}growth: {\"id\":\"w5_3-home-6\",\"stage\":0,\"builtDay\":0.4027777777777777,\"additions\":[],\"production\":6,\"supportedSeasons\":0,\"lastProduction\":0,\"meetings\":{},\"lastOutput\":{\"person\":\"w5_3-social-66\",\"type\":\"smith service\",\"amount\":2,\"day\":0.4444444444444442}}",
+          "rect": {
+            "x": 180,
+            "y": 260,
+            "width": 380,
+            "height": 630,
+            "top": 260,
+            "right": 560,
+            "bottom": 890,
+            "left": 180
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 630,
+          "clientHeight": 630,
+          "scrollTop": 0
+        }
+      ],
+      "content": [
+        {
+          "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesBuilt Spring, year 1 · Original buildingResidents, productive work and food reserves: 0 seasons towards the next addition.Next addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.Rooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 15Controlled by: an unknown person(debug)id: \"w5_3-home-6\"nameable: {\"nickname\":\"Family cottage\",\"id\":\"w5_3-home-6\"}controllable: {\"id\":\"w5_3-home-6\",\"controllerId\":\"w5_3-social-66\"}household: {\"id\":\"w5_3-home-6\",\"storeId\":\"w5_3-store-7\",\"trade\":\"smith\",\"workplaceId\":\"terrain5_3-3920\",\"summaryFields\":2,\"fields\":[\"terrain5_3-3923\"],\"backyards\":[\"terrain5_3-3911\"],\"farming\":true,\"workYardTiles\":[\"terrain5_3-833\"],\"yardPoint\":{\"x\":2160,\"y\":831.384387633061},\"plot\":{\"hexes\":[\"23,7\",\"24,8\",\"24,7\",\"25,8\"]}}village: {\"villageId\":\"w5_3-village-1\",\"id\":\"w5_3-home-6\"}spatial: {\"id\":\"w5_3-home-6\",\"x\":2070,\"y\":779.4228634059947,\"immovable\":true}building: {\"entrance\":1,\"rooms\":[\"terrain5_3-3897\",\"w5_3-store-7\"],\"builtDay\":-336,\"id\":\"w5_3-home-6\"}treeClearance: {\"id\":\"w5_3-home-6\",\"x\":2070,\"y\":779.4228634059947,\"halfWidth\":45.5,\"halfDepth\":30.1,\"angle\":0,\"door\":{\"halfWidth\":15,\"from\":30.1,\"to\":108}}growth: {\"id\":\"w5_3-home-6\",\"stage\":0,\"builtDay\":0.4027777777777777,\"additions\":[],\"production\":6,\"supportedSeasons\":0,\"lastProduction\":0,\"meetings\":{},\"lastOutput\":{\"person\":\"w5_3-social-66\",\"type\":\"smith service\",\"amount\":2,\"day\":0.4444444444444442}}",
+          "rect": {
+            "x": 180,
+            "y": 260,
+            "width": 380,
+            "height": 630,
+            "top": 260,
+            "right": 560,
+            "bottom": 890,
+            "left": 180
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 1037,
+          "clientHeight": 630,
+          "scrollTop": 407
+        }
+      ],
+      "strip": [
+        {
+          "text": "Energy 73 / 100Chopping and deliveryStopRestJournal · JYour lean-toNeeds logs0/4 logs delivered · 120m work leftBring logs from your camp or stores. Cut an unclaimed tree if you need more.Resume building",
+          "rect": {
+            "x": 25,
+            "y": 674.8125,
+            "width": 442,
+            "height": 203.1875,
+            "top": 674.8125,
+            "right": 467,
+            "bottom": 878,
+            "left": 25
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 201,
+          "clientHeight": 201,
+          "scrollTop": 0
+        }
+      ],
+      "notices": [
+        {
+          "text": "Chat with the nearby neighbour to meet someone new.Chat with nearby neighbour",
+          "rect": {
+            "x": 505,
+            "y": 104,
+            "width": 430,
+            "height": 60,
+            "top": 104,
+            "right": 935,
+            "bottom": 164,
+            "left": 505
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 60,
+          "clientHeight": 60,
+          "scrollTop": 0
+        }
+      ],
+      "person": [],
+      "camera": {
+        "x": 1966.6652504165102,
+        "y": 599.7664856281799,
+        "z": 1082.573371745034
+      }
+    },
+    {
+      "code": "await page.locator('.popper a').filter({hasText:'(debug)'}).click();await page.waitForTimeout(500);const before=await page.locator('.popper-content').evaluate(e=>({height:e.scrollHeight,viewport:innerHeight,top:e.scrollTop}));await page.locator('.popper-content').hover();await page.mouse.wheel(0,1400);await page.waitForTimeout(400);await frame('06-tall-popup-scrolled-phone');await page.setViewportSize({width:1440,height:900});await page.waitForTimeout(2500);await page.locator('.popper-content').hover();await page.mouse.wheel(0,1400);await page.waitForTimeout(400);await frame('07-tall-popup-scrolled-desktop');return {before,after:await page.locator('.popper-content').evaluate(e=>({height:e.scrollHeight,clientHeight:e.clientHeight,viewport:innerHeight,top:e.scrollTop}))};",
+      "result": {
+        "before": {
+          "height": 1037,
+          "viewport": 844,
+          "top": 163
+        },
+        "after": {
+          "height": 1037,
+          "clientHeight": 630,
+          "viewport": 900,
+          "top": 407
+        }
+      }
+    },
+    {
+      "code": "await page.getByRole('button',{name:'Close menu',exact:true}).click();await page.setViewportSize({width:390,height:844});await page.evaluate(()=>{const s=window.tinyking;s.ui.actions.select_entity('w5_3-social-74',false);});return await page.evaluate(()=>{const s=window.tinyking,p=s.ui.playerId,n='w5_3-social-74';return {day:s.days,npc:{task:s.ecs.planner[n].task,world:s.ecs.planner[n].world,person:s.ecs.personable[n],inside:s.ecs.interior?.[n],bond:s.ecs.relationships[n].known[p]},jobs:s.ecs.manager[p].jobs,inv:s.ecs.holder[p]};});",
+      "result": {
+        "day": 0.4548611111111108,
+        "npc": {
+          "task": [
+            "walk_to",
+            "container_with_space"
+          ],
+          "world": {
+            "no_place_for": {
+              "container_with_space": null
+            },
+            "jobs": [],
+            "places": {
+              "householdFood": "w5_3-store-22",
+              "container_with_space": "w5_3-store-12"
+            },
+            "feeling": {},
+            "holding": {
+              "grain": true
+            },
+            "days": 0.41666666666666663,
+            "actorId": "w5_3-social-74",
+            "stationaryPlayer": false,
+            "child": false,
+            "gardenHelp": null,
+            "friendOffer": null,
+            "tradeReady": true,
+            "target": "w5_3-store-12",
+            "blockedWalkEdges": {},
+            "failedWalkTargets": {},
+            "walkRevision": "25:terrain5_3-3908:2113:594.5767664977294:18:16:11.700000000000001|terrain5_3-3911:2203:808.384387633061:18:16:11.700000000000001|terrain5_3-3916:2293:652.499814951862:18:16:11.700000000000001|terrain5_3-3925:1800:623.5382907247957:39:34:12|terrain5_3-3935:2743:1294.999629903724:18:16:11.700000000000001|terrain5_3-3940:2563:1581.8457268119894:18:16:11.700000000000001|terrain5_3-3946:3103:1270.0765814495915:18:16:11.700000000000001|terrain5_3-3949:2653:1068.1920087683925:18:16:11.700000000000001|terrain5_3-3954:2833:1691.7302994931883:18:16:11.700000000000001|terrain5_3-3957:2473:1068.1920087683925:18:16:11.700000000000001|terrain5_3-3961:2383:1477.9226783578567:18:16:11.700000000000001|terrain5_3-3982:2790:1091.1920087683925:39:34:12",
+            "route": [
+              {
+                "id": "terrain5_3-962",
+                "exit": 3,
+                "entrance": 0
+              },
+              {
+                "id": "terrain5_3-921",
+                "exit": 3,
+                "entrance": 0
+              },
+              {
+                "id": "terrain5_3-879",
+                "exit": 3,
+                "entrance": 0
+              },
+              {
+                "id": "terrain5_3-836",
+                "exit": 4,
+                "entrance": 0
+              },
+              {
+                "id": "terrain5_3-835",
+                "exit": 3,
+                "entrance": 1
+              },
+              {
+                "id": "terrain5_3-791",
+                "exit": 4,
+                "entrance": 0
+              },
+              {
+                "id": "terrain5_3-790",
+                "exit": 4,
+                "entrance": 1
+              },
+              {
+                "id": "terrain5_3-789",
+                "exit": 5,
+                "entrance": 1
+              },
+              {
+                "id": "terrain5_3-832",
+                "entrance": 2
+              }
+            ],
+            "routeLandUse": 25,
+            "routeFences": "terrain5_3-3908:2113:594.5767664977294:18:16:11.700000000000001|terrain5_3-3911:2203:808.384387633061:18:16:11.700000000000001|terrain5_3-3916:2293:652.499814951862:18:16:11.700000000000001|terrain5_3-3925:1800:623.5382907247957:39:34:12|terrain5_3-3935:2743:1294.999629903724:18:16:11.700000000000001|terrain5_3-3940:2563:1581.8457268119894:18:16:11.700000000000001|terrain5_3-3946:3103:1270.0765814495915:18:16:11.700000000000001|terrain5_3-3949:2653:1068.1920087683925:18:16:11.700000000000001|terrain5_3-3954:2833:1691.7302994931883:18:16:11.700000000000001|terrain5_3-3957:2473:1068.1920087683925:18:16:11.700000000000001|terrain5_3-3961:2383:1477.9226783578567:18:16:11.700000000000001|terrain5_3-3982:2790:1091.1920087683925:39:34:12",
+            "fenceSegment": "terrain5_3-962:2385:1169.1342951089919",
+            "fenceWaypoints": [
+              {
+                "x": 2385,
+                "y": 1169.1342951089919
+              }
+            ],
+            "capturedBy": null
+          },
+          "person": {
+            "age": 58,
+            "lifeYears": 7.25,
+            "born": -203,
+            "size": 20,
+            "male": true,
+            "body": 5127984,
+            "hair": 4,
+            "hunger": 0.041666666666666664,
+            "tiredness": 0.041666666666666664,
+            "id": "w5_3-social-74"
+          },
+          "bond": {
+            "ring": "public",
+            "goodwill": 0,
+            "base": 0
+          }
+        },
+        "jobs": [
+          {
+            "id": "task-3",
+            "job": {
+              "key": "cut_tree_down"
+            },
+            "targetId": "terrain5_3-2434",
+            "progress": 0
+          }
+        ],
+        "inv": {
+          "held": [],
+          "capacity": 2,
+          "id": "terrain5_3-person-4145"
+        }
+      }
+    },
+    {
+      "code": "await page.evaluate(()=>window.tinyking.ui.actions.set_speed('normal'));await page.waitForFunction(()=>{const s=window.tinyking;return Object.keys(s.ecs.good).some(id=>s.ecs.good[id].type=='wood'&&s.ecs.haulable[id]&&s.ecs.controllable[id]?.controllerId==s.ui.playerId);},null,{timeout:180000});await page.evaluate(()=>window.tinyking.ui.actions.set_speed('paused'));return await page.evaluate(()=>{const s=window.tinyking;return {day:s.days,jobs:s.ecs.manager[s.ui.playerId].jobs,searching:Object.keys(s.ecs.planner).filter(id=>s.ecs.planner[id].task?.[0]=='recover_meal'),neighbour:{task:s.ecs.planner['w5_3-social-74'].task,inside:s.ecs.interior?.['w5_3-social-74'],regard:s.ecs.relationships['w5_3-social-74'].known[s.ui.playerId]}};});",
+      "result": {
+        "day": 0.4861111111111107,
+        "jobs": [
+          {
+            "id": "task-3",
+            "job": {
+              "key": "cut_tree_down"
+            },
+            "targetId": "terrain5_3-2434",
+            "progress": 1,
+            "waiting": null,
+            "assignedId": "terrain5_3-person-4145",
+            "workTileId": "terrain5_3-837",
+            "workRemaining": 0,
+            "gathered": [
+              "terrain5_3-4223",
+              "terrain5_3-4224"
+            ],
+            "gatheredTotal": 2,
+            "gatheredDone": true,
+            "detail": "Carrying logs to camp"
+          }
+        ],
+        "searching": [],
+        "neighbour": {
+          "task": [
+            "walk_to",
+            "container_with_space"
+          ],
+          "regard": {
+            "ring": "public",
+            "goodwill": 0,
+            "base": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "const result=await helpers.chatVisit(page,'w5_3-social-74');return {day:result.day,bond:result.bond,lines:result.selected,transcript:result.transcript.map(l=>({text:l.text,pops:l.pops}))};",
+      "result": {
+        "day": 0.5347222222222217,
+        "bond": {
+          "ring": "public",
+          "goodwill": 1,
+          "base": 0
+        },
+        "lines": [
+          {
+            "id": "player.direct_answer.fallback_answer_wellbeing.base.01",
+            "family": "direct_answer",
+            "disabled": false,
+            "matches": 1,
+            "score": 0
+          }
+        ],
+        "transcript": [
+          {
+            "text": "Oh, it's you, William. Keeping well this spring?",
+            "pops": []
+          },
+          {
+            "text": "I'll manage. Thank you for asking.",
+            "pops": [
+              {
+                "kind": "topic",
+                "key": "season",
+                "score": 1,
+                "amount": 1,
+                "listenerId": "w5_3-social-74"
+              }
+            ]
+          },
+          {
+            "text": "a man with blond hair and Christina Myrarun founded Reedbrook beside an accessible route twelve years back, in the spring.",
+            "pops": []
+          },
+          {
+            "text": "I've said all I've breath for.",
+            "pops": []
+          }
+        ]
+      }
+    },
+    {
+      "code": "const s=await helpers.snapshot(page);const {disposition}=process.mainModule.require('../../src/game/people');const {name}=process.mainModule.require('../../src/game/name');return {outdoorUnfriendly:Object.keys(s.ecs.personable).filter(id=>id!=s.ui.playerId&&!s.ecs.interior?.[id]&&((s.ecs.relationships[id]?.known[s.ui.playerId]?.goodwill||0)<0||disposition(s,id,s.ui.playerId)=='hate')).map(id=>({id,name:name(s.ecs.nameable[id]),bond:s.ecs.relationships[id]?.known[s.ui.playerId],task:s.ecs.planner[id]?.task})).slice(0,10),needs:await page.evaluate(()=>({day:window.tinyking.days,searching:Object.keys(window.tinyking.ecs.planner).filter(id=>window.tinyking.ecs.planner[id].task?.[0]=='recover_meal')}))};",
+      "result": {
+        "outdoorUnfriendly": [
+          {
+            "id": "w5_3-social-57",
+            "name": "Edmund Friforrin"
+          },
+          {
+            "id": "w6_3-social-51",
+            "name": "Juliana Thuforrun"
+          },
+          {
+            "id": "w6_3-social-63",
+            "name": "Baldwin Thuho"
+          },
+          {
+            "id": "w5_3-social-70",
+            "name": "Sybil Bobarin",
+            "task": [
+              "socialise",
+              "w5_3-social-81"
+            ]
+          },
+          {
+            "id": "w5_3-social-73",
+            "name": "Richard Bobarin",
+            "task": [
+              "walk_to",
+              "w5_3-social-84"
+            ]
+          },
+          {
+            "id": "w6_3-social-54",
+            "name": "William Doobosi"
+          },
+          {
+            "id": "w5_3-social-80",
+            "name": "Andrew Seesi",
+            "task": [
+              "walk_to",
+              "w5_3-store-2"
+            ]
+          },
+          {
+            "id": "w5_3-social-88",
+            "name": "Humphrey Friforrin",
+            "task": [
+              "walk_to",
+              "container_with_space"
+            ]
+          },
+          {
+            "id": "w6_3-social-81",
+            "name": "Gunnilda Thuforrun",
+            "task": [
+              "walk_to",
+              "container_with_space"
+            ]
+          },
+          {
+            "id": "w5_3-social-93",
+            "name": "Mabel Thuson",
+            "task": [
+              "walk_to",
+              "socialDestination"
+            ]
+          }
+        ],
+        "needs": {
+          "day": 0.5347222222222217,
+          "searching": []
+        }
+      }
+    },
+    {
+      "code": "return await page.evaluate(()=>{const s=window.tinyking,known=new Set(s.ecs.playable[s.ui.playerId].known.map(k=>k.x+','+k.y));return ['w5_3-social-70','w5_3-social-73','w5_3-social-80','w5_3-social-88'].map(id=>({id,alive:!s.ecs.personable[id].dead,inside:s.ecs.interior?.[id],known:known.has(String(window.tinykingGeography.Hex().fromPoint(s.ecs.spatial[id]))),point:s.ecs.spatial[id]}));});",
+      "result": [
+        {
+          "id": "w5_3-social-70",
+          "alive": true,
+          "known": false,
+          "point": {
+            "id": "w5_3-social-70",
+            "x": 2581.764705882353,
+            "y": 1781.7506472496664
+          }
+        },
+        {
+          "id": "w5_3-social-73",
+          "alive": true,
+          "known": false,
+          "point": {
+            "id": "w5_3-social-73",
+            "x": 2610,
+            "y": 1438.9226783578567
+          }
+        },
+        {
+          "id": "w5_3-social-80",
+          "alive": true,
+          "known": true,
+          "point": {
+            "id": "w5_3-social-80",
+            "x": 2211.8615612366934,
+            "y": 1069.1727708819255
+          }
+        },
+        {
+          "id": "w5_3-social-88",
+          "alive": true,
+          "known": false,
+          "point": {
+            "id": "w5_3-social-88",
+            "x": 2564.562480812452,
+            "y": 1376.145553539081
+          }
+        }
+      ]
+    },
+    {
+      "frame": "08-outdoor-unfriendly-phone",
+      "day": 0.5347222222222217,
+      "player": "terrain5_3-person-4145",
+      "selected": "w5_3-social-80",
+      "view": {
+        "width": 390,
+        "height": 844
+      },
+      "popup": [
+        {
+          "text": "",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 45,
+            "top": 160,
+            "right": 380,
+            "bottom": 205,
+            "left": 10
+          },
+          "visibility": "hidden",
+          "display": "block",
+          "scrollHeight": 45,
+          "clientHeight": 45,
+          "scrollTop": 0
+        }
+      ],
+      "content": [
+        {
+          "text": "",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 45,
+            "top": 160,
+            "right": 380,
+            "bottom": 205,
+            "left": 10
+          },
+          "visibility": "hidden",
+          "display": "block",
+          "scrollHeight": 45,
+          "clientHeight": 45,
+          "scrollTop": 0
+        }
+      ],
+      "strip": [
+        {
+          "text": "Energy 66 / 100ReadyStopRestJournal · JYour lean-toNeeds logs0/4 logs delivered · 120m work leftBring logs from your camp or stores. Cut an unclaimed tree if you need more.Resume building",
+          "rect": {
+            "x": 10,
+            "y": 514.8125,
+            "width": 370,
+            "height": 203.1875,
+            "top": 514.8125,
+            "right": 380,
+            "bottom": 718,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 201,
+          "clientHeight": 201,
+          "scrollTop": 0
+        }
+      ],
+      "notices": [
+        {
+          "text": "Visit your uncle Hugh Seesi at Family cottage.Show Hugh Seesi’s door",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0
+        }
+      ],
+      "person": [
+        {
+          "text": "an unknown personIdentity and household not yet knownFarming household×They do not want to talk to you. A gift they like or an offered favour can improve goodwill, but their tastes and disposition will not change. Try another neighbour.Chat with nearby neighbourChatGive a giftOffer help · 0 requestsNo requests just now. Meet people nearby.Answer requests in Chat. A delivery starts when you agree. Other promises stay here as events unfold.They need to trust you before sharing gossipPatience: 6 / 6 slots freeTopic tastes · discover them in conversationTraits you know???Their storyTheir story is not yet known. Talk together to get to know them.You have not spoken together yet. Their feelings about you are unknown.People seen with him?Others not yet knownWhat you've heardNo news yet. Ask someone who knows them.Personal possessionsOpen family tree »0 names known · the rest show as ?",
+          "rect": {
+            "x": 0,
+            "y": 202,
+            "width": 390,
+            "height": 300.8125,
+            "top": 202,
+            "right": 390,
+            "bottom": 502.8125,
+            "left": 0
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 307,
+          "clientHeight": 299,
+          "scrollTop": 0
+        }
+      ],
+      "camera": {
+        "x": 2190.7707656886414,
+        "y": 632.2479142863922,
+        "z": 1583.2416118616827
+      }
+    },
+    {
+      "frame": "09-outdoor-unfriendly-desktop",
+      "day": 0.5347222222222217,
+      "player": "terrain5_3-person-4145",
+      "selected": "w5_3-social-80",
+      "view": {
+        "width": 1440,
+        "height": 900
+      },
+      "popup": [
+        {
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 51,
+            "height": 45,
+            "top": 0,
+            "right": 51,
+            "bottom": 45,
+            "left": 0
+          },
+          "visibility": "hidden",
+          "display": "block",
+          "scrollHeight": 55,
+          "clientHeight": 45,
+          "scrollTop": 0
+        }
+      ],
+      "content": [
+        {
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 51,
+            "height": 45,
+            "top": 0,
+            "right": 51,
+            "bottom": 45,
+            "left": 0
+          },
+          "visibility": "hidden",
+          "display": "block",
+          "scrollHeight": 45,
+          "clientHeight": 45,
+          "scrollTop": 0
+        }
+      ],
+      "strip": [
+        {
+          "text": "Energy 66 / 100ReadyStopRestJournal · JYour lean-toNeeds logs0/4 logs delivered · 120m work leftBring logs from your camp or stores. Cut an unclaimed tree if you need more.Resume building",
+          "rect": {
+            "x": 25,
+            "y": 674.8125,
+            "width": 442,
+            "height": 203.1875,
+            "top": 674.8125,
+            "right": 467,
+            "bottom": 878,
+            "left": 25
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 201,
+          "clientHeight": 201,
+          "scrollTop": 0
+        }
+      ],
+      "notices": [
+        {
+          "text": "Visit your uncle Hugh Seesi at Family cottage.Show Hugh Seesi’s door",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0
+        }
+      ],
+      "person": [
+        {
+          "text": "an unknown personIdentity and household not yet knownFarming household×They do not want to talk to you. A gift they like or an offered favour can improve goodwill, but their tastes and disposition will not change. Try another neighbour.Chat with nearby neighbourChatGive a giftOffer help · 0 requestsNo requests just now. Meet people nearby.Answer requests in Chat. A delivery starts when you agree. Other promises stay here as events unfold.They need to trust you before sharing gossipPatience: 6 / 6 slots freeTopic tastes · discover them in conversationTraits you know???Their storyTheir story is not yet known. Talk together to get to know them.You have not spoken together yet. Their feelings about you are unknown.People seen with him?Others not yet knownWhat you've heardNo news yet. Ask someone who knows them.Personal possessionsOpen family tree »0 names known · the rest show as ?",
+          "rect": {
+            "x": 392,
+            "y": 23,
+            "width": 366,
+            "height": 639.8125,
+            "top": 23,
+            "right": 758,
+            "bottom": 662.8125,
+            "left": 392
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 638,
+          "clientHeight": 638,
+          "scrollTop": 0
+        }
+      ],
+      "camera": {
+        "x": 1943.6423563023718,
+        "y": 608.4916743766796,
+        "z": 1297.2354028418472
+      }
+    },
+    {
+      "code": "await page.evaluate(()=>{const s=window.tinyking;s.ui.actions.select_entity('w5_3-social-80',false);s.renderer.focusOn(s.ecs.spatial['w5_3-social-80'],650);});await page.getByRole('button',{name:'Chat',exact:true}).click();await page.waitForTimeout(2500);await frame('08-outdoor-unfriendly-phone');await page.setViewportSize({width:1440,height:900});await page.waitForTimeout(2500);await frame('09-outdoor-unfriendly-desktop');return await page.evaluate(()=>{const s=window.tinyking,id='w5_3-social-80';return {day:s.days,inside:s.ecs.interior?.[id]||null,task:s.ecs.planner[id].task,result:s.ui.talkResult,jobs:s.ecs.manager[s.ui.playerId].jobs};});",
+      "result": {
+        "day": 0.5347222222222217,
+        "inside": null,
+        "task": [
+          "walk_to",
+          "w5_3-store-2"
+        ],
+        "result": {
+          "personId": "w5_3-social-80",
+          "message": "They do not want to talk to you. A gift they like or an offered favour can improve goodwill, but their tastes and disposition will not change. Try another neighbour.",
+          "availability": true,
+          "recovery": null
+        },
+        "jobs": []
+      }
+    },
+    {
+      "code": "await page.evaluate(()=>{const s=window.tinyking;s.ui.actions.change_visibility({selected_person:null});s.ui.actions.choose_job(s.ui.playerId,{key:'rest'},s.ui.playerId);s.ui.actions.set_speed('normal');});await page.waitForFunction(()=>{const s=window.tinyking,known=new Set(s.ecs.playable[s.ui.playerId].known.map(k=>k.x+','+k.y));const id=Object.keys(s.ecs.planner).find(id=>id!=s.ui.playerId&&!s.ecs.personable[id]?.dead&&s.ecs.planner[id].task?.[0]=='recover_meal'&&known.has(String(window.tinykingGeography.Hex().fromPoint(s.ecs.spatial[id]))));if(!id)return false;window.observedHungry=id;s.ui.actions.set_speed('paused');return true;},null,{timeout:180000});return await page.evaluate(()=>{const s=window.tinyking,id=window.observedHungry;return {id,day:s.days,task:s.ecs.planner[id].task,hungry:s.ecs.planner[id].world.feeling.hungry,hunger:s.ecs.personable[id].hunger,inside:s.ecs.interior?.[id]||null};});",
+      "result": {
+        "id": "terrain5_3-person-4147",
+        "day": 0.7138888888888877,
+        "task": [
+          "recover_meal"
+        ],
+        "hungry": true,
+        "hunger": 0.9232271534211994,
+        "inside": null
+      }
+    },
+    {
+      "code": "await page.setViewportSize({width:390,height:844});await page.evaluate(()=>{const s=window.tinyking,id=window.observedHungry;s.ui.actions.select_entity(id,false);s.renderer.focusOn(s.ecs.spatial[id],650);});await page.getByRole('button',{name:'Give a gift',exact:true}).click();return await page.locator('.talk-chooser').innerText();",
+      "result": "Choose a gift\n×\n\nOne item from your stores. You carry it to them.\n\nWood\nIn your hands\n1 available\nWood\nOn the ground · grassland south of camp · 10 hexes\n1 available"
+    },
+    {
+      "frame": "10-meal-search-gift-phone",
+      "day": 0.7138888888888877,
+      "player": "terrain5_3-person-4145",
+      "selected": "terrain5_3-person-4147",
+      "view": {
+        "width": 390,
+        "height": 844
+      },
+      "popup": [
+        {
+          "text": "",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 45,
+            "top": 160,
+            "right": 380,
+            "bottom": 205,
+            "left": 10
+          },
+          "visibility": "hidden",
+          "display": "block",
+          "scrollHeight": 45,
+          "clientHeight": 45,
+          "scrollTop": 0
+        }
+      ],
+      "content": [
+        {
+          "text": "",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 45,
+            "top": 160,
+            "right": 380,
+            "bottom": 205,
+            "left": 10
+          },
+          "visibility": "hidden",
+          "display": "block",
+          "scrollHeight": 45,
+          "clientHeight": 45,
+          "scrollTop": 0
+        }
+      ],
+      "strip": [
+        {
+          "text": "Energy 84 / 100SleepingStopRestJournal · JYour lean-toNeeds logs0/4 logs delivered · 120m work leftBring logs from your camp or stores. Cut an unclaimed tree if you need more.Resume building",
+          "rect": {
+            "x": 10,
+            "y": 514.8125,
+            "width": 370,
+            "height": 203.1875,
+            "top": 514.8125,
+            "right": 380,
+            "bottom": 718,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 201,
+          "clientHeight": 201,
+          "scrollTop": 0
+        }
+      ],
+      "notices": [
+        {
+          "text": "Chat with the nearby neighbour to meet someone new.Chat with nearby neighbour",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0
+        }
+      ],
+      "person": [
+        {
+          "text": "an unknown personIdentity and household not yet knownFarming household×They are looking for a meal. Offer the gift after they finish.Chat with nearby neighbourChatGive a giftOffer help · 0 requestsNo requests just now. Meet people nearby.Answer requests in Chat. A delivery starts when you agree. Other promises stay here as events unfold.They need to trust you before sharing gossipPatience: 2 / 6 slots freeTopic tastes · discover them in conversationTraits you know??Their storyTheir story is not yet known. Talk together to get to know them.You have not spoken together yet. Their feelings about you are unknown.People seen with him?Others not yet knownWhat you've heardNo news yet. Ask someone who knows them.Personal possessionsOpen family tree »0 names known · the rest show as ?",
+          "rect": {
+            "x": 0,
+            "y": 202,
+            "width": 390,
+            "height": 300.8125,
+            "top": 202,
+            "right": 390,
+            "bottom": 502.8125,
+            "left": 0
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 299,
+          "clientHeight": 299,
+          "scrollTop": 0
+        }
+      ],
+      "camera": {
+        "x": 2092.4264562587214,
+        "y": 608.8912154860977,
+        "z": 1030.9471206999322
+      }
+    },
+    {
+      "frame": "11-meal-search-gift-desktop",
+      "day": 0.7138888888888877,
+      "player": "terrain5_3-person-4145",
+      "selected": "terrain5_3-person-4147",
+      "view": {
+        "width": 1440,
+        "height": 900
+      },
+      "popup": [
+        {
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 51,
+            "height": 45,
+            "top": 0,
+            "right": 51,
+            "bottom": 45,
+            "left": 0
+          },
+          "visibility": "hidden",
+          "display": "block",
+          "scrollHeight": 55,
+          "clientHeight": 45,
+          "scrollTop": 0
+        }
+      ],
+      "content": [
+        {
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 51,
+            "height": 45,
+            "top": 0,
+            "right": 51,
+            "bottom": 45,
+            "left": 0
+          },
+          "visibility": "hidden",
+          "display": "block",
+          "scrollHeight": 45,
+          "clientHeight": 45,
+          "scrollTop": 0
+        }
+      ],
+      "strip": [
+        {
+          "text": "Energy 84 / 100SleepingStopRestJournal · JYour lean-toNeeds logs0/4 logs delivered · 120m work leftBring logs from your camp or stores. Cut an unclaimed tree if you need more.Resume building",
+          "rect": {
+            "x": 25,
+            "y": 674.8125,
+            "width": 442,
+            "height": 203.1875,
+            "top": 674.8125,
+            "right": 467,
+            "bottom": 878,
+            "left": 25
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 201,
+          "clientHeight": 201,
+          "scrollTop": 0
+        }
+      ],
+      "notices": [
+        {
+          "text": "Chat with the nearby neighbour to meet someone new.Chat with nearby neighbour",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0
+        }
+      ],
+      "person": [
+        {
+          "text": "an unknown personIdentity and household not yet knownFarming household×They are looking for a meal. Offer the gift after they finish.Chat with nearby neighbourChatGive a giftOffer help · 0 requestsNo requests just now. Meet people nearby.Answer requests in Chat. A delivery starts when you agree. Other promises stay here as events unfold.They need to trust you before sharing gossipPatience: 2 / 6 slots freeTopic tastes · discover them in conversationTraits you know??Their storyTheir story is not yet known. Talk together to get to know them.You have not spoken together yet. Their feelings about you are unknown.People seen with him?Others not yet knownWhat you've heardNo news yet. Ask someone who knows them.Personal possessionsOpen family tree »0 names known · the rest show as ?",
+          "rect": {
+            "x": 392,
+            "y": 23,
+            "width": 366,
+            "height": 639.8125,
+            "top": 23,
+            "right": 758,
+            "bottom": 662.8125,
+            "left": 392
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 638,
+          "clientHeight": 638,
+          "scrollTop": 0
+        }
+      ],
+      "camera": {
+        "x": 1840.396408913956,
+        "y": 575.4568759039153,
+        "z": 724.4036806502163
+      }
+    },
+    {
+      "code": "const before=await page.evaluate(()=>{const s=window.tinyking,id=window.observedHungry;return {day:s.days,id,task:s.ecs.planner[id].task,hunger:s.ecs.personable[id].hunger,hungry:s.ecs.planner[id].world.feeling.hungry,position:s.ecs.spatial[s.ui.playerId],jobs:JSON.parse(JSON.stringify(s.ecs.manager[s.ui.playerId].jobs))};});await page.locator('.talk-chooser > button').first().click();await page.waitForTimeout(2200);await frame('10-meal-search-gift-phone');await page.setViewportSize({width:1440,height:900});await page.waitForTimeout(2500);await frame('11-meal-search-gift-desktop');return {before,after:await page.evaluate(()=>{const s=window.tinyking,id=window.observedHungry;return {day:s.days,id,task:s.ecs.planner[id].task,result:s.ui.talkResult,position:s.ecs.spatial[s.ui.playerId],jobs:s.ecs.manager[s.ui.playerId].jobs};})};",
+      "result": {
+        "before": {
+          "day": 0.7138888888888877,
+          "id": "terrain5_3-person-4147",
+          "task": [
+            "recover_meal"
+          ],
+          "hunger": 0.9232271534211994,
+          "hungry": true,
+          "position": {
+            "x": 1972.092596230125,
+            "y": 213.04146638605732,
+            "id": "terrain5_3-person-4145"
+          },
+          "jobs": [
+            {
+              "id": "task-6",
+              "job": {
+                "key": "rest"
+              },
+              "targetId": "terrain5_3-person-4145",
+              "progress": 0,
+              "waiting": null,
+              "assignedId": "terrain5_3-person-4145"
+            }
+          ]
+        },
+        "after": {
+          "day": 0.7138888888888877,
+          "id": "terrain5_3-person-4147",
+          "task": [
+            "recover_meal"
+          ],
+          "result": {
+            "personId": "terrain5_3-person-4147",
+            "message": "They are looking for a meal. Offer the gift after they finish."
+          },
+          "position": {
+            "x": 1972.092596230125,
+            "y": 213.04146638605732,
+            "id": "terrain5_3-person-4145"
+          },
+          "jobs": [
+            {
+              "id": "task-6",
+              "job": {
+                "key": "rest"
+              },
+              "targetId": "terrain5_3-person-4145",
+              "progress": 0,
+              "waiting": null,
+              "assignedId": "terrain5_3-person-4145"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "frame": "12-door-later-phone",
+      "day": 0.7138888888888877,
+      "player": "terrain5_3-person-4145",
+      "selected": "w5_3-home-6",
+      "view": {
+        "width": 390,
+        "height": 844
+      },
+      "popup": [
+        {
+          "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesBuilt Spring, year 1 · Original buildingResidents, productive work and food reserves: 0 seasons towards the next addition.Next addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.Rooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 14Controlled by: an unknown person(debug)",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 236.3125,
+            "top": 160,
+            "right": 380,
+            "bottom": 396.3125,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 236,
+          "clientHeight": 236,
+          "scrollTop": 0
+        }
+      ],
+      "content": [
+        {
+          "text": "Family cottageReedbrook · 3 homes · 19 plots and access tilesBuilt Spring, year 1 · Original buildingResidents, productive work and food reserves: 0 seasons towards the next addition.Next addition needs 4 consecutive seasons of support, 6 stored timber and clear space behind the building.Rooms: a rough floor space for up to 8 adultsa storage container for up to 180 items. Contents: grain: 9, wood: 14Controlled by: an unknown person(debug)",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 236.3125,
+            "top": 160,
+            "right": 380,
+            "bottom": 396.3125,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 399,
+          "clientHeight": 236,
+          "scrollTop": 0
+        }
+      ],
+      "strip": [
+        {
+          "text": "Energy 84 / 100SleepingStopRestJournal · JYour lean-toNeeds logs0/4 logs delivered · 120m work leftBring logs from your camp or stores. Cut an unclaimed tree if you need more.Resume building",
+          "rect": {
+            "x": 10,
+            "y": 514.8125,
+            "width": 370,
+            "height": 203.1875,
+            "top": 514.8125,
+            "right": 380,
+            "bottom": 718,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 201,
+          "clientHeight": 201,
+          "scrollTop": 0
+        }
+      ],
+      "notices": [
+        {
+          "text": "Chat with the nearby neighbour to meet someone new.Chat with nearby neighbour",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0
+        }
+      ],
+      "person": [],
+      "camera": {
+        "x": 2070,
+        "y": 610.0186650941841,
+        "z": 1097.7858327507115
+      }
+    },
+    {
+      "frame": "13-door-with-notices-phone",
+      "day": 0.7138888888888877,
+      "player": "terrain5_3-person-4145",
+      "selected": null,
+      "view": {
+        "width": 390,
+        "height": 844
+      },
+      "popup": [
+        {
+          "text": "",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 45,
+            "top": 160,
+            "right": 380,
+            "bottom": 205,
+            "left": 10
+          },
+          "visibility": "hidden",
+          "display": "block",
+          "scrollHeight": 45,
+          "clientHeight": 45,
+          "scrollTop": 0
+        }
+      ],
+      "content": [
+        {
+          "text": "",
+          "rect": {
+            "x": 10,
+            "y": 160,
+            "width": 370,
+            "height": 45,
+            "top": 160,
+            "right": 380,
+            "bottom": 205,
+            "left": 10
+          },
+          "visibility": "hidden",
+          "display": "block",
+          "scrollHeight": 45,
+          "clientHeight": 45,
+          "scrollTop": 0
+        }
+      ],
+      "strip": [
+        {
+          "text": "Energy 84 / 100SleepingStopRestJournal · JYour lean-toNeeds logs0/4 logs delivered · 120m work leftBring logs from your camp or stores. Cut an unclaimed tree if you need more.Resume building",
+          "rect": {
+            "x": 10,
+            "y": 514.8125,
+            "width": 370,
+            "height": 203.1875,
+            "top": 514.8125,
+            "right": 380,
+            "bottom": 718,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 201,
+          "clientHeight": 201,
+          "scrollTop": 0
+        }
+      ],
+      "notices": [
+        {
+          "text": "Chat with the nearby neighbour to meet someone new.Chat with nearby neighbour",
+          "rect": {
+            "x": 10,
+            "y": 155,
+            "width": 368,
+            "height": 80.78125,
+            "top": 155,
+            "right": 378,
+            "bottom": 235.78125,
+            "left": 10
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 81,
+          "clientHeight": 81,
+          "scrollTop": 0
+        }
+      ],
+      "person": [],
+      "camera": {
+        "x": 2070,
+        "y": 612.0241152097705,
+        "z": 1147.191666364569
+      }
+    },
+    {
+      "frame": "14-door-with-notices-desktop",
+      "day": 0.7138888888888877,
+      "player": "terrain5_3-person-4145",
+      "selected": null,
+      "view": {
+        "width": 1440,
+        "height": 900
+      },
+      "popup": [
+        {
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 51,
+            "height": 45,
+            "top": 0,
+            "right": 51,
+            "bottom": 45,
+            "left": 0
+          },
+          "visibility": "hidden",
+          "display": "block",
+          "scrollHeight": 55,
+          "clientHeight": 45,
+          "scrollTop": 0
+        }
+      ],
+      "content": [
+        {
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 51,
+            "height": 45,
+            "top": 0,
+            "right": 51,
+            "bottom": 45,
+            "left": 0
+          },
+          "visibility": "hidden",
+          "display": "block",
+          "scrollHeight": 45,
+          "clientHeight": 45,
+          "scrollTop": 0
+        }
+      ],
+      "strip": [
+        {
+          "text": "Energy 84 / 100SleepingStopRestJournal · JYour lean-toNeeds logs0/4 logs delivered · 120m work leftBring logs from your camp or stores. Cut an unclaimed tree if you need more.Resume building",
+          "rect": {
+            "x": 25,
+            "y": 674.8125,
+            "width": 442,
+            "height": 203.1875,
+            "top": 674.8125,
+            "right": 467,
+            "bottom": 878,
+            "left": 25
+          },
+          "visibility": "visible",
+          "display": "block",
+          "scrollHeight": 201,
+          "clientHeight": 201,
+          "scrollTop": 0
+        }
+      ],
+      "notices": [
+        {
+          "text": "Chat with the nearby neighbour to meet someone new.Chat with nearby neighbour",
+          "rect": {
+            "x": 505,
+            "y": 104,
+            "width": 430,
+            "height": 60,
+            "top": 104,
+            "right": 935,
+            "bottom": 164,
+            "left": 505
+          },
+          "visibility": "visible",
+          "display": "flex",
+          "scrollHeight": 60,
+          "clientHeight": 60,
+          "scrollTop": 0
+        }
+      ],
+      "person": [],
+      "camera": {
+        "x": 2070,
+        "y": 611.3436888831346,
+        "z": 1135.282570321414
+      }
+    },
+    {
+      "code": "await page.setViewportSize({width:390,height:844});await page.evaluate(()=>window.tinyking.ui.actions.change_visibility({selected_person:null}));await page.getByRole('button',{name:'Journal · J',exact:true}).click();await page.getByRole('button',{name:'Show Hugh Seesi’s door',exact:true}).click();await page.waitForTimeout(3000);await frame('12-door-later-phone');await page.getByRole('button',{name:'Close menu',exact:true}).click();await page.waitForTimeout(2500);await frame('13-door-with-notices-phone');await page.setViewportSize({width:1440,height:900});await page.waitForTimeout(2500);await frame('14-door-with-notices-desktop');return await page.evaluate(()=>({day:window.tinyking.days,knownFamily:window.tinyking.knowledge[window.tinyking.ui.playerId].familyWhereabouts}));",
+      "result": {
+        "day": 0.7138888888888877,
+        "knownFamily": {
+          "w5_3-social-66": {
+            "villageId": "w5_3-village-1",
+            "direction": "north-west",
+            "day": 0.4548611111111108,
+            "speakerId": "w5_3-social-74"
+          }
+        }
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,4 +1,4 @@
-import { chatReadyAt, chatReadyLabel } from "game/chat_availability";
+import { chatReadyAt, chatReadyLabel, describeActivity } from "game/chat_availability";
 import { giftChoices } from "game/gift_choices";
 import { displayName } from "game/knowledge";
 import { fenceHandoffClear } from "game/fences";
@@ -21,7 +21,7 @@ export function giftRecipientUnavailable(state, actor, target) {
   else if (["eat", "eat_food"].includes(key)) { activity = "eating"; after = "after their meal"; }
   else if (w.capturedBy && w.capturedBy != actor) { activity = "talking with someone else"; after = "after that conversation"; }
   else if (w.capturedBy != actor && key && !FREE_TASKS.includes(key)) {
-    activity = { chop_tree: "chopping wood", forage: "gathering food", trade_work: "working", work_shelter: "building", perform_subtask_in_slot: "working in the field", tend_garden: "tending the garden" }[key] || "busy with work";
+    activity = describeActivity(key);
     after = "after they finish";
   }
   if (!activity) return null;

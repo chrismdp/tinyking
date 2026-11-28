@@ -1,4 +1,5 @@
 import { familyLeads } from "game/family_leads";
+import { freeMapRect, focusHeight, familyMarkerHeight } from "render/map_framing";
 import { villageArea } from "game/settlement_details";
 import { label } from "render/labels";
 import { commonBoundary } from "render/customs_bounds";
@@ -112,7 +113,7 @@ export function createWorldView(renderer, state, { t, onSelect }) {
         familyLabels.set(key,marker);settlementOverlay.add(marker);
       }
       const same=leads.filter(l=>l.placeId==lead.placeId).findIndex(l=>l.personId==lead.personId);
-      marker.position.set(lead.point.x,ground.heightAt(lead.point.x,lead.point.y)+115+same*26,lead.point.y);
+      marker.position.set(lead.point.x,ground.heightAt(lead.point.x,lead.point.y)+familyMarkerHeight(same),lead.point.y);
       marker.visible=!introActive(state);
     }
     const villageId=state.ecs.village?.[state.ui.selected]?.villageId;
@@ -461,24 +462,17 @@ export function createWorldView(renderer, state, { t, onSelect }) {
     followTarget: () => revealAll ? null : state.ecs.spatial[state.ui.playerId],
     usableRect: () => {
       const width = canvas.clientWidth, height = canvas.clientHeight;
-      const rect = { left: 12, top: 65, right: width - 12, bottom: height - 85 };
-      let spaces=[rect];
+      const panels=[];
       // Split around visible UI and aim into the largest remaining map area.
       // Use notice children: their stack also contains empty, transparent space.
       if (typeof document != "undefined") {
         for (const el of document.querySelectorAll("#status-strip, #journal, .panel, .people-sheet, .popper, #day-notices > *, #camera-actions, #village-news")) {
           const panel=el.getBoundingClientRect();
           if(!panel.width || !panel.height || getComputedStyle(el).visibility=="hidden")continue;
-          const block={left:panel.left-16,top:panel.top-16,right:panel.right+16,bottom:panel.bottom+16};
-          spaces=spaces.flatMap(r=>{
-            if(block.right<=r.left || block.left>=r.right || block.bottom<=r.top || block.top>=r.bottom)return [r];
-            return [{...r,right:Math.min(r.right,block.left)},{...r,left:Math.max(r.left,block.right)},
-              {...r,bottom:Math.min(r.bottom,block.top)},{...r,top:Math.max(r.top,block.bottom)}]
-              .filter(r=>r.right>r.left && r.bottom>r.top);
-          });
+          panels.push(panel);
         }
       }
-      return spaces.sort((a,b)=>(b.right-b.left)*(b.bottom-b.top)-(a.right-a.left)*(a.bottom-a.top))[0] || rect;
+      return freeMapRect(width,height,panels);
     },
     maxDistance: () => revealAll ? Math.max(MAX_GAMEPLAY_DISTANCE, wholeMapDistance() * 1.5) : MAX_GAMEPLAY_DISTANCE,
     groundHeight: (x, z) => ground.heightAt(x, z),
@@ -543,7 +537,7 @@ export function createWorldView(renderer, state, { t, onSelect }) {
     get terrain() { return terrain; },
     // Observer control for reproducible village inspection and captures.
     focusOn(point, distance = 1000) {
-      rig.focusOn(point,distance);
+      rig.focusOn(point,distance,focusHeight(point,familyLeads(state)));
     },
     frame() {
       const now = performance.now();

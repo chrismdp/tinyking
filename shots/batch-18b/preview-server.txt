@@ -1,0 +1,539 @@
+
+> tinyking@1.0.0 start
+> webpack serve --config webpack.dev.js --progress --port 8198
+
+<s> [webpack.Progress] 1% [0] setup watch run
+<s> [webpack.Progress] 1% [0] setup watch run MultiCompiler
+<s> [webpack.Progress] 1% [0] setup watch run webpack-cli
+<s> [webpack.Progress] 1% [0] setup watch run ESLintWebpackPlugin_1
+<s> [webpack.Progress] 3% [save-worker] setup watch run
+<s> [webpack.Progress] 3% [save-worker] setup watch run MultiCompiler
+<s> [webpack.Progress] 3% [save-worker] setup watch run webpack-cli
+<s> [webpack.Progress] 3% [save-worker] setup watch run DevMiddleware
+<s> [webpack.Progress] 3% [save-worker] setup watch run
+<s> [webpack.Progress] 3% [save-worker] setup normal module factory
+<s> [webpack.Progress] 3% [save-worker] setup normal module factory
+<s> [webpack.Progress] 4% [save-worker] setup context module factory
+<s> [webpack.Progress] 4% [save-worker] setup context module factory
+<s> [webpack.Progress] 4% [save-worker] setup before compile
+<s> [webpack.Progress] 4% [save-worker] setup before compile
+<s> [webpack.Progress] 5% [save-worker] setup compile
+<s> [webpack.Progress] 5% [save-worker] setup compile ExternalsPlugin
+<s> [webpack.Progress] 5% [save-worker] setup compile
+<s> [webpack.Progress] 5% [save-worker] setup compilation
+<s> [webpack.Progress] 5% [save-worker] setup compilation ArrayPushCallbackChunkFormatPlugin
+<s> [webpack.Progress] 5% [save-worker] setup compilation StartupChunkDependenciesPlugin
+<s> [webpack.Progress] 5% [save-worker] setup compilation ImportScriptsChunkLoadingPlugin
+<s> [webpack.Progress] 5% [save-worker] setup compilation FetchCompileAsyncWasmPlugin
+<s> [webpack.Progress] 5% [save-worker] setup compilation HtmlModulesPlugin
+<s> [webpack.Progress] 5% [save-worker] setup compilation WorkerAndWorkletPlugin
+<s> [webpack.Progress] 5% [save-worker] setup compilation SplitChunksPlugin
+<s> [webpack.Progress] 5% [save-worker] setup compilation ResolverCachePlugin
+<s> [webpack.Progress] 5% [save-worker] setup compilation
+<s> [webpack.Progress] 6% [save-worker] setup compilation
+<s> [webpack.Progress] 6% [save-worker] setup compilation ProgressPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation ExternalsPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation ChunkPrefetchPreloadPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation ResourceHintPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation ModuleInfoHeaderPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation SourceMapDevToolPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation JavascriptModulesPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation JsonModulesPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation AssetModulesPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation AsyncWebAssemblyModulesPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation CssModulesPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation HtmlModulesPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation TypeScriptPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation EntryPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation RuntimePlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation InferAsyncModulesPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation DataUriPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation FileUriPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation CompatibilityPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation ESMModulesPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation AMDPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation RequireJsStuffPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation CommonJsPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation LoaderPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation LoaderPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation NodeStuffPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation APIPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation ExportsInfoApiPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation WebpackIsIncludedPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation ConstPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation UseStrictPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation RequireIncludePlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation RequireEnsurePlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation RequireContextPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation ImportPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation ImportMetaContextPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation SystemPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation ImportMetaPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation URLPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation DefaultStatsFactoryPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation DefaultStatsPresetPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation DefaultStatsPrinterPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation JavascriptMetaInfoPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation EnsureChunkConditionsPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation RemoveEmptyChunksPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation MergeDuplicateChunksPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation SideEffectsFlagPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation FlagDependencyExportsPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation ConstExportsPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation NamedModuleIdsPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation NamedChunkIdsPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation DefinePlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation TemplatedPathPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation RecordIdsPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation WarnCaseSensitiveModulesPlugin
+<s> [webpack.Progress] 6% [save-worker] setup compilation
+<s> [webpack.Progress] 6% [save-worker] building
+<s> [webpack.Progress] 6% [save-worker] building 0/1 entries 0/0 dependencies 0/0 modules
+<s> [webpack.Progress] 6% [0] setup watch run DevMiddleware
+<s> [webpack.Progress] 6% [0] setup watch run
+<s> [webpack.Progress] 7% [0] setup normal module factory
+<s> [webpack.Progress] 7% [0] setup normal module factory
+<s> [webpack.Progress] 7% [0] setup context module factory
+<s> [webpack.Progress] 7% [0] setup context module factory
+<s> [webpack.Progress] 8% [0] setup before compile
+<s> [webpack.Progress] 8% [0] setup before compile
+<s> [webpack.Progress] 8% [0] setup compile
+<s> [webpack.Progress] 8% [0] setup compile ExternalsPlugin
+<s> [webpack.Progress] 8% [0] setup compile
+<s> [webpack.Progress] 9% [0] setup compilation
+<s> [webpack.Progress] 9% [0] setup compilation HtmlWebpackPlugin
+<s> [webpack.Progress] 9% [0] setup compilation ArrayPushCallbackChunkFormatPlugin
+<s> [webpack.Progress] 9% [0] setup compilation JsonpChunkLoadingPlugin
+<s> [webpack.Progress] 9% [0] setup compilation StartupChunkDependenciesPlugin
+<s> [webpack.Progress] 9% [0] setup compilation ImportScriptsChunkLoadingPlugin
+<s> [webpack.Progress] 9% [0] setup compilation FetchCompileAsyncWasmPlugin
+<s> [webpack.Progress] 9% [0] setup compilation HtmlModulesPlugin
+<s> [webpack.Progress] 9% [0] setup compilation WorkerAndWorkletPlugin
+<s> [webpack.Progress] 9% [0] setup compilation SplitChunksPlugin
+<s> [webpack.Progress] 9% [0] setup compilation RuntimeChunkPlugin
+<s> [webpack.Progress] 9% [0] setup compilation ResolverCachePlugin
+<s> [webpack.Progress] 9% [0] setup compilation
+<s> [webpack.Progress] 9% [0] setup compilation
+<s> [webpack.Progress] 9% [0] setup compilation ProgressPlugin
+<s> [webpack.Progress] 9% [0] setup compilation ReactRootPlugin
+<s> [webpack.Progress] 9% [0] setup compilation GitRevisionWebpackPlugin
+<s> [webpack.Progress] 9% [0] setup compilation GitRevisionWebpackPlugin
+<s> [webpack.Progress] 9% [0] setup compilation GitRevisionWebpackPlugin
+<s> [webpack.Progress] 9% [0] setup compilation DefinePlugin
+<s> [webpack.Progress] 9% [0] setup compilation ExternalsPlugin
+<s> [webpack.Progress] 9% [0] setup compilation ChunkPrefetchPreloadPlugin
+<s> [webpack.Progress] 9% [0] setup compilation ResourceHintPlugin
+<s> [webpack.Progress] 9% [0] setup compilation ModuleInfoHeaderPlugin
+<s> [webpack.Progress] 9% [0] setup compilation SourceMapDevToolPlugin
+<s> [webpack.Progress] 9% [0] setup compilation JavascriptModulesPlugin
+<s> [webpack.Progress] 9% [0] setup compilation JsonModulesPlugin
+<s> [webpack.Progress] 9% [0] setup compilation AssetModulesPlugin
+<s> [webpack.Progress] 9% [0] setup compilation AsyncWebAssemblyModulesPlugin
+<s> [webpack.Progress] 9% [0] setup compilation CssModulesPlugin
+<s> [webpack.Progress] 9% [0] setup compilation HtmlModulesPlugin
+<s> [webpack.Progress] 9% [0] setup compilation TypeScriptPlugin
+<s> [webpack.Progress] 9% [0] setup compilation EntryPlugin
+<s> [webpack.Progress] 9% [0] setup compilation RuntimePlugin
+<s> [webpack.Progress] 9% [0] setup compilation InferAsyncModulesPlugin
+<s> [webpack.Progress] 9% [0] setup compilation DataUriPlugin
+<s> [webpack.Progress] 9% [0] setup compilation FileUriPlugin
+<s> [webpack.Progress] 9% [0] setup compilation CompatibilityPlugin
+<s> [webpack.Progress] 9% [0] setup compilation ESMModulesPlugin
+<s> [webpack.Progress] 9% [0] setup compilation AMDPlugin
+<s> [webpack.Progress] 9% [0] setup compilation RequireJsStuffPlugin
+<s> [webpack.Progress] 9% [0] setup compilation CommonJsPlugin
+<s> [webpack.Progress] 9% [0] setup compilation LoaderPlugin
+<s> [webpack.Progress] 9% [0] setup compilation LoaderPlugin
+<s> [webpack.Progress] 9% [0] setup compilation NodeStuffPlugin
+<s> [webpack.Progress] 9% [0] setup compilation APIPlugin
+<s> [webpack.Progress] 9% [0] setup compilation ExportsInfoApiPlugin
+<s> [webpack.Progress] 9% [0] setup compilation WebpackIsIncludedPlugin
+<s> [webpack.Progress] 9% [0] setup compilation ConstPlugin
+<s> [webpack.Progress] 9% [0] setup compilation UseStrictPlugin
+<s> [webpack.Progress] 9% [0] setup compilation RequireIncludePlugin
+<s> [webpack.Progress] 9% [0] setup compilation RequireEnsurePlugin
+<s> [webpack.Progress] 9% [0] setup compilation RequireContextPlugin
+<s> [webpack.Progress] 9% [0] setup compilation ImportPlugin
+<s> [webpack.Progress] 9% [0] setup compilation ImportMetaContextPlugin
+<s> [webpack.Progress] 9% [0] setup compilation SystemPlugin
+<s> [webpack.Progress] 9% [0] setup compilation ImportMetaPlugin
+<s> [webpack.Progress] 9% [0] setup compilation URLPlugin
+<s> [webpack.Progress] 9% [0] setup compilation DefaultStatsFactoryPlugin
+<s> [webpack.Progress] 9% [0] setup compilation DefaultStatsPresetPlugin
+<s> [webpack.Progress] 9% [0] setup compilation DefaultStatsPrinterPlugin
+<s> [webpack.Progress] 9% [0] setup compilation JavascriptMetaInfoPlugin
+<s> [webpack.Progress] 9% [0] setup compilation EnsureChunkConditionsPlugin
+<s> [webpack.Progress] 9% [0] setup compilation RemoveEmptyChunksPlugin
+<s> [webpack.Progress] 9% [0] setup compilation MergeDuplicateChunksPlugin
+<s> [webpack.Progress] 9% [0] setup compilation SideEffectsFlagPlugin
+<s> [webpack.Progress] 9% [0] setup compilation FlagDependencyExportsPlugin
+<s> [webpack.Progress] 9% [0] setup compilation ConstExportsPlugin
+<s> [webpack.Progress] 9% [0] setup compilation DeterministicModuleIdsPlugin
+<s> [webpack.Progress] 9% [0] setup compilation NamedChunkIdsPlugin
+<s> [webpack.Progress] 9% [0] setup compilation DefinePlugin
+<s> [webpack.Progress] 9% [0] setup compilation TemplatedPathPlugin
+<s> [webpack.Progress] 9% [0] setup compilation RecordIdsPlugin
+<s> [webpack.Progress] 9% [0] setup compilation WarnCaseSensitiveModulesPlugin
+<s> [webpack.Progress] 9% [0] setup compilation ESLintWebpackPlugin_1
+<s> [webpack.Progress] 9% [0] setup compilation
+<s> [webpack.Progress] 10% [0] building
+<s> [webpack.Progress] 10% [0] building 0/1 entries 0/0 dependencies 0/0 modules
+<i> [webpack-dev-server] Project is running at:
+<i> [webpack-dev-server] Loopback: http://localhost:8198/, http://[::1]:8198/
+<i> [webpack-dev-server] On Your Network (IPv4): http://31.97.115.128:8198/
+<i> [webpack-dev-server] On Your Network (IPv6): http://[fd7a:115c:a1e0::3b2a:8d0c]:8198/
+<i> [webpack-dev-server] Content not from webpack is served from '/home/cp/code/tk-batch18/dist' directory
+<i> [webpack-dev-server] 404s will fallback to '/index.html'
+<s> [webpack.Progress] 10% [0] building import loader ./node_modules/babel-loader/lib/index.js
+<s> [webpack.Progress] 10% [0] building 0/1 entries 1/1 dependencies 0/1 modules
+<s> [webpack.Progress] 10% [save-worker] building import loader ./node_modules/babel-loader/lib/index.js
+<s> [webpack.Progress] 10% [save-worker] building 0/1 entries 1/1 dependencies 0/1 modules
+<s> [webpack.Progress] 10% [0] building import loader ./node_modules/style-loader/dist/cjs.js
+<s> [webpack.Progress] 10% [0] building import loader ./node_modules/css-loader/dist/cjs.js
+<s> [webpack.Progress] 10% [0] building import loader ./node_modules/sass-loader/dist/cjs/index.js
+<s> [webpack.Progress] 10% [0] building 0/1 entries 11/68 dependencies 2/8 modules
+<s> [webpack.Progress] 10% [save-worker] building 0/1 entries 12/12 dependencies 2/9 modules
+<s> [webpack.Progress] 10% [0] building 0/1 entries 91/138 dependencies 4/64 modules
+<s> [webpack.Progress] 10% [0] building 0/1 entries 97/245 dependencies 7/67 modules
+<s> [webpack.Progress] 10% [save-worker] building 0/1 entries 13/18 dependencies 5/9 modules
+<s> [webpack.Progress] 10% [save-worker] building 0/1 entries 18/18 dependencies 5/13 modules
+<s> [webpack.Progress] 10% [0] building 0/1 entries 120/431 dependencies 8/77 modules
+<s> [webpack.Progress] 10% [0] building 0/1 entries 498/547 dependencies 21/182 modules
+<s> [webpack.Progress] 10% [save-worker] building 0/1 entries 22/22 dependencies 11/15 modules
+<s> [webpack.Progress] 37% [save-worker] building 1/1 entries 22/22 dependencies 15/15 modules
+<s> [webpack.Progress] 37% [save-worker] building
+<s> [webpack.Progress] 39% [save-worker] building finish
+<s> [webpack.Progress] 39% [save-worker] building finish HtmlModulesPlugin
+<s> [webpack.Progress] 39% [save-worker] building finish
+<s> [webpack.Progress] 40% [save-worker] sealing finish module graph
+<s> [webpack.Progress] 40% [save-worker] sealing finish module graph ResolverCachePlugin
+<s> [webpack.Progress] 40% [save-worker] sealing finish module graph InferAsyncModulesPlugin
+<s> [webpack.Progress] 40% [save-worker] sealing finish module graph FlagDependencyExportsPlugin
+<s> [webpack.Progress] 40% [save-worker] sealing finish module graph
+<s> [webpack.Progress] 40% [save-worker] sealing plugins
+<s> [webpack.Progress] 40% [save-worker] sealing plugins WarnCaseSensitiveModulesPlugin
+<s> [webpack.Progress] 40% [save-worker] sealing plugins
+<s> [webpack.Progress] 40% [save-worker] sealing dependencies optimization
+<s> [webpack.Progress] 40% [save-worker] sealing dependencies optimization SideEffectsFlagPlugin
+<s> [webpack.Progress] 40% [save-worker] sealing dependencies optimization
+<s> [webpack.Progress] 41% [save-worker] sealing after dependencies optimization
+<s> [webpack.Progress] 41% [save-worker] sealing after dependencies optimization
+<s> [webpack.Progress] 41% [save-worker] sealing chunk graph
+<s> [webpack.Progress] 41% [save-worker] sealing chunk graph
+<s> [webpack.Progress] 41% [save-worker] sealing after chunk graph
+<s> [webpack.Progress] 41% [save-worker] sealing after chunk graph JavascriptModulesPlugin
+<s> [webpack.Progress] 41% [save-worker] sealing after chunk graph HtmlModulesPlugin
+<s> [webpack.Progress] 41% [save-worker] sealing after chunk graph
+<s> [webpack.Progress] 42% [save-worker] sealing optimizing
+<s> [webpack.Progress] 42% [save-worker] sealing optimizing
+<s> [webpack.Progress] 42% [save-worker] sealing module optimization
+<s> [webpack.Progress] 42% [save-worker] sealing module optimization
+<s> [webpack.Progress] 42% [save-worker] sealing after module optimization
+<s> [webpack.Progress] 42% [save-worker] sealing after module optimization
+<s> [webpack.Progress] 43% [save-worker] sealing chunk optimization
+<s> [webpack.Progress] 43% [save-worker] sealing chunk optimization EnsureChunkConditionsPlugin
+<s> [webpack.Progress] 43% [save-worker] sealing chunk optimization RemoveEmptyChunksPlugin
+<s> [webpack.Progress] 43% [save-worker] sealing chunk optimization MergeDuplicateChunksPlugin
+<s> [webpack.Progress] 43% [save-worker] sealing chunk optimization SplitChunksPlugin
+<s> [webpack.Progress] 43% [save-worker] sealing chunk optimization RemoveEmptyChunksPlugin
+<s> [webpack.Progress] 43% [save-worker] sealing chunk optimization
+<s> [webpack.Progress] 43% [save-worker] sealing after chunk optimization
+<s> [webpack.Progress] 43% [save-worker] sealing after chunk optimization
+<s> [webpack.Progress] 43% [save-worker] sealing module and chunk tree optimization
+<s> [webpack.Progress] 43% [save-worker] sealing module and chunk tree optimization
+<s> [webpack.Progress] 43% [save-worker] sealing after module and chunk tree optimization
+<s> [webpack.Progress] 43% [save-worker] sealing after module and chunk tree optimization
+<s> [webpack.Progress] 44% [save-worker] sealing chunk modules optimization
+<s> [webpack.Progress] 44% [save-worker] sealing chunk modules optimization
+<s> [webpack.Progress] 44% [save-worker] sealing after chunk modules optimization
+<s> [webpack.Progress] 44% [save-worker] sealing after chunk modules optimization
+<s> [webpack.Progress] 44% [save-worker] sealing module reviving
+<s> [webpack.Progress] 44% [save-worker] sealing module reviving RecordIdsPlugin
+<s> [webpack.Progress] 44% [save-worker] sealing module reviving
+<s> [webpack.Progress] 45% [save-worker] sealing before module ids
+<s> [webpack.Progress] 45% [save-worker] sealing before module ids
+<s> [webpack.Progress] 45% [save-worker] sealing module ids
+<s> [webpack.Progress] 45% [save-worker] sealing module ids NamedModuleIdsPlugin
+<s> [webpack.Progress] 45% [save-worker] sealing module ids
+<s> [webpack.Progress] 45% [save-worker] sealing module id optimization
+<s> [webpack.Progress] 45% [save-worker] sealing module id optimization
+<s> [webpack.Progress] 46% [save-worker] sealing module id optimization
+<s> [webpack.Progress] 46% [save-worker] sealing module id optimization
+<s> [webpack.Progress] 46% [save-worker] sealing chunk reviving
+<s> [webpack.Progress] 46% [save-worker] sealing chunk reviving RecordIdsPlugin
+<s> [webpack.Progress] 46% [save-worker] sealing chunk reviving
+<s> [webpack.Progress] 46% [save-worker] sealing before chunk ids
+<s> [webpack.Progress] 46% [save-worker] sealing before chunk ids
+<s> [webpack.Progress] 47% [save-worker] sealing chunk ids
+<s> [webpack.Progress] 47% [save-worker] sealing chunk ids NamedChunkIdsPlugin
+<s> [webpack.Progress] 47% [save-worker] sealing chunk ids
+<s> [webpack.Progress] 47% [save-worker] sealing chunk id optimization
+<s> [webpack.Progress] 47% [save-worker] sealing chunk id optimization
+<s> [webpack.Progress] 47% [save-worker] sealing after chunk id optimization
+<s> [webpack.Progress] 47% [save-worker] sealing after chunk id optimization
+<s> [webpack.Progress] 48% [save-worker] sealing record modules
+<s> [webpack.Progress] 48% [save-worker] sealing record modules RecordIdsPlugin
+<s> [webpack.Progress] 48% [save-worker] sealing record modules
+<s> [webpack.Progress] 48% [save-worker] sealing record chunks
+<s> [webpack.Progress] 48% [save-worker] sealing record chunks RecordIdsPlugin
+<s> [webpack.Progress] 48% [save-worker] sealing record chunks
+<s> [webpack.Progress] 48% [save-worker] sealing module hashing
+<s> [webpack.Progress] 48% [save-worker] sealing module hashing
+<s> [webpack.Progress] 49% [save-worker] sealing code generation
+<s> [webpack.Progress] 49% [save-worker] sealing code generation
+<s> [webpack.Progress] 49% [save-worker] sealing runtime requirements
+<s> [webpack.Progress] 49% [save-worker] sealing runtime requirements
+<s> [webpack.Progress] 49% [save-worker] sealing hashing
+<s> [webpack.Progress] 49% [save-worker] sealing hashing
+<s> [webpack.Progress] 50% [save-worker] sealing after hashing
+<s> [webpack.Progress] 50% [save-worker] sealing after hashing
+<s> [webpack.Progress] 50% [save-worker] sealing record hash
+<s> [webpack.Progress] 50% [save-worker] sealing record hash
+<s> [webpack.Progress] 50% [save-worker] sealing module assets processing
+<s> [webpack.Progress] 50% [save-worker] sealing module assets processing
+<s> [webpack.Progress] 51% [save-worker] sealing chunk assets processing
+<s> [webpack.Progress] 51% [save-worker] sealing chunk assets processing
+<s> [webpack.Progress] 51% [save-worker] sealing asset processing
+<s> [webpack.Progress] 51% [save-worker] sealing asset processing SourceMapDevToolPlugin
+<s> [webpack.Progress] 51% [save-worker] sealing asset processing SourceMapDevToolPlugin
+<s> [webpack.Progress] 51% [save-worker] sealing asset processing SourceMapDevToolPlugin save-worker.js generate SourceMap
+<s> [webpack.Progress] 51% [save-worker] sealing asset processing SourceMapDevToolPlugin save-worker.js generated SourceMap
+<s> [webpack.Progress] 51% [save-worker] sealing asset processing SourceMapDevToolPlugin resolve sources
+<s> [webpack.Progress] 51% [save-worker] sealing asset processing SourceMapDevToolPlugin save-worker.js attach SourceMap
+<s> [webpack.Progress] 51% [save-worker] sealing asset processing SourceMapDevToolPlugin save-worker.js attached SourceMap
+<s> [webpack.Progress] 51% [save-worker] sealing asset processing SourceMapDevToolPlugin
+<s> [webpack.Progress] 51% [save-worker] sealing asset processing HtmlModulesPlugin
+<s> [webpack.Progress] 51% [save-worker] sealing asset processing
+<s> [webpack.Progress] 51% [save-worker] sealing after asset optimization
+<s> [webpack.Progress] 51% [save-worker] sealing after asset optimization
+<s> [webpack.Progress] 51% [save-worker] sealing recording
+<s> [webpack.Progress] 51% [save-worker] sealing recording
+<s> [webpack.Progress] 52% [save-worker] sealing after seal
+<s> [webpack.Progress] 52% [save-worker] sealing after seal HtmlModulesPlugin
+<s> [webpack.Progress] 52% [save-worker] sealing after seal
+<s> [webpack.Progress] 52% [save-worker] emitting emit
+<s> [webpack.Progress] 52% [save-worker] emitting emit
+<s> [webpack.Progress] 54% [save-worker] emitting after emit
+<s> [webpack.Progress] 54% [save-worker] emitting after emit JavascriptModulesPlugin
+<s> [webpack.Progress] 54% [save-worker] emitting after emit
+<s> [webpack.Progress] 54% [save-worker] done plugins
+<s> [webpack.Progress] 54% [save-worker] done plugins JavascriptModulesPlugin
+<s> [webpack.Progress] 54% [save-worker] done plugins MultiCompiler
+<s> [webpack.Progress] 54% [save-worker] done plugins
+<s> [webpack.Progress] 54% [save-worker]
+<s> [webpack.Progress] 54% [save-worker] cache store build dependencies
+<s> [webpack.Progress] 54% [save-worker] cache store build dependencies
+<s> [webpack.Progress] 54% [save-worker] cache begin idle
+<s> [webpack.Progress] 54% [save-worker] cache begin idle
+<s> [webpack.Progress] 55% [save-worker]
+<s> [webpack.Progress] 55% [0] building 0/1 entries 832/858 dependencies 46/213 modules
+<s> [webpack.Progress] 55% [0] building 0/1 entries 1022/1100 dependencies 88/220 modules
+<s> [webpack.Progress] 56% [0] building 0/1 entries 1300/1322 dependencies 191/246 modules
+<s> [webpack.Progress] 82% [0] building 1/1 entries 1673/1673 dependencies 384/384 modules
+<s> [webpack.Progress] 82% [0] building
+<s> [webpack.Progress] 84% [0] building finish
+<s> [webpack.Progress] 84% [0] building finish HtmlModulesPlugin
+<s> [webpack.Progress] 84% [0] building finish
+<s> [webpack.Progress] 85% [0] sealing finish module graph
+<s> [webpack.Progress] 85% [0] sealing finish module graph ResolverCachePlugin
+<s> [webpack.Progress] 85% [0] sealing finish module graph InferAsyncModulesPlugin
+<s> [webpack.Progress] 85% [0] sealing finish module graph FlagDependencyExportsPlugin
+<s> [webpack.Progress] 85% [0] sealing finish module graph ESLintWebpackPlugin_1
+<s> [webpack.Progress] 85% [0] sealing finish module graph
+<s> [webpack.Progress] 85% [0] sealing plugins
+<s> [webpack.Progress] 85% [0] sealing plugins WarnCaseSensitiveModulesPlugin
+<s> [webpack.Progress] 85% [0] sealing plugins
+<s> [webpack.Progress] 85% [0] sealing dependencies optimization
+<s> [webpack.Progress] 85% [0] sealing dependencies optimization SideEffectsFlagPlugin
+<s> [webpack.Progress] 85% [0] sealing dependencies optimization
+<s> [webpack.Progress] 85% [0] sealing after dependencies optimization
+<s> [webpack.Progress] 85% [0] sealing after dependencies optimization
+<s> [webpack.Progress] 86% [0] sealing chunk graph
+<s> [webpack.Progress] 86% [0] sealing chunk graph
+<s> [webpack.Progress] 86% [0] sealing after chunk graph
+<s> [webpack.Progress] 86% [0] sealing after chunk graph JavascriptModulesPlugin
+<s> [webpack.Progress] 86% [0] sealing after chunk graph HtmlModulesPlugin
+<s> [webpack.Progress] 86% [0] sealing after chunk graph
+<s> [webpack.Progress] 86% [0] sealing optimizing
+<s> [webpack.Progress] 86% [0] sealing optimizing
+<s> [webpack.Progress] 87% [0] sealing module optimization
+<s> [webpack.Progress] 87% [0] sealing module optimization
+<s> [webpack.Progress] 87% [0] sealing after module optimization
+<s> [webpack.Progress] 87% [0] sealing after module optimization
+<s> [webpack.Progress] 87% [0] sealing chunk optimization
+<s> [webpack.Progress] 87% [0] sealing chunk optimization EnsureChunkConditionsPlugin
+<s> [webpack.Progress] 87% [0] sealing chunk optimization RemoveEmptyChunksPlugin
+<s> [webpack.Progress] 87% [0] sealing chunk optimization MergeDuplicateChunksPlugin
+<s> [webpack.Progress] 87% [0] sealing chunk optimization SplitChunksPlugin
+<s> [webpack.Progress] 87% [0] sealing chunk optimization RemoveEmptyChunksPlugin
+<s> [webpack.Progress] 87% [0] sealing chunk optimization
+<s> [webpack.Progress] 88% [0] sealing after chunk optimization
+<s> [webpack.Progress] 88% [0] sealing after chunk optimization
+<s> [webpack.Progress] 88% [0] sealing module and chunk tree optimization
+<s> [webpack.Progress] 88% [0] sealing module and chunk tree optimization optimize-tree
+<s> [webpack.Progress] 88% [0] sealing module and chunk tree optimization optimize-tree
+<s> [webpack.Progress] 88% [0] sealing module and chunk tree optimization optimize-tree
+<s> [webpack.Progress] 88% [0] sealing module and chunk tree optimization PersistentChildCompilerSingletonPlugin
+<s> [webpack.Progress] 88% [0] sealing module and chunk tree optimization
+<s> [webpack.Progress] 88% [0] sealing after module and chunk tree optimization
+<s> [webpack.Progress] 88% [0] sealing after module and chunk tree optimization
+<s> [webpack.Progress] 89% [0] sealing chunk modules optimization
+<s> [webpack.Progress] 89% [0] sealing chunk modules optimization
+<s> [webpack.Progress] 89% [0] sealing after chunk modules optimization
+<s> [webpack.Progress] 89% [0] sealing after chunk modules optimization
+<s> [webpack.Progress] 89% [0] sealing module reviving
+<s> [webpack.Progress] 89% [0] sealing module reviving RecordIdsPlugin
+<s> [webpack.Progress] 89% [0] sealing module reviving
+<s> [webpack.Progress] 90% [0] sealing before module ids
+<s> [webpack.Progress] 90% [0] sealing before module ids
+<s> [webpack.Progress] 90% [0] sealing module ids
+<s> [webpack.Progress] 90% [0] sealing module ids DeterministicModuleIdsPlugin
+<s> [webpack.Progress] 90% [0] sealing module ids
+<s> [webpack.Progress] 90% [0] sealing module id optimization
+<s> [webpack.Progress] 90% [0] sealing module id optimization
+<s> [webpack.Progress] 91% [0] sealing module id optimization
+<s> [webpack.Progress] 91% [0] sealing module id optimization
+<s> [webpack.Progress] 91% [0] sealing chunk reviving
+<s> [webpack.Progress] 91% [0] sealing chunk reviving RecordIdsPlugin
+<s> [webpack.Progress] 91% [0] sealing chunk reviving
+<s> [webpack.Progress] 91% [0] sealing before chunk ids
+<s> [webpack.Progress] 91% [0] sealing before chunk ids
+<s> [webpack.Progress] 92% [0] sealing chunk ids
+<s> [webpack.Progress] 92% [0] sealing chunk ids NamedChunkIdsPlugin
+<s> [webpack.Progress] 92% [0] sealing chunk ids
+<s> [webpack.Progress] 92% [0] sealing chunk id optimization
+<s> [webpack.Progress] 92% [0] sealing chunk id optimization
+<s> [webpack.Progress] 92% [0] sealing after chunk id optimization
+<s> [webpack.Progress] 92% [0] sealing after chunk id optimization
+<s> [webpack.Progress] 93% [0] sealing record modules
+<s> [webpack.Progress] 93% [0] sealing record modules RecordIdsPlugin
+<s> [webpack.Progress] 93% [0] sealing record modules
+<s> [webpack.Progress] 93% [0] sealing record chunks
+<s> [webpack.Progress] 93% [0] sealing record chunks RecordIdsPlugin
+<s> [webpack.Progress] 93% [0] sealing record chunks
+<s> [webpack.Progress] 93% [0] sealing module hashing
+<s> [webpack.Progress] 93% [0] sealing module hashing
+<s> [webpack.Progress] 93% [0] sealing code generation
+<s> [webpack.Progress] 93% [0] sealing code generation
+<s> [webpack.Progress] 94% [0] sealing runtime requirements
+<s> [webpack.Progress] 94% [0] sealing runtime requirements
+<s> [webpack.Progress] 94% [0] sealing hashing
+<s> [webpack.Progress] 94% [0] sealing hashing
+<s> [webpack.Progress] 94% [0] sealing after hashing
+<s> [webpack.Progress] 94% [0] sealing after hashing
+<s> [webpack.Progress] 95% [0] sealing record hash
+<s> [webpack.Progress] 95% [0] sealing record hash
+<s> [webpack.Progress] 95% [0] sealing module assets processing
+<s> [webpack.Progress] 95% [0] sealing module assets processing
+<s> [webpack.Progress] 95% [0] sealing chunk assets processing
+<s> [webpack.Progress] 95% [0] sealing chunk assets processing
+<s> [webpack.Progress] 96% [0] sealing asset processing
+<s> [webpack.Progress] 96% [0] sealing asset processing PersistentChildCompilerSingletonPlugin
+<s> [webpack.Progress] 96% [0] sealing asset processing GitRevisionWebpackPlugin
+<s> [webpack.Progress] 96% [0] sealing asset processing GitRevisionWebpackPlugin
+<s> [webpack.Progress] 96% [0] sealing asset processing GitRevisionWebpackPlugin
+<s> [webpack.Progress] 96% [0] sealing asset processing ESLintWebpackPlugin_1
+<s> [webpack.Progress] 96% [0] sealing asset processing SourceMapDevToolPlugin
+<s> [webpack.Progress] 96% [0] sealing asset processing SourceMapDevToolPlugin
+<s> [webpack.Progress] 96% [0] sealing asset processing SourceMapDevToolPlugin app.0c62e8a492e07ba7db34.js generate SourceMap
+<s> [webpack.Progress] 96% [0] sealing asset processing SourceMapDevToolPlugin app.0c62e8a492e07ba7db34.js generated SourceMap
+<s> [webpack.Progress] 96% [0] sealing asset processing SourceMapDevToolPlugin runtime.72ae762b044944317e59.js generate SourceMap
+<s> [webpack.Progress] 96% [0] sealing asset processing SourceMapDevToolPlugin runtime.72ae762b044944317e59.js generated SourceMap
+<s> [webpack.Progress] 96% [0] sealing asset processing SourceMapDevToolPlugin vendors.c5b6711b429c157967d0.js generate SourceMap
+<s> [webpack.Progress] 96% [0] sealing asset processing SourceMapDevToolPlugin vendors.c5b6711b429c157967d0.js generated SourceMap
+<s> [webpack.Progress] 96% [0] sealing asset processing SourceMapDevToolPlugin resolve sources
+<s> [webpack.Progress] 96% [0] sealing asset processing SourceMapDevToolPlugin app.0c62e8a492e07ba7db34.js attach SourceMap
+<s> [webpack.Progress] 96% [0] sealing asset processing SourceMapDevToolPlugin app.0c62e8a492e07ba7db34.js attached SourceMap
+<s> [webpack.Progress] 96% [0] sealing asset processing SourceMapDevToolPlugin runtime.72ae762b044944317e59.js attach SourceMap
+<s> [webpack.Progress] 96% [0] sealing asset processing SourceMapDevToolPlugin runtime.72ae762b044944317e59.js attached SourceMap
+<s> [webpack.Progress] 96% [0] sealing asset processing SourceMapDevToolPlugin vendors.c5b6711b429c157967d0.js attach SourceMap
+<s> [webpack.Progress] 96% [0] sealing asset processing SourceMapDevToolPlugin vendors.c5b6711b429c157967d0.js attached SourceMap
+<s> [webpack.Progress] 96% [0] sealing asset processing SourceMapDevToolPlugin
+<s> [webpack.Progress] 96% [0] sealing asset processing HtmlWebpackPlugin
+<s> [webpack.Progress] 96% [0] sealing asset processing HtmlWebpackPlugin
+<s> [webpack.Progress] 96% [0] sealing asset processing HtmlWebpackPlugin resolve sources
+<s> [webpack.Progress] 96% [0] sealing asset processing HtmlWebpackPlugin
+<s> [webpack.Progress] 96% [0] sealing asset processing HtmlModulesPlugin
+<s> [webpack.Progress] 96% [0] sealing asset processing
+<s> [webpack.Progress] 96% [0] sealing after asset optimization
+<s> [webpack.Progress] 96% [0] sealing after asset optimization
+<s> [webpack.Progress] 96% [0] sealing recording
+<s> [webpack.Progress] 96% [0] sealing recording
+<s> [webpack.Progress] 97% [0] sealing after seal
+<s> [webpack.Progress] 97% [0] sealing after seal HtmlModulesPlugin
+<s> [webpack.Progress] 97% [0] sealing after seal
+<s> [webpack.Progress] 97% [0] emitting emit
+<s> [webpack.Progress] 97% [0] emitting emit clean-webpack-plugin
+<s> [webpack.Progress] 97% [0] emitting emit
+<s> [webpack.Progress] 99% [0] emitting after emit
+<s> [webpack.Progress] 99% [0] emitting after emit JavascriptModulesPlugin
+<s> [webpack.Progress] 99% [0] emitting after emit
+<s> [webpack.Progress] 99% [0] done plugins
+<s> [webpack.Progress] 99% [0] done plugins clean-webpack-plugin
+<s> [webpack.Progress] 99% [0] done plugins JavascriptModulesPlugin
+<s> [webpack.Progress] 99% [0] done plugins MultiCompiler
+<s> [webpack.Progress] 99% [0] done plugins
+<s> [webpack.Progress] 99% [0]
+<s> [webpack.Progress] 99% [0] cache store build dependencies
+<s> [webpack.Progress] 99% [0] cache store build dependencies
+<s> [webpack.Progress] 99% [0] cache begin idle
+<s> [webpack.Progress] 99% [0] cache begin idle
+<s> [webpack.Progress] 100% [0]
+
+assets by path *.js 19.7 MiB
+  asset vendors.c5b6711b429c157967d0.js 11.9 MiB [emitted] [immutable] (name: vendors) (id hint: vendor)
+  asset app.0c62e8a492e07ba7db34.js 7.82 MiB [emitted] [immutable] (name: app)
+  asset runtime.72ae762b044944317e59.js 14.9 KiB [emitted] [immutable] (name: runtime)
+asset index.html 533 bytes [emitted]
+asset COMMITHASH 40 bytes [emitted]
+asset LASTCOMMITDATETIME 25 bytes [emitted]
+asset VERSION 19 bytes [emitted]
+Entrypoint app 19.7 MiB = runtime.72ae762b044944317e59.js 14.9 KiB vendors.c5b6711b429c157967d0.js 11.9 MiB app.0c62e8a492e07ba7db34.js 7.82 MiB
+runtime modules 3.28 KiB 9 modules
+orphan modules 443 bytes [orphan] 1 module
+javascript modules 5.94 MiB
+  modules by path ./src/ 1.5 MiB 187 modules
+  modules by path ./node_modules/ 4.44 MiB 185 modules
+json modules 1.86 MiB
+  ./src/data/messages.json 5 KiB [built] [code generated]
+  ./src/data/event_types.json 16.4 KiB [built] [code generated]
+  ./src/data/male_names.json 577 bytes [built] [code generated]
+  ./src/data/female_names.json 595 bytes [built] [code generated]
+  ./src/data/crops.json 80 bytes [built] [code generated]
+  ./src/data/secret_activities.json 1.01 KiB [built] [code generated]
+  + 5 modules
+webpack 5.112.2 compiled successfully in 14853 ms
+
+save-worker:
+  asset save-worker.js 212 KiB [emitted] (name: main)
+  runtime modules 614 bytes 3 modules
+  javascript modules 45.7 KiB
+    ./src/game/save_worker.js 3.89 KiB [built] [code generated]
+    ./src/game/save_game.js 5.78 KiB [built] [code generated]
+    ./src/game/hex_storage.js 4.84 KiB [built] [code generated]
+    ./src/game/save_trace.js 353 bytes [built] [code generated]
+    ./src/game/person_storage.js 4.41 KiB [built] [code generated]
+    ./src/game/event_knowledge.js 13.8 KiB [built] [code generated]
+    ./src/game/orientation.js 1.89 KiB [built] [code generated]
+    ./src/game/save_version.js 120 bytes [built] [code generated]
+    ./src/game/community_summary.js 2.74 KiB [built] [code generated]
+    ./src/game/residents.js 997 bytes [built] [code generated]
+    ./src/game/social_kin.js 2 KiB [built] [code generated]
+    + 3 modules
+  ./src/data/event_types.json 16.4 KiB [built] [code generated]
+  save-worker (webpack 5.112.2) compiled successfully in 4292 ms
+<i> [webpack-dev-server] Gracefully shutting down. To force exit, press ^C again. Please wait...
+<s> [webpack.Progress] 99% [0] end closing watch compilation
+<s> [webpack.Progress] 99% [0] end closing watch compilation NodeEnvironmentPlugin
+<s> [webpack.Progress] 99% [0] end closing watch compilation
+<s> [webpack.Progress] 99% [save-worker] end closing watch compilation
+<s> [webpack.Progress] 99% [save-worker] end closing watch compilation NodeEnvironmentPlugin
+<s> [webpack.Progress] 99% [save-worker] end closing watch compilation
+<s> [webpack.Progress] 99% [0] cache shutdown
+<s> [webpack.Progress] 99% [0] cache shutdown MemoryCachePlugin
+<s> [webpack.Progress] 99% [0] cache shutdown
+<s> [webpack.Progress] 99% [0]
+<s> [webpack.Progress] 99% [save-worker] cache shutdown
+<s> [webpack.Progress] 99% [save-worker] cache shutdown MemoryCachePlugin
+<s> [webpack.Progress] 99% [save-worker] cache shutdown
+<s> [webpack.Progress] 100% [save-worker]

@@ -1,0 +1,19 @@
+FAIL test/camera_framing.test.js
+  ● Test suite failed to run
+
+    Cannot find module '../src/render/map_framing' from 'test/camera_framing.test.js'
+
+    > 1 | import { freeMapRect, focusHeight } from "../src/render/map_framing";
+        | ^
+      2 |
+      3 | it.each([
+      4 |   { popupBottom: 396, stripTop: 515 },
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.<anonymous> (test/camera_framing.test.js:1:1)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.613 s
+Ran all test suites matching test/camera_framing.test.js.

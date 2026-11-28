@@ -269,10 +269,10 @@ export function createCameraRig(camera, dom, { bounds, groundHeight, onClick, en
       Object.assign(rig, { x, z, y, distance, yaw, pitch });
       place();
     },
-    focusOn(point, distance) {
+    focusOn(point, distance, height = 70) {
       this.shot({ x:point.x, z:point.y, y:groundHeight(point.x,point.y), distance, yaw:0, pitch:.8 });
       following=false;
-      focused={...point};
+      focused={...point, height};
     },
     lookAt(x, z, distance) {
       rig.x = x;
@@ -321,7 +321,7 @@ export function createCameraRig(camera, dom, { bounds, groundHeight, onClick, en
       if (person && enabled()) {
         // Family-door labels sit above the roof. Keep that marker in the open
         // map area as well as the ground when a Journal place is focused.
-        const point = new THREE.Vector3(person.x, groundHeight(person.x, person.y) + (focused ? 70 : 20), person.y);
+        const point = new THREE.Vector3(person.x, groundHeight(person.x, person.y) + (focused ? focused.height : 20), person.y);
         const depth = -point.clone().applyMatrix4(camera.matrixWorldInverse).z;
         const projected = point.project(camera);
         const rect = usableRect();

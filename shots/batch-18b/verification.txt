@@ -1,0 +1,8 @@
+PASS actual phone popup ends at 396.3125; raised home strip starts at 514.8125; free map rectangle {"left":12,"top":412.3125,"right":378,"bottom":498.8125}
+PASS framing target at (195, 455.5625) lies inside that measured gap; visible full marker checked in screenshots 03 and 12
+PASS 06-tall-popup-scrolled-phone: 1037px content in 236px card, viewport 844px, native wheel scrollTop 801
+PASS 07-tall-popup-scrolled-desktop: 1037px content in 630px card, viewport 900px, native wheel scrollTop 407
+PASS actual recover_meal refusal: They are looking for a meal. Offer the gift after they finish. Hunger 0.9232271534211994; clock, position and Rest order unchanged
+PASS outdoor refusal: interior null, task walk_to, message They do not want to talk to you. A gift they like or an offered favour can improve goodwill, but their tastes and disposition will not change. Try another neighbour.
+PASS all four fixes captured at both 390x844 and 1440x900; notices and later popup recheck preserved
+PASS 15 screenshot headers and viewport dimensions; no browser command failures or uncaught page errors

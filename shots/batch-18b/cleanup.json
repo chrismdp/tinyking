@@ -1,0 +1,10 @@
+{
+  "browser_controller_pid": 208341,
+  "browser_closed_via_api": true,
+  "controller_exit_code": 0,
+  "controller_terminal_eof": true,
+  "server_pid": 208256,
+  "server_session_exit_code": 0,
+  "browser_controller_process_gone": true,
+  "server_process_gone": true
+}

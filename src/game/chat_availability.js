@@ -9,6 +9,31 @@ const FREE_TASKS = ["wait_for", "socialise", "home_downtime", "festival_wait"];
 const WORK_TASKS = ["chop_tree", "forage", "create_field", "create_stockpile", "perform_subtask_in_slot", "trade_work", "tend_garden"];
 const CLEANUP_TASKS = ["set_label", "release_job", "complete_job", "release_farmable", "forget_place", "end_friend_help", "end_world_arrival", "arrive_home"];
 
+const ACTIVITIES = {
+  walk_to: "walking", carry_home: "carrying goods home", chop_tree: "chopping wood", forage: "gathering food",
+  trade_work: "working", work_shelter: "building", collect_log: "collecting wood", deliver_log: "delivering wood",
+  perform_subtask_in_slot: "working in the field", work_field: "working in the field", tend_garden: "tending the garden",
+  create_field: "clearing a field", create_stockpile: "clearing storage", household_fuel: "gathering household firewood",
+  recover_meal: "looking for a meal", make_meal_space: "making room to carry food", meal_unavailable: "looking for a meal",
+  collect_household_food: "collecting food for the household", eat: "eating", eat_food: "eating", sleep: "sleeping",
+  pick_up_from_container: "collecting goods", pick_up_from_stockpile: "collecting goods", pick_up_entity_with_good: "collecting goods",
+  drop_entity_into_container: "storing goods", drop_entity_into_stockpile_slot: "storing goods", collect_gift: "collecting a gift",
+  approach_gift: "delivering a gift", approach_chat: "going to talk to someone", chat_visit: "going to talk to someone",
+  get_attention: "getting someone's attention", release_attention: "finishing a conversation", talk: "talking with someone",
+  socialise: "spending time with someone", play_together: "playing with someone", do_favour: "doing a favour",
+  begin_friend_help: "going to help a friend", help_friend_work: "helping a friend", end_friend_help: "finishing help for a friend",
+  leave_edge: "travelling to another community", end_world_arrival: "arriving from another community",
+  arrive_home: "arriving home", return_from_visit: "returning from a visit", end_visit: "finishing a visit",
+  home_downtime: "resting at home", settle_fire: "sitting by the fire", wait_for: "waiting", festival_wait: "spending time at the fair",
+  customs_visit: "discussing village customs", find_place: "looking for a place to go", forget_place: "choosing where to go next",
+  take_job: "taking on a task", release_job: "finishing a task", complete_job: "finishing a task", set_label: "preparing their next task",
+  claim_farmable: "preparing to work in the field", release_farmable: "finishing in the field",
+  create_subtasks: "planning field work", clear_subtasks: "finishing field work", find_next_subtask: "choosing the next patch to work",
+  complete_subtask: "finishing a patch of field work"
+};
+
+export const describeActivity = key => ACTIVITIES[key] || "busy with something else";
+
 // Only an already running route is measurable here. A new route, another
 // collection trip or work after arrival has no known finishing time.
 function walkingDays(s, id) {

@@ -1,0 +1,6 @@
+
+Test Suites: 13 passed, 13 total
+Tests:       212 passed, 212 total
+Snapshots:   0 total
+Time:        23.077 s, estimated 27 s
+Ran all test suites matching test/camera_framing.test.js|test/refusal_activity.test.js|test/chat_availability.test.js|test/chat_visits.test.js|test/gift_delivery.test.js|test/chat_guidance.test.js|test/chat_routes.test.js|test/chat_tiredness.test.js|test/replay_findings.test.js|test/replay2_findings.test.js|test/family_leads.test.js|test/chat_acceptance.test.js|test/manager.test.js.

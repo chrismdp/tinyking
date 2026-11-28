@@ -16,7 +16,7 @@ import { chatApproach, doorstep, SPEECH_REACH } from "game/conversation";
 import { HUMAN_SPEED } from "game/locomotion";
 import { HEX_SIZE } from "game/hex";
 import { careSpeed } from "game/hunger";
-import { chatReadyAt, chatReadyLabel } from "game/chat_availability";
+import { chatReadyAt, chatReadyLabel, describeActivity } from "game/chat_availability";
 import { displayName } from "game/knowledge";
 import { giftRecipientUnavailable, giftSourceLabel } from "game/gift_task";
 
@@ -254,8 +254,9 @@ function reachableShelterLog(state, actorId) {
 export function chatUnfriendly(state, actor, target) {
   if(!state.ecs.personality?.[target])return null;
   const hate=disposition(state,target,actor)=="hate",regard=state.ecs.relationships?.[target]?.known[actor]?.goodwill||0;
-  if(hate)return "They will not come out to talk. A gift they like or an offered favour can improve goodwill, but their tastes and disposition will not change. Try another neighbour.";
-  if(regard<0)return "They will not come out to talk while they feel unfriendly. Rebuild goodwill with a gift they like or an offered favour, then try again.";
+  const refusal=state.ecs.interior?.[target] ? "They will not come out to talk" : "They do not want to talk to you";
+  if(hate)return refusal+". A gift they like or an offered favour can improve goodwill, but their tastes and disposition will not change. Try another neighbour.";
+  if(regard<0)return refusal+" while they feel unfriendly. Rebuild goodwill with a gift they like or an offered favour, then try again.";
   return null;
 }
 export function chatUnreachable(state, target) {
@@ -286,8 +287,7 @@ export function chatUnavailable(state, actor, target, approaching=false) {
   if(p.task && !["wait_for","socialise","home_downtime","festival_wait",...(approaching||nearbyWalker?["walk_to"]:[])].includes(p.task[0])) {
     const place=chatDestination(state,target);
     if(place)return busyChatMessage(state,actor,target,"walking to "+state.ecs.nameable[place].nickname);
-    const activity={walk_to:"walking",carry_home:"carrying goods home",chop_tree:"chopping wood",forage:"gathering food",trade_work:"working",work_shelter:"building",build_shelter:"building",collect_log:"collecting wood",deliver_log:"delivering wood",perform_subtask_in_slot:"working in the field",tend_garden:"tending the garden",create_field:"clearing a field",create_stockpile:"clearing storage"}[p.task[0]] || "busy with work";
-    return busyChatMessage(state,actor,target,activity);
+    return busyChatMessage(state,actor,target,describeActivity(p.task[0]));
   }
   return null;
 }

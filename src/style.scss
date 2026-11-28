@@ -413,7 +413,7 @@ button {
   background: $brown-200;
   max-width: 60%;
 
-  padding: 8px 15px;
+  padding: 0;
   border-radius: 4px;
 
   @media (max-width: 499px) {
@@ -423,8 +423,7 @@ button {
     right: 5px !important;
     max-width: 90% !important;
     max-height: 100px !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
+    overflow: visible !important;
     .arrow {
       display: none;
     }
@@ -584,7 +583,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid #e2c879; outline-offs
 #game #selected-person h1 { margin: 0; font-size: 22px; }
 #game #selected-person .traits { position: static; }
 #world canvas { touch-action: none; }
-.popper { z-index: 24; font-size: 16px; max-width: min(380px, 90vw); max-height: 70vh; max-height: min(70svh, calc(100svh - 20px - var(--safe-top) - var(--safe-bottom))); overflow: auto; box-sizing: border-box; }
+.popper { z-index: 24; font-size: 16px; max-width: min(380px, 90vw); max-height: 70vh; max-height: min(70svh, calc(100svh - 20px - var(--safe-top) - var(--safe-bottom))); overflow: visible; box-sizing: border-box; isolation: isolate; }
+// Keep scrolling and painting inside the card, away from the positioned shell.
+// A scrolling Popper shell can expose the body through the WebGL map on phones.
+.popper-content { max-height: inherit; overflow: auto; contain: paint; background: $brown-200; border-radius: inherit; padding: 8px 15px; box-sizing: border-box; overscroll-behavior: contain; }
 .popper .close, .panel .close { float: right; background: transparent; min-width: 44px; min-height: 44px; padding: 10px; }
 .job-list button { min-height: 44px; font-size: 16px; }
 .popper a { display: inline-block; min-height: 44px; line-height: 44px; }
@@ -608,7 +610,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #e2c879; outline-offs
   #game #selected-person h1 { font-size: 17px; }
   #game #selected-person .hunger-stage { font-size: 14px; }
   #game #selected-person .traits { display: none; }
-  .popper { position: fixed !important; transform: none !important; top: calc(160px + var(--safe-top)) !important; left: calc(10px + var(--safe-left)) !important; right: calc(10px + var(--safe-right)) !important; max-width: none !important; max-height: calc(100vh - 280px) !important; max-height: calc(100svh - 280px - var(--safe-top) - var(--safe-bottom)) !important; overflow: auto !important; }
+  .popper { position: fixed !important; transform: none !important; top: calc(160px + var(--safe-top)) !important; left: calc(10px + var(--safe-left)) !important; right: calc(10px + var(--safe-right)) !important; max-width: none !important; max-height: calc(100vh - 280px) !important; max-height: calc(100svh - 280px - var(--safe-top) - var(--safe-bottom)) !important; overflow: visible !important; }
   .popper .arrow { display: none; }
   .panel.panel-fixed {
     position: fixed;

@@ -1,0 +1,8 @@
+{
+  "pid": 208256,
+  "cwd": "/home/cp/code/tk-batch18",
+  "command": "webpack",
+  "listener_before": "State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\nLISTEN 0      511          0.0.0.0:8198      0.0.0.0:*    users:((\"webpack\",pid=208256,fd=21))\n",
+  "signal": "SIGTERM",
+  "ports_8080_8081_8082": "untouched"
+}

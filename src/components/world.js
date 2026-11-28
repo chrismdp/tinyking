@@ -431,8 +431,10 @@ export function World() {
         </Route>
         </Switch>
         <div className="popper" ref={popperElement} style={{...popper.styles, visibility: popupInfo.id ? "visible" : "hidden" }} {...popper.attributes}>
-          <button aria-label="Close menu" onClick={() => setPopupInfo({})} className='close'><FontAwesomeIcon icon="times"/></button>
-          {popupInfo.id && <PanelBoundary key={popupInfo.id} onClose={()=>setPopupInfo({})}><Info entityId={popupInfo.id}/></PanelBoundary>}
+          <div className="popper-content">
+            <button aria-label="Close menu" onClick={() => setPopupInfo({})} className='close'><FontAwesomeIcon icon="times"/></button>
+            {popupInfo.id && <PanelBoundary key={popupInfo.id} onClose={()=>setPopupInfo({})}><Info entityId={popupInfo.id}/></PanelBoundary>}
+          </div>
           <div className="arrow" ref={arrowElement}/>
         </div>
       </GameState.Provider>

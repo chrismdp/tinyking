@@ -1,0 +1,845 @@
+FAIL test/refusal_activity.test.js
+  ● describes planner task approach_chat in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task approach_gift in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task arrive_home in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task begin_friend_help in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task carry_home in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task chat_visit in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task claim_farmable in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task clear_subtasks in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task collect_gift in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task collect_household_food in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task collect_log in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task complete_job in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task complete_subtask in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task create_field in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task create_stockpile in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task create_subtasks in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task customs_visit in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task deliver_log in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task do_favour in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task drop_entity_into_container in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task drop_entity_into_stockpile_slot in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task end_friend_help in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task end_visit in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task end_world_arrival in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task find_next_subtask in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task find_place in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task forget_place in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task get_attention in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task help_friend_work in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task household_fuel in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task leave_edge in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task make_meal_space in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task meal_unavailable in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task pick_up_entity_with_good in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task pick_up_from_container in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task pick_up_from_stockpile in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task play_together in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task recover_meal in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task release_attention in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task release_farmable in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task release_job in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task return_from_visit in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task set_label in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task settle_fire in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task take_job in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task talk in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● describes planner task work_field in refusals without inventing work
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /busy with work/
+    Received string:      "They are busy with work. Offer the gift after they finish."
+
+      10 |   s.ecs.planner[person].task = [key];
+      11 |   for (const refusal of [giftRecipientUnavailable(s, player, person), chatUnavailable(s, player, person)]) {
+    > 12 |     if (refusal) expect(refusal).not.toMatch(/busy with work/);
+         |                                      ^
+      13 |   }
+      14 | });
+      15 |
+
+      at test/refusal_activity.test.js:12:38
+
+  ● identifies a hungry recipient's meal search and leaves their order intact
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "looking for a meal"
+    Received string:    "They are busy with work. Offer the gift after they finish."
+
+      19 |   s.ecs.planner[person].world.feeling.hungry = true;
+      20 |   const before = JSON.stringify(s);
+    > 21 |   expect(giftRecipientUnavailable(s, player, person)).toContain("looking for a meal");
+         |                                                       ^
+      22 |   expect(chatUnavailable(s, player, person)).toContain("looking for a meal");
+      23 |   expect(JSON.stringify(s)).toBe(before);
+      24 | });
+
+      at Object.<anonymous> (test/refusal_activity.test.js:21:55)
+
+FAIL test/camera_framing.test.js
+  ● Test suite failed to run
+
+    Must use import to load ES Module: /home/cp/code/tk-batch18/node_modules/three/build/three.module.js
+
+    The file contains ESM syntax (import/export) that could not be executed as CommonJS. Either:
+      - Configure a transform (e.g. babel-jest) that compiles this file to CommonJS (see https://jestjs.io/docs/code-transformation)
+      - If the file is in "node_modules", allow it to be transformed by adjusting "transformIgnorePatterns" (see https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+      - Use Node v24.9+ where Jest supports require(esm) natively (see https://jestjs.io/docs/ecmascript-modules#require-of-esm)
+
+    > 1 | import * as THREE from "three";
+        | ^
+      2 | import { createCameraRig } from "../src/render/camera";
+      3 |
+      4 | it.each([
+
+      at createRequireEsmError (node_modules/jest-runtime/build/index.js:452:17)
+      at Object.<anonymous> (node_modules/three/build/three.cjs:17:18)
+      at Object.<anonymous> (test/camera_framing.test.js:1:1)
+
+Test Suites: 2 failed, 2 total
+Tests:       48 failed, 15 passed, 63 total
+Snapshots:   0 total
+Time:        4.306 s
+Ran all test suites matching test/camera_framing.test.js|test/refusal_activity.test.js.
+(node:207957) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)

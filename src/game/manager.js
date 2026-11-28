@@ -295,7 +295,7 @@ function failChatApproach(state, job, reason) {
   job.failed=true;job.waiting=job.detail=reason;
   const index=jobs.indexOf(job);if(index>=0)jobs.splice(index,1);
   const unavailable=chatUnavailable(state,state.ui.playerId,job.targetId,true);
-  state.ui.talkResult={personId:job.targetId,message:reason,availability:reason==unavailable,recovery:!unavailable ? "move_closer" : null};
+  state.ui.talkResult={personId:job.targetId,message:reason,availability:reason==unavailable,recovery:!unavailable && !chatIntentUnavailable(state,state.ui.playerId,job.targetId,job.chatIntent) ? "move_closer" : null};
 }
 export function expireChatApproach(state) {
   if(state.chat?.active)return;
@@ -304,7 +304,7 @@ export function expireChatApproach(state) {
   const job=jobs.find(j=>CHAT_APPROACH_JOBS.includes(j.job.key)&&(j.assignedId==actor||j==head));
   if(!job)return;
   job.chatStartedAt ??= state.days;
-  const reason=chatUnavailable(state,actor,job.targetId,true) || chatRouteUnavailable(state,actor,job.targetId);
+  const reason=chatUnavailable(state,actor,job.targetId,true) || chatIntentUnavailable(state,actor,job.targetId,job.chatIntent) || chatRouteUnavailable(state,actor,job.targetId);
   if(reason)failChatApproach(state,job,reason);
 }
 

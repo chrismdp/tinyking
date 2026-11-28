@@ -1,13 +1,12 @@
-import { economy } from "./support/economy";
+/* global it, expect, require */
 import { peopleWorld } from "./support/people";
 import { newEntities } from "game/entities";
 import { enqueueTask, expireChatApproach, readyPlayerTasks } from "game/manager";
-import { openChat, closeChat, chatChoices, chooseLine, lineCandidates, speakLine, patience } from "game/chat";
+import { openChat, closeChat, chatChoices, chooseLine, patience } from "game/chat";
 import { openingGuidance } from "game/guidance";
 import { updateFavours, favourWaiting } from "game/favours";
-import { solve } from "game/htn";
-import { FOODS } from "game/goods";
 import { Hex } from "game/hex";
+import { SPEECH_REACH } from "game/conversation";
 
 
 
@@ -111,15 +110,43 @@ it("retains the actual failed harvest stage instead of a generic supply failure"
   expect(r.status).toBe("accepted");
 });
 it("offers one concrete movement order after a blocked Chat route",()=>{
-  const {state:s,player:p,person:n,tiles}=peopleWorld();s.intro={active:false};
+  const w=peopleWorld(),{state:s,player:p,person:n,tiles}=w;s.intro={active:false};
   s.ecs.playable[p].known=tiles.map(id=>Hex().fromPoint(s.ecs.spatial[id]));
-  const job=enqueueTask(s,{key:"chat"},n);
+  s.ecs.planner[n].task=["wait_for",1];s.ecs.planner[n].plan=[];
+  s.ecs.planner[n].world.wait_until=s.days+1;
+  const neighbours=tiles.map(id=>s.ecs.walkable[id].neighbours);
   for(const id of tiles)s.ecs.walkable[id].neighbours={};
-  readyPlayerTasks(s);expireChatApproach(s);
+  const day=s.days,before={...s.ecs.spatial[p]},job=enqueueTask(s,{key:"chat"},n);
+  expect(job.failed).toBe(true);
+  expect(s.days).toBe(day);expect(s.ecs.spatial[p]).toEqual(before);
+  expect(s.ui.talkResult).toMatchObject({personId:n,message:job.detail,recovery:"move_closer"});
+  expect(job.detail).toMatch(/route|reach|blocked/i);
+  expect(s.ecs.manager[p].jobs).toEqual([]);
+  expect(readyPlayerTasks(s)).toEqual([]);
+  const blocked=openingGuidance(s);
+  expect(blocked).toMatchObject({key:"move_closer",text:job.detail});
+  expect(blocked.action).toBeUndefined();expect(blocked.job).toBeUndefined();
+  expect(s.chat?.active).toBeUndefined();
+  expect(s.ecs.planner[n].world.capturedBy).toBeFalsy();
+  expect(s.knowledge?.[p]?.people?.[n]?.conversation).toBeUndefined();
+
+  tiles.forEach((id,i)=>s.ecs.walkable[id].neighbours=neighbours[i]);
   const hint=openingGuidance(s);
-  expect(hint).toMatchObject({key:"move_closer",job:"move_to_here",targetId:expect.any(String)});
-  enqueueTask(s,{key:hint.job},hint.targetId);
+  expect(s.days).toBe(day);
+  expect(hint).toMatchObject({key:"move_closer",action:"Move closer",job:"chat",targetId:n,metadata:{approachOnly:true}});
+  const recovery=enqueueTask(s,{key:hint.job},hint.targetId,hint.metadata);
   expect(s.ui.talkResult).toBeUndefined();
-  expect(openingGuidance(s).key).toBe("moving");
+  expect(s.ecs.manager[p].jobs).toEqual([recovery]);
+  expect(recovery).toMatchObject({job:{key:"chat"},targetId:n,approachOnly:true});
+  expect(openingGuidance(s).key).toBe("approach");
   expect(s.ecs.manager[p].jobs).not.toContain(job);
+  for(let i=0;i<2000&&s.ecs.manager[p].jobs.length;i++)w.step(.005);
+  expect(s.ecs.manager[p].jobs).toEqual([]);
+  expect(readyPlayerTasks(s)).toEqual([]);
+  expect(Math.hypot(s.ecs.spatial[p].x-s.ecs.spatial[n].x,s.ecs.spatial[p].y-s.ecs.spatial[n].y)).toBeLessThanOrEqual(SPEECH_REACH);
+  expect(s.ui.talkResult).toBeUndefined();
+  expect(s.chat?.active).toBeUndefined();
+  expect(s.ecs.planner[n].world.capturedBy).toBeFalsy();
+  expect(s.ecs.planner[p].world.capturedAttentionOf).toBeFalsy();
+  expect(s.knowledge?.[p]?.people?.[n]?.conversation).toBeUndefined();
 });

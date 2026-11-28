@@ -1,0 +1,13 @@
+{
+  "command": [
+    "npx",
+    "eslint",
+    "src/game/chat.js",
+    "test/chat_replies.test.js",
+    "test/chat_reply_findings.test.js",
+    "test/week_fixes_2.test.js"
+  ],
+  "exitCode": 0,
+  "seconds": 3.6706435449959827,
+  "output": ""
+}

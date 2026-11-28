@@ -1,0 +1,24 @@
+FAIL test/replay2_findings.test.js
+  ● ends an unfinished oath approach on lost trust without claiming contact
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+       98 |   const day=s.days;expireChatApproach(s);
+       99 |   expect(s.days).toBe(day);
+    > 100 |   expect(job.failed).toBe(true);
+          |                      ^
+      101 |   expect(s.ecs.manager[w.player].jobs).not.toContain(job);
+      102 |   expect(s.ecs.manager[w.player].jobs).toEqual([]);
+      103 |   expect(readyPlayerTasks(s)).toEqual([]);
+
+      at test/replay2_findings.test.js:100:22
+
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 26 passed, 27 total
+Snapshots:   0 total
+Time:        2.013 s
+Ran all test suites within paths "test/replay2_findings.test.js", "test/replay_findings.test.js".

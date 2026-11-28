@@ -3,7 +3,7 @@ import { economy } from "./support/economy";
 import { peopleWorld } from "./support/people";
 import { createSimulation } from "game/simulation";
 import { enqueueTask } from "game/manager";
-import { openChat, lineCandidates, speakLine, chooseLine } from "game/chat";
+import { openChat, lineCandidates, speakLine, chooseLine, reply } from "game/chat";
 import { seedMotherFamily, recogniseMaternalKin } from "game/mother_family";
 import { knownFamilyTree } from "game/people";
 import { personComponent } from "game/residents";
@@ -95,8 +95,10 @@ it("an ordinary disliked topic still costs regard and the listener says why",()=
   const before=s.ecs.relationships[n].known[p].goodwill;
   speakLine(s,{id:"help",key:"help",useKey:"help",speaker:"player",text:"Can we talk about helping?",icons:[icon],tags:{},effects:[]});
   expect(s.ecs.relationships[n].known[p].goodwill).toBeLessThan(before);
-  expect(c.transcript.at(-1)).toMatchObject({speaker:"npc",family:"taste_reaction"});
+  reply(s,c.reply);
+  expect(c.transcript.at(-1)).toMatchObject({speaker:"npc",family:"answer_acknowledged",tone:"negative"});
   expect(c.transcript.at(-1).displeasure).toContain("topic:help");
+  expect(c.transcript.some(l=>l.family=="taste_reaction")).toBe(false);
 });
 it("records the mother as dead and includes recognised maternal relatives and their family branches without royal history",()=>{
   const w=peopleWorld(),s=w.state,p=w.player;s.map={seed:13};s.villages.village.houses=[w.tiles[3]];s.villages.village.id="village";
@@ -139,9 +141,9 @@ it("keeps a failed visit recovery available after dark with low energy",()=>{
   s.ecs.playable[p].known=tiles.map(id=>require("game/hex").Hex().fromPoint(s.ecs.spatial[id]));
   s.ui.talkResult={personId:n,recovery:"move_closer"};
   const hint=require("game/guidance").openingGuidance(s);
-  expect(hint).toMatchObject({job:"move_to_here",targetId:expect.any(String)});
-  enqueueTask(s,{key:hint.job},hint.targetId);
-  expect(s.ecs.manager[p].jobs[0].job.key).toBe("move_to_here");
+  expect(hint).toMatchObject({job:"chat",targetId:n,metadata:{approachOnly:true}});
+  enqueueTask(s,{key:hint.job},hint.targetId,hint.metadata);
+  expect(s.ecs.manager[p].jobs[0]).toMatchObject({job:{key:"chat"},approachOnly:true});
 });
 
 it("a neutral pair clears the row and reveals a neutral taste without losing regard",()=>{

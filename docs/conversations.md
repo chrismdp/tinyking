@@ -18,7 +18,11 @@ The other person starts with locked Tired icons when their tiredness is above 0.
 
 The person sheet shows only discovered topic and mood tastes. A pop reveals only the tested taste. Pops do not change the player's regard in version one. The reaction text states the NPC's name and the signed change.
 
-The shipped data contains 1,517 authored rows in `src/data/conversation_lines.json`. The engine binds each row to people, events, activities, needs and knowledge. A missing binding or false condition rejects the row. Selection chooses a purpose and a real situation, then uses seeded weights for the wording. Spoken IDs cannot repeat during a chat. Catalogue account IDs include the event identity, so different events of one type remain available. The NPC avoids their last wording for that situation on the next encounter.
+The shipped data contains 1,519 authored rows in `src/data/conversation_lines.json`. The engine binds each row to people, events, activities, needs and knowledge. A missing binding or false condition rejects the row. Selection chooses a purpose and a real situation, then uses seeded weights for the wording. Spoken IDs cannot repeat during a chat. Catalogue account IDs include the event identity, so different events of one type remain available. The NPC avoids their last wording for that situation on the next encounter.
+
+Replies follow the player's spoken family, subject and icons. A background story receives an acknowledgement about finding family. A family statement receives a family acknowledgement. Weather, season and work replies answer the particular statement. Leftover row icons do not change that subject. If fitting wording is unavailable, a short neutral acknowledgement adds no icons.
+
+The NPC's answer includes reactions from both halves of the exchange. A disliked match produces an objection in that answer. Social replies replace cheerful wording with the objection. Factual replies keep the fact and state the objection. Warm factual variants yield to neutral wording when a match loses regard. The icon scores and discovered tastes still apply.
 
 Each NPC question, name request, offer, referral or warning declares `expects` in the catalogue. Player answers declare `answers`. A direct answer stays among the next choices even when the row is full, another subject is selected, or ordinary topics have been spent. The chat finishes its pending exchange before applying its usual closing rule.
 

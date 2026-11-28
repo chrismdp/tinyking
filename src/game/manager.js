@@ -5,14 +5,14 @@ import { ownsField } from "game/farming";
 export { fieldOrders } from "game/farming";
 import { releaseFavourCargo, cancelFavour, requestForTask, favourWaiting, favourReceiver, favourWorkDone } from "game/favours";
 import { Hex } from "game/hex";
-import { path } from "game/pathfinding";
+import { path, navTile } from "game/pathfinding";
 import { STAGES, shelterLogSource, deliveryHome } from "game/construction";
 import { forageAvailable } from "game/ecology";
 import { topController, householdAccess } from "game/playable";
 import { disposition } from "game/people";
 import { giftOptions } from "game/people";
 import { patience } from "game/chat_patience";
-import { doorstep, speechPosition } from "game/conversation";
+import { chatApproach, SPEECH_REACH } from "game/conversation";
 import { HUMAN_SPEED } from "game/locomotion";
 import { HEX_SIZE } from "game/hex";
 import { careSpeed } from "game/hunger";
@@ -58,10 +58,11 @@ export function enqueueTask(state, job, targetId, metadata = {}) {
   if(CHAT_APPROACH_JOBS.includes(job.key)) {
     entry.chatStartedAt=state.days;
     delete state.ui.talkResult;
-    const reason = chatIntentUnavailable(state,state.ui.playerId,targetId,metadata.chatIntent) || chatUnavailable(state, state.ui.playerId, targetId);
+    const unavailable = chatIntentUnavailable(state,state.ui.playerId,targetId,metadata.chatIntent) || chatUnavailable(state, state.ui.playerId, targetId);
+    const reason = unavailable || chatRouteUnavailable(state,state.ui.playerId,targetId);
     if(reason) {
       entry.failed = true; entry.waiting = entry.detail = reason;
-      state.ui.talkResult = {personId:targetId,message:reason,availability:true};
+      state.ui.talkResult = {personId:targetId,message:reason,availability:!!unavailable,recovery:unavailable?null:"move_closer"};
       return entry;
     }
   }
@@ -118,6 +119,8 @@ function interruptOrder(state, wake=false) {
   delete world.doorCall;
   delete world.giftWalk;
   delete world.chatWalk;
+  delete world.chatRoute;
+  delete world.chatRouteKey;
   delete world.chatOpened;
   delete world.chatActivity;
   world.capturedAttentionOf = null;
@@ -169,15 +172,11 @@ export function canReachTask(state, actorId, targetId) {
 // The nearby hint promises a short walk, including terrain and carried weight.
 // Explicit visits can still cover longer distances chosen by the player.
 export function canChatSoon(state, actor, target) {
-  const e=state.ecs,from=e.spatial[actor],home=e.interior?.[target]?.buildingId;
-  const to=home ? doorstep(state,home) : speechPosition(state,actor,target);
-  const tile=p=>p&&(state.space[Hex().fromPoint(p)]||[]).find(id=>e.walkable[id]);
-  const start=tile(from),end=tile(to),route=start&&end&&path(state,start,end);
-  if(!route)return false;
-  let previous=from,hours=0;
-  for(const [i,step] of route.entries()) {
-    const point=i==route.length-1?to:e.spatial[step.id];
-    hours+=Math.hypot(point.x-previous.x,point.y-previous.y)/(HUMAN_SPEED*HEX_SIZE*(e.walkable[step.id].speed||1));
+  const e=state.ecs,approach=chatApproach(state,actor,target);
+  if(!approach)return false;
+  let previous=e.spatial[actor],hours=0;
+  for(const leg of approach.legs)for(const point of leg.points) {
+    hours+=Math.hypot(point.x-previous.x,point.y-previous.y)/(HUMAN_SPEED*HEX_SIZE*(e.walkable[leg.id].speed||1));
     previous=point;
   }
   const weight=(e.holder?.[actor]?.held||[]).reduce((v,id)=>v*(e.haulable?.[id]?.speedModifier||1),1);
@@ -212,7 +211,7 @@ function waitingReason(state, actorId, job) {
   if (!ecs.spatial[target]) return "Target gone";
   if (job.job.key == "cut_tree_down" && !ecs.good[target]) return "Target gone";
   if (["chat", "ask_about", "give_gift", "play", "invite_home"].includes(job.job.key) && (!ecs.personable[target] || ecs.personable[target].dead || !ecs.planner[target])) return "Target gone";
-  if(job.job.key=="chat" && chatUnreachable(state, target)) return chatUnreachable(state, target);
+  if(job.job.key=="chat")return chatUnavailable(state,actorId,target,true) || chatRouteUnavailable(state,actorId,target);
   if (job.job.key == "forage" && !ecs.forageable?.[target]) return "Target gone";
   if (job.job.key == "build_shelter" && !ecs.construction?.[target]) return "Site gone";
   if (!canReachTask(state, actorId, target)) return "No path there";
@@ -272,7 +271,7 @@ export function chatDestination(state, target) {
   const destination=p.world.places?.[p.task[1]] || p.task[1],id=destination?.id || destination;
   return e.nameable?.[id]?.nickname && !e.personable?.[id] && !e.mappable?.[id] ? id : null;
 }
-export function chatUnavailable(state, actor, target) {
+export function chatUnavailable(state, actor, target, approaching=false) {
   const reason=chatUnreachable(state,target) || chatUnfriendly(state,actor,target);
   if(state.ecs.planner?.[target]?.task?.[0]=="sleep" && state.ecs.personable?.[target] && !state.ecs.personable[target].dead && state.ecs.spatial?.[target])return busyChatMessage(state,actor,target,"sleeping");
   if(reason)return reason;
@@ -282,13 +281,21 @@ export function chatUnavailable(state, actor, target) {
   if(w.capturedBy && w.capturedBy!=actor)return "They are talking with someone else. Try after that conversation, or chat with another neighbour.";
   const slots=patience(state,actor,target);
   if(slots.free<slots.minimum)return busyChatMessage(state,actor,target,"taking a break from chatting");
-  if(p.task && !["wait_for","socialise","home_downtime","festival_wait"].includes(p.task[0])) {
+  const a=state.ecs.spatial[actor],b=state.ecs.spatial[target];
+  const nearbyWalker=p.task?.[0]=="walk_to" && a && b && Math.hypot(a.x-b.x,a.y-b.y)<=SPEECH_REACH;
+  if(p.task && !["wait_for","socialise","home_downtime","festival_wait",...(approaching||nearbyWalker?["walk_to"]:[])].includes(p.task[0])) {
     const place=chatDestination(state,target);
     if(place)return busyChatMessage(state,actor,target,"walking to "+state.ecs.nameable[place].nickname);
     const activity={walk_to:"walking",carry_home:"carrying goods home",chop_tree:"chopping wood",forage:"gathering food",trade_work:"working",work_shelter:"building",build_shelter:"building",collect_log:"collecting wood",deliver_log:"delivering wood",perform_subtask_in_slot:"working in the field",tend_garden:"tending the garden",create_field:"clearing a field",create_stockpile:"clearing storage"}[p.task[0]] || "busy with work";
     return busyChatMessage(state,actor,target,activity);
   }
   return null;
+}
+export function chatRouteUnavailable(state,actor,target) {
+  if(chatApproach(state,actor,target))return null;
+  return state.ecs.interior?.[target] ? "The route to their door or the way outside is blocked. You cannot meet them here." :
+    !navTile(state,state.ecs.spatial[target]) ? "They are beyond reachable ground. You cannot get close enough to talk here. Try another neighbour." :
+      "The route is blocked. You cannot reach talking distance from here. Try another neighbour.";
 }
 function busyChatMessage(state,actor,target,activity) {
   const name=displayName(state,target),subject=name=="an unknown person"?"They are":name+" is";
@@ -313,7 +320,8 @@ function failChatApproach(state, job, reason) {
   interruptOrder(state);
   job.failed=true;job.waiting=job.detail=reason;
   const index=jobs.indexOf(job);if(index>=0)jobs.splice(index,1);
-  state.ui.talkResult={personId:job.targetId,message:reason,availability:reason==chatUnavailable(state,state.ui.playerId,job.targetId),recovery:!chatUnavailable(state,state.ui.playerId,job.targetId) ? "move_closer" : null};
+  const unavailable=chatUnavailable(state,state.ui.playerId,job.targetId,true);
+  state.ui.talkResult={personId:job.targetId,message:reason,availability:reason==unavailable,recovery:!unavailable && !chatIntentUnavailable(state,state.ui.playerId,job.targetId,job.chatIntent) ? "move_closer" : null};
 }
 export function expireChatApproach(state) {
   if(state.chat?.active)return;
@@ -322,9 +330,7 @@ export function expireChatApproach(state) {
   const job=jobs.find(j=>CHAT_APPROACH_JOBS.includes(j.job.key)&&(j.assignedId==actor||j==head));
   if(!job)return;
   job.chatStartedAt ??= state.days;
-  const reason=chatUnavailable(state,actor,job.targetId) ||
-    (job.waiting=="No path there" ? "The way to them is blocked. You cannot reach them from here." : null) ||
-    (state.days-job.chatStartedAt>=CHAT_APPROACH_HOURS/24 ? "This visit is taking too long. Move closer and try Chat again, or choose another neighbour." : null);
+  const reason=chatUnavailable(state,actor,job.targetId,true) || chatIntentUnavailable(state,actor,job.targetId,job.chatIntent) || chatRouteUnavailable(state,actor,job.targetId);
   if(reason)failChatApproach(state,job,reason);
 }
 
@@ -415,7 +421,7 @@ export function deferPlayerTask(state) {
   const job = state.ecs.manager[id].jobs.find(j => j.assignedId == id);
   if (!job) return;
   if(CHAT_APPROACH_JOBS.includes(job.job.key)) {
-    failChatApproach(state,job,chatUnavailable(state,id,job.targetId) || "The way to them is blocked. You cannot reach them from here.");
+    failChatApproach(state,job,chatUnavailable(state,id,job.targetId,true) || "The way to them is blocked. You cannot reach them from here.");
     return;
   }
   const blocked = waitingReason(state, id, job);

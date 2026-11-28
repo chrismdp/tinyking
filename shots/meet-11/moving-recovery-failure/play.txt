@@ -1,0 +1,12 @@
+STARTUP menu ready after 0.275 seconds
+STARTUP character/world ready after 84.65 seconds
+{"file":"01-seed13-arrival.png","days":0.375,"jobs":[],"chat":null}
+{"file":"02-village-walk.png","days":0.411111111111111,"jobs":[],"chat":null}
+{"file":"02-free-window.png","days":0.411111111111111,"jobs":[],"chat":null}
+{"file":"03-chat-1-ordered.png","days":0.411111111111111,"jobs":["chat"],"chat":null}
+{"file":"03-chat-1-outcome.png","days":0.4659722222222219,"jobs":["chat"],"chat":{"npcId":"w5_3-social-91","encounter":1}}
+{"file":"04-move-closer-ordered.png","days":0.46666666666666634,"jobs":["chat"],"chat":null}
+{"file":"04-move-closer-outcome.png","days":0.4854166666666663,"jobs":[],"chat":null}
+{"file":"05-chat-after-move-ordered.png","days":0.4854166666666663,"jobs":[],"result":{"personId":"w6_3-social-116","message":"They are walking. Try again around 1pm.","availability":true,"recovery":null},"chat":null}
+{"file":"06-final.png","days":0.4854166666666663,"jobs":[],"result":{"personId":"w6_3-social-116","message":"They are walking. Try again around 1pm.","availability":true,"recovery":null},"chat":null}
+BROWSER CLOSED

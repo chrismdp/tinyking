@@ -42,7 +42,7 @@ export const player_jobs = () => [
       ] : [];
       return [["take_job", key], ...gift, ...(key=="chat" ? [["approach_chat",entry.targetId]] : key == "give_gift" ? [["approach_gift", entry.targetId]] : [["get_attention", entry.targetId],
         ["walk_to", entry.targetId]]), ["set_label", key],
-      ["talk", entry.targetId, key, entry.aboutId, entry.gift?.type],
+      ...(!entry.approachOnly ? [["talk", entry.targetId, key, entry.aboutId, entry.gift?.type]] : []),
       ["release_attention", entry.targetId], ["complete_job", key]];
     }
   ]),

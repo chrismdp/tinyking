@@ -1,7 +1,7 @@
 import { buildingFootprint } from "game/tree_clearance";
 import { Hex } from "game/hex";
 import { fenceFootprints, fenceRoute } from "game/fences";
-import { path } from "game/pathfinding";
+import { path, walkingRoute } from "game/pathfinding";
 
 // Stable separate positions, within the unchanged 85-unit speech/contact reach.
 export const CONVERSATION_RADIUS = 30;
@@ -31,6 +31,27 @@ export function speechPosition(state, actor, target) {
     const point = { x:b.x + Math.cos(base+turn)*SPEECH_SPACING, y:b.y + Math.sin(base+turn)*SPEECH_SPACING };
     const nav = (state.space[Hex().fromPoint(point)] || []).find(id=>state.ecs.walkable[id]);
     if (nav && fenceRoute(state,a,point)) return point;
+  }
+  return null;
+}
+
+// A visit needs a reachable position within speech range, not merely a
+// walkable tile under the person. Indoor visits check both sides of the door.
+export function chatApproach(state, actor, target) {
+  const e=state.ecs,a=e.spatial[actor],b=e.spatial[target];
+  if(!a || !b)return null;
+  const home=e.interior?.[target]?.buildingId;
+  if(home && home!=e.interior?.[actor]?.buildingId) {
+    const point=doorstep(state,home),outside=doorstep(state,home,10);
+    const route=point && outside && walkingRoute(state,a,point);
+    return route && walkingRoute(state,b,outside) ? {...route,home,outside} : null;
+  }
+  if(Math.hypot(a.x-b.x,a.y-b.y)<=SPEECH_REACH)return walkingRoute(state,a,a);
+  const base=Math.atan2(a.y-b.y,a.x-b.x);
+  for(const radius of [SPEECH_SPACING,SPEECH_REACH-10])for(const turn of [0,Math.PI/6,-Math.PI/6,Math.PI/3,-Math.PI/3,Math.PI/2,-Math.PI/2,2*Math.PI/3,-2*Math.PI/3,5*Math.PI/6,-5*Math.PI/6,Math.PI]) {
+    const point={x:b.x+Math.cos(base+turn)*radius,y:b.y+Math.sin(base+turn)*radius};
+    const route=walkingRoute(state,a,point);
+    if(route)return route;
   }
   return null;
 }

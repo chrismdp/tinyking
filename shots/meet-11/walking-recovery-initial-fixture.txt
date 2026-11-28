@@ -1,0 +1,23 @@
+FAIL test/chat_routes.test.js
+  ● accepts Chat when Move closer catches a neighbour who is still walking
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "walk_to"
+    Received: undefined
+
+      149 |   for(let i=0;i<2000&&s.ecs.manager[p].jobs.length;i++)w.step(.005);
+      150 |   expect(distance(s,p,n)).toBeLessThanOrEqual(SPEECH_REACH);
+    > 151 |   expect(s.ecs.planner[n].task?.[0]).toBe("walk_to");
+          |                                      ^
+      152 |   const job=enqueueTask(s,{key:"chat"},n);
+      153 |   expect(job.failed).toBeUndefined();
+      154 |   for(let i=0;i<1000&&!s.chat?.active&&s.ecs.manager[p].jobs.length;i++)w.step(.005);
+
+      at Object.<anonymous> (test/chat_routes.test.js:151:38)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 13 passed, 14 total
+Snapshots:   0 total
+Time:        1.8 s, estimated 3 s
+Ran all test suites within paths "test/chat_routes.test.js".

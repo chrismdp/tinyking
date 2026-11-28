@@ -1,0 +1,6 @@
+
+Test Suites: 7 passed, 7 total
+Tests:       98 passed, 98 total
+Snapshots:   0 total
+Time:        5.075 s
+Ran all test suites within paths "test/chat_routes.test.js", "test/chat_visits.test.js", "test/household_routines.test.js", "test/people_orders.test.js", "test/week_fixes_3.test.js", "test/fireside.test.js", "test/tasks.test.js".

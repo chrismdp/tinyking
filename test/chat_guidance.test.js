@@ -34,7 +34,7 @@ it("offers another available neighbour when the nearest person is unfriendly",()
 it("offers a free neighbour instead of chasing the nearest walker",()=>{
   const {state:s,player:p,person:n,tiles}=peopleWorld();s.intro={active:false};s.ui.show={};
   s.ecs.playable[p].known=tiles.map(id=>require("game/hex").Hex().fromPoint(s.ecs.spatial[id]));
-  s.ecs.spatial[n]={...s.ecs.spatial[p],x:s.ecs.spatial[p].x+40};
+  s.ecs.spatial[n]={...s.ecs.spatial[p],x:s.ecs.spatial[p].x+100};
   s.ecs.planner[n].task=["walk_to",tiles[5]];
   expect(openingGuidance(s).targetId).toBeDefined();
   expect(openingGuidance(s).targetId).not.toBe(n);
@@ -58,7 +58,7 @@ it("does not describe a personal promise or set-aside delivery as running work",
   s.favours.requests.ask.status="expired";expect(openingGuidance(s).key).not.toBe("working");
 });
 it("updates a failed approach message when the neighbour is available again",()=>{
-  const {state:s,player:p,person:n}=peopleWorld();
+  const {state:s,person:n}=peopleWorld();
   const {enqueueTask,chatResultMessage}=require("game/manager");
   s.ecs.planner[n].task=["sleep"];enqueueTask(s,{key:"chat"},n);
   expect(chatResultMessage(s,n)).toBeTruthy();

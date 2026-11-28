@@ -1,0 +1,23 @@
+FAIL test/chat_routes.test.js
+  ● leaves the player's interior before meeting an outdoor neighbour already in range
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "8"
+    Received: undefined
+
+      135 |   enqueueTask(s,{key:"chat"},n);
+      136 |   for(let i=0;i<100&&!s.chat?.active&&s.ecs.manager[p].jobs.length;i++)w.step(.005);
+    > 137 |   expect(s.chat?.active?.npcId).toBe(n);
+          |                                 ^
+      138 |   expect(s.ecs.interior[p]).toBeUndefined();
+      139 | });
+      140 |
+
+      at Object.<anonymous> (test/chat_routes.test.js:137:33)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 12 passed, 13 total
+Snapshots:   0 total
+Time:        1.277 s
+Ran all test suites within paths "test/chat_routes.test.js".

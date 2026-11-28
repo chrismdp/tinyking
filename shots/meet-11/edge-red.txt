@@ -1,0 +1,22 @@
+FAIL test/chat_routes.test.js
+  ● meets a person on an unreachable hex from reachable ground in speech range
+
+    expect(received).toBeUndefined()
+
+    Received: true
+
+      120 |   s.ecs.walkable[tiles[3]].neighbours={};
+      121 |   const job=enqueueTask(s,{key:"chat"},n);
+    > 122 |   expect(job.failed).toBeUndefined();
+          |                      ^
+      123 |   let result;
+      124 |   for(let i=0;i<2000&&result!=Task.FINISH;i++)result=approach_chat(s,p,world,1/14400,i==0,n);
+      125 |   expect(result).toBe(Task.FINISH);
+
+      at Object.<anonymous> (test/chat_routes.test.js:122:22)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 11 passed, 12 total
+Snapshots:   0 total
+Time:        1.481 s, estimated 2 s
+Ran all test suites within paths "test/chat_routes.test.js".

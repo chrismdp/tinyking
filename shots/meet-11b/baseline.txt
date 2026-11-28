@@ -1,0 +1,47 @@
+FAIL test/replay2_findings.test.js
+  ● ends an unfinished oath approach early without claiming contact
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected value: not {"chatIntent": "oath", "chatStartedAt": 0.375, "id": "task-1", "job": {"key": "chat"}, "progress": 0, "targetId": "9"}
+    Received array:     [{"chatIntent": "oath", "chatStartedAt": 0.375, "id": "task-1", "job": {"key": "chat"}, "progress": 0, "targetId": "9"}]
+
+      86 |   const job=enqueueTask(s,{key:"chat"},w.parent,{chatIntent:"oath"});expireChatApproach(s);
+      87 |   s.days+=1.1/24;expireChatApproach(s);
+    > 88 |   expect(s.ecs.manager[w.player].jobs).not.toContain(job);
+         |                                            ^
+      89 |   expect(s.ui.talkResult).toMatchObject({personId:w.parent,recovery:'move_closer'});
+      90 |   expect(s.knowledge?.[w.player]?.people?.[w.parent]?.conversation).toBe(contact);
+      91 |   expect(s.ecs.planner[w.parent].world.capturedBy).toBeFalsy();
+
+      at Object.<anonymous> (test/replay2_findings.test.js:88:44)
+
+FAIL test/replay_findings.test.js
+  ● offers one concrete movement order after a blocked Chat route
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 2
+    + Received  + 0
+
+      Object {
+    -   "job": "move_to_here",
+        "key": "move_closer",
+    -   "targetId": Any<String>,
+      }
+
+      118 |   readyPlayerTasks(s);expireChatApproach(s);
+      119 |   const hint=openingGuidance(s);
+    > 120 |   expect(hint).toMatchObject({key:"move_closer",job:"move_to_here",targetId:expect.any(String)});
+          |                ^
+      121 |   enqueueTask(s,{key:hint.job},hint.targetId);
+      122 |   expect(s.ui.talkResult).toBeUndefined();
+      123 |   expect(openingGuidance(s).key).toBe("moving");
+
+      at Object.<anonymous> (test/replay_findings.test.js:120:16)
+
+Test Suites: 2 failed, 2 total
+Tests:       2 failed, 23 passed, 25 total
+Snapshots:   0 total
+Time:        2.195 s, estimated 3 s
+Ran all test suites within paths "test/replay2_findings.test.js", "test/replay_findings.test.js".

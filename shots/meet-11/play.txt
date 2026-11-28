@@ -1,0 +1,12 @@
+STARTUP menu ready after 0.174 seconds
+STARTUP character/world ready after 94.327 seconds
+{"file":"01-seed13-arrival.png","days":0.375,"jobs":[],"chat":null}
+{"file":"02-village-walk.png","days":0.411111111111111,"jobs":[],"chat":null}
+{"file":"02-free-window.png","days":0.4118055555555554,"jobs":[],"chat":null}
+{"file":"03-return-to-meeting-area.png","days":0.46180555555555525,"jobs":[],"chat":null}
+{"file":"04-move-closer-ordered.png","days":0.46180555555555525,"jobs":["chat"],"chat":null}
+{"file":"04-move-closer-outcome.png","days":0.48194444444444406,"jobs":[],"chat":null}
+{"file":"05-chat-after-move-ordered.png","days":0.48194444444444406,"jobs":["chat"],"chat":null}
+{"file":"05-chat-after-move-outcome.png","days":0.48194444444444406,"jobs":["chat"],"chat":{"npcId":"w6_3-social-116","encounter":1}}
+{"file":"06-final.png","days":0.48194444444444406,"jobs":["chat"],"chat":{"npcId":"w6_3-social-116","encounter":1}}
+BROWSER CLOSED

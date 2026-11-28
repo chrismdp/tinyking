@@ -1,0 +1,11 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "exitCode": 2,
+  "seconds": 0.016956258994468953,
+  "output": "shots/reply-12b/build.log:32: trailing whitespace.\n+  Assets: \nshots/reply-12b/build.log:45: trailing whitespace.\n+  WARNING in webpack performance recommendations: \n"
+}

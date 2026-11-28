@@ -1,0 +1,8 @@
+{
+  "command": [
+    "python3",
+    "shots/reply-12/validate.py"
+  ],
+  "exitCode": 0,
+  "output": "Validated 14 report links.\nValidated 14 PNG files at 1440x1000.\nValidated seed 13, frame index and no application page errors.\nValidated report contains no unfinished placeholders.\n"
+}

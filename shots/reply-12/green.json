@@ -1,0 +1,15 @@
+{
+  "command": [
+    "flock",
+    "-w",
+    "7200",
+    "/tmp/27agents-gate.lock",
+    "npx",
+    "jest",
+    "--runInBand",
+    "--runTestsByPath",
+    "test/chat_replies.test.js"
+  ],
+  "exitCode": 0,
+  "output": "Test Suites: 1 passed, 1 total\nTests:       28 passed, 28 total\nSnapshots:   0 total\nTime:        1.449 s, estimated 4 s\nRan all test suites within paths \"test/chat_replies.test.js\".\n"
+}

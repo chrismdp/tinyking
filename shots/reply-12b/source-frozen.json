@@ -1,0 +1,10 @@
+{
+  "command": [
+    "sha256sum",
+    "-c",
+    "shots/reply-12b/source.sha256"
+  ],
+  "exitCode": 0,
+  "seconds": 0.014720224993652664,
+  "output": "src/game/chat.js: OK\ntest/chat_replies.test.js: OK\ntest/chat_reply_findings.test.js: OK\ntest/week_fixes_2.test.js: OK\n"
+}

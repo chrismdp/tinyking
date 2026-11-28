@@ -1,3 +1,4 @@
+/* global it, expect, require */
 import { peopleWorld } from "./support/people";
 import { newEntities } from "game/entities";
 import { enqueueTask, expireChatApproach, chatUnavailable, chatDestination } from "game/manager";
@@ -44,7 +45,7 @@ it("ends a sleeping resident visit at night and grants no contact",()=>{
   const w=indoor({asleep:true}),s=w.state;
   const job=enqueueTask(s,{key:"chat"},w.person);
   expect(s.ui.talkResult).toMatchObject({personId:w.person,message:expect.any(String)});
-expect(s.ecs.manager[w.player].jobs).not.toContain(job);
+  expect(s.ecs.manager[w.player].jobs).not.toContain(job);
   expect(s.ecs.interior[w.person]).toBeDefined();expect(s.chat?.active).toBeUndefined();
   expect(s.knowledge?.[w.player]?.people?.[w.person]?.conversation).toBeUndefined();
 });
@@ -103,10 +104,9 @@ it.each(["walk_to", "carry_home", "trade_work", "eat", "forage"])("declines a bu
   expect(s.knowledge?.[p]?.people?.[n]?.conversation).toBeUndefined();
 });
 
-it.each(["walking", "meal", "rest", "patience", "attention"])("ends an approach as soon as its target becomes unavailable: %s", busy=>{
-  const {state:s,player:p,person:n,tiles}=peopleWorld();
+it.each(["meal", "rest", "patience", "attention"])("ends an approach as soon as its target becomes unavailable: %s", busy=>{
+  const {state:s,player:p,person:n}=peopleWorld();
   const job=enqueueTask(s,{key:"chat"},n);
-  if(busy=="walking")s.ecs.planner[n].task=["walk_to",tiles[5]];
   if(busy=="meal")s.ecs.planner[n].world.feeling.hungry=true;
   if(busy=="rest")s.ecs.planner[n].world.feeling.tired=true;
   if(busy=="patience"){s.chat={pairs:{[p+":"+n]:{resting:6,used:{},last:{}}}};}
@@ -119,12 +119,12 @@ it.each(["walking", "meal", "rest", "patience", "attention"])("ends an approach 
   expect(s.knowledge?.[p]?.people?.[n]?.conversation).toBeUndefined();
 });
 
-it("ends a still-incomplete visit within half an hour even when its target stays free",()=>{
+it("keeps a reachable visit active beyond half an hour while its target stays free",()=>{
   const {state:s,player:p,person:n}=peopleWorld();
   const job=enqueueTask(s,{key:"chat"},n);
   s.days+=31/1440;expireChatApproach(s);
-  expect(s.ecs.manager[p].jobs).not.toContain(job);
-  expect(s.ui.talkResult).toMatchObject({personId:n,recovery:"move_closer"});
+  expect(s.ecs.manager[p].jobs).toContain(job);
+  expect(s.ui.talkResult).toBeUndefined();
   expect(s.ecs.planner[n].world.capturedBy).toBeFalsy();
   expect(s.knowledge?.[p]?.people?.[n]?.conversation).toBeUndefined();
 });

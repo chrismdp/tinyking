@@ -1,0 +1,44 @@
+{
+  "build": {
+    "command": "flock -w 7200 /tmp/27agents-gate-2.lock npm run build",
+    "exitCode": 0,
+    "stdout": "\n> tinyking@1.0.0 build\n> webpack --config webpack.prod.js\n\napp:\n  assets by path *.js 3.62 MiB\n    asset app.fdc9d23af61b0db778e0.js 2.68 MiB [emitted] [immutable] [minimized] [big] (name: app) 1 related asset\n    asset vendors.735462fcf6f21438b365.js 962 KiB [emitted] [immutable] [minimized] [big] (name: vendors) (id hint: vendor) 2 related assets\n    asset runtime.42ef496b93112205a055.js 1.58 KiB [emitted] [immutable] [minimized] (name: runtime) 1 related asset\n  asset index.html 479 bytes [emitted] [minimized]\n  asset COMMITHASH 40 bytes [emitted]\n  asset LASTCOMMITDATETIME 25 bytes [emitted]\n  asset VERSION 19 bytes [emitted]\n  Entrypoint app [big] 3.62 MiB (7.63 MiB) = runtime.42ef496b93112205a055.js 1.58 KiB vendors.735462fcf6f21438b365.js 962 KiB app.fdc9d23af61b0db778e0.js 2.68 MiB 3 auxiliary assets\n  orphan modules 482 KiB [orphan] 140 modules\n  runtime modules 3.9 KiB 9 modules\n  javascript modules 5.29 MiB\n    modules by path ./node_modules/ 3.82 MiB 123 modules\n    modules by path ./src/ 1.47 MiB\n      modules by path ./src/game/*.js 962 KiB 99 modules\n      modules by path ./src/components/*.js 85.3 KiB 7 modules\n      ./src/index.js + 66 modules 326 KiB [built] [code generated]\n      ./node_modules/css-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs/index.js!./src/style.scss 129 KiB [built] [code generated]\n  json modules 1.83 MiB\n    ./src/data/event_types.json 16.4 KiB [built] [code generated]\n    ./src/data/crops.json 80 bytes [built] [code generated]\n    ./src/data/secret_activities.json 1.01 KiB [built] [code generated]\n    ./src/data/conversation_lines.json 1.81 MiB [built] [code generated]\n\n  WARNING in asset size limit: The following asset(s) exceed the recommended size limit (244 KiB).\n  This can impact web performance.\n  Assets: \n    app.fdc9d23af61b0db778e0.js (2.68 MiB)\n      Largest modules: ./src/data/conversation_lines.json (1.81 MiB), ./src/index.js + 66 modules (326 KiB), ./node_modules/css-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs/index.js!./src/style.scss (129 KiB)\n    vendors.735462fcf6f21438b365.js (962 KiB)\n      Largest modules: ./node_modules/three/build/three.core.js (1.39 MiB), ./node_modules/@fortawesome/free-solid-svg-icons/index.es.js (696 KiB), ./node_modules/three/build/three.module.js (647 KiB)\n\n  WARNING in entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.\n  Entrypoints:\n    app (3.62 MiB)\n        runtime.42ef496b93112205a055.js\n        vendors.735462fcf6f21438b365.js\n        app.fdc9d23af61b0db778e0.js\n\n  WARNING in webpack performance recommendations: \n  You can limit the size of your bundles by using import() or require.ensure to lazy load some parts of your application.\n  For more info visit https://webpack.js.org/guides/code-splitting/\n\n  app (webpack 5.112.2) compiled with 3 warnings in 33489 ms\n\nsave-worker:\n  asset save-worker.js 11.9 KiB [emitted] [minimized] (name: main) 1 related asset\n  orphan modules 58.2 KiB [orphan] 14 modules\n  ./src/game/save_worker.js + 11 modules 60.6 KiB [built] [code generated]\n  save-worker (webpack 5.112.2) compiled successfully in 609 ms\n"
+  },
+  "affected": {
+    "command": "flock -w 7200 /tmp/27agents-gate.lock npx jest --changedSince=65cf72d --runInBand --passWithNoTests",
+    "exitCode": 0,
+    "stdout": "No tests found related to files changed since \"65cf72d\".\n"
+  },
+  "frozenArtifact": {
+    "command": "sha256sum --check shots/fun-play-10/artifact.sha256",
+    "exitCode": 0,
+    "stdout": "dist/COMMITHASH: OK\ndist/LASTCOMMITDATETIME: OK\ndist/VERSION: OK\ndist/app.fdc9d23af61b0db778e0.js: OK\ndist/app.fdc9d23af61b0db778e0.js.map: OK\ndist/index.html: OK\ndist/runtime.42ef496b93112205a055.js: OK\ndist/runtime.42ef496b93112205a055.js.map: OK\ndist/save-worker.js: OK\ndist/save-worker.js.map: OK\ndist/vendors.735462fcf6f21438b365.js: OK\ndist/vendors.735462fcf6f21438b365.js.LICENSE.txt: OK\ndist/vendors.735462fcf6f21438b365.js.map: OK\n"
+  },
+  "sourceUnchanged": {
+    "command": "git diff --quiet 65cf72d -- src",
+    "exitCode": 0,
+    "stdout": ""
+  },
+  "cleanup": {
+    "browser": "Closed through Playwright API; controller exit 0.",
+    "serverPid": 102609,
+    "verifiedCwd": "/home/cp/code/tk-fun10",
+    "serverSignal": "SIGTERM",
+    "lockHolderPid": 117721,
+    "lockSignal": "SIGTERM",
+    "portCheckCommand": "ss -ltnp 'sport = :8187'",
+    "portCheckExitCode": 0,
+    "portCheckStdout": "State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\n"
+  },
+  "buildCommit": "65cf72ddd387ea93e0c49b8a6803c7f1ff8c2b55",
+  "documentation": {
+    "command": "python3 - <<'PY'\nimport json\nimport re\nimport struct\nimport subprocess\nfrom pathlib import Path\nroot=Path.cwd()\nfolder=root/'shots/fun-play-10'\nfiles=[root/'shots/fun-play-10-report.md',folder/'frame-index.md']\nlinks=0\nfor document in files:\n    for target in re.findall(r'!?\\[[^\\]]*\\]\\(([^)]+)\\)', document.read_text()):\n        if target.startswith(('http://','https://','#')): continue\n        path=(document.parent/target.split('#',1)[0]).resolve()\n        assert path.is_relative_to(root), target\n        assert path.is_file(), (document.name,target)\n        links+=1\nshots=list(folder.glob('*.png'))\nsizes=set()\nfor shot in shots:\n    with shot.open('rb') as stream: header=stream.read(24)\n    assert header[:8]==b'\\x89PNG\\r\\n\\x1a\\n', shot.name\n    sizes.add(struct.unpack('>II',header[16:24]))\ne=json.loads((folder/'evidence.json').read_text())\nassert len(shots)==len(e['frames'])==94\nassert e['seed']==e['final']['seed']==13\nassert e['elapsedGameDays']==6.875\nassert e['activelyPlayedDays']==[1,3,4,5,6,7]\nassert len(e['final']['actorChatPairs'])==5\nassert (root/'dist/COMMITHASH').read_text().strip()==e['sourceCommit']\nstaged=subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()\nassert all(name=='shots/fun-play-10-report.md' or name.startswith('shots/fun-play-10/') for name in staged)\nprint(f'Validated {links} local Markdown links.')\nprint(f'Validated {len(shots)} PNG headers at '+', '.join(f'{w}x{h}' for w,h in sorted(sizes))+'.')\nprint('Validated seed 13, 6 active days, 6.875 elapsed game days and 5 first encounters.')\nprint(f'Validated staged scope: {len(staged)} files, all inside the report/evidence paths.')\nPY",
+    "exitCode": 0,
+    "stdout": "Validated 193 local Markdown links.\nValidated 94 PNG headers at 1280x800, 1440x900.\nValidated seed 13, 6 active days, 6.875 elapsed game days and 5 first encounters.\nValidated staged scope: 99 files, all inside the report/evidence paths.\n"
+  },
+  "whitespace": {
+    "command": "git diff --cached --check",
+    "exitCode": 0,
+    "stdout": ""
+  }
+}

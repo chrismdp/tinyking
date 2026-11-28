@@ -40556,7 +40556,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.work_talk.trade_smith.base.01",
@@ -44933,7 +44934,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.work_talk.harvest.gloomy.01",
@@ -49765,7 +49767,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.field_talk.field_growing.base.01",
@@ -54579,7 +54582,7 @@
   "id": "npc.player_work_reply.home.camp.01",
   "speaker": "npc",
   "family": "player_work_reply",
-  "situation": "home",
+  "situation": "camp",
   "weight": 3,
   "bindings": {},
   "when": {
@@ -54657,7 +54660,7 @@
   "id": "npc.player_work_reply.home.camp_gloomy.01",
   "speaker": "npc",
   "family": "player_work_reply",
-  "situation": "home",
+  "situation": "camp",
   "weight": 5,
   "bindings": {},
   "when": {
@@ -54742,7 +54745,7 @@
   "id": "npc.player_work_reply.home.lean_to.01",
   "speaker": "npc",
   "family": "player_work_reply",
-  "situation": "home",
+  "situation": "lean_to",
   "weight": 3,
   "bindings": {},
   "when": {
@@ -54820,7 +54823,7 @@
   "id": "npc.player_work_reply.home.lean_to_cheerful.01",
   "speaker": "npc",
   "family": "player_work_reply",
-  "situation": "home",
+  "situation": "lean_to",
   "weight": 5,
   "bindings": {},
   "when": {
@@ -54905,7 +54908,7 @@
   "id": "npc.player_work_reply.home.hut.01",
   "speaker": "npc",
   "family": "player_work_reply",
-  "situation": "home",
+  "situation": "hut",
   "weight": 3,
   "bindings": {},
   "when": {
@@ -54983,7 +54986,7 @@
   "id": "npc.player_work_reply.home.house.01",
   "speaker": "npc",
   "family": "player_work_reply",
-  "situation": "home",
+  "situation": "house",
   "weight": 3,
   "bindings": {},
   "when": {
@@ -55061,7 +55064,7 @@
   "id": "npc.player_work_reply.home.house_hw.01",
   "speaker": "npc",
   "family": "player_work_reply",
-  "situation": "home",
+  "situation": "house",
   "weight": 5,
   "bindings": {},
   "when": {
@@ -55146,7 +55149,7 @@
   "id": "npc.player_work_reply.home.building.01",
   "speaker": "npc",
   "family": "player_work_reply",
-  "situation": "home",
+  "situation": "building",
   "weight": 3,
   "bindings": {},
   "when": {
@@ -55224,7 +55227,7 @@
   "id": "npc.player_work_reply.home.felling.01",
   "speaker": "npc",
   "family": "player_work_reply",
-  "situation": "home",
+  "situation": "felling",
   "weight": 3,
   "bindings": {},
   "when": {
@@ -55302,7 +55305,7 @@
   "id": "npc.player_work_reply.home.field.01",
   "speaker": "npc",
   "family": "player_work_reply",
-  "situation": "home",
+  "situation": "own_field_sown",
   "weight": 3,
   "bindings": {},
   "when": {
@@ -55380,7 +55383,7 @@
   "id": "npc.player_work_reply.home.field_ripe.01",
   "speaker": "npc",
   "family": "player_work_reply",
-  "situation": "home",
+  "situation": "own_field_ripe",
   "weight": 3,
   "bindings": {},
   "when": {
@@ -73265,7 +73268,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.lands_villages.other_village.proud.01",
@@ -78065,7 +78069,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.lands_beyond.went_out.base.01",
@@ -80548,7 +80553,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.lands_country.country_here.gloomy.01",
@@ -84071,7 +84077,8 @@
    "ring": "public",
    "below": "hide"
   },
-  "evasive": true
+  "evasive": true,
+  "tone": "positive"
  },
  {
   "id": "npc.family_answer.spouse.base.01",
@@ -93684,7 +93691,7 @@
   "effects": [
    {
     "op": "set_reply_purpose",
-    "purpose": "open"
+    "purpose": "player_family_reply"
    }
   ],
   "disclosure": {
@@ -93775,7 +93782,7 @@
   "effects": [
    {
     "op": "set_reply_purpose",
-    "purpose": "open"
+    "purpose": "player_family_reply"
    }
   ],
   "disclosure": {
@@ -93873,7 +93880,7 @@
   "effects": [
    {
     "op": "set_reply_purpose",
-    "purpose": "open"
+    "purpose": "player_family_reply"
    }
   ],
   "disclosure": {
@@ -93969,7 +93976,7 @@
   "effects": [
    {
     "op": "set_reply_purpose",
-    "purpose": "open"
+    "purpose": "player_family_reply"
    }
   ],
   "disclosure": {
@@ -94067,7 +94074,7 @@
   "effects": [
    {
     "op": "set_reply_purpose",
-    "purpose": "open"
+    "purpose": "player_family_reply"
    }
   ],
   "disclosure": {
@@ -94166,7 +94173,7 @@
   "effects": [
    {
     "op": "set_reply_purpose",
-    "purpose": "open"
+    "purpose": "player_family_reply"
    }
   ],
   "disclosure": {
@@ -94265,7 +94272,7 @@
   "effects": [
    {
     "op": "set_reply_purpose",
-    "purpose": "open"
+    "purpose": "player_family_reply"
    }
   ],
   "disclosure": {
@@ -94362,7 +94369,7 @@
   "effects": [
    {
     "op": "set_reply_purpose",
-    "purpose": "open"
+    "purpose": "player_family_reply"
    }
   ],
   "disclosure": {
@@ -94459,7 +94466,7 @@
   "effects": [
    {
     "op": "set_reply_purpose",
-    "purpose": "open"
+    "purpose": "player_family_reply"
    }
   ],
   "disclosure": {
@@ -97687,7 +97694,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.relationship_answer.friend.base.01",
@@ -126446,7 +126454,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.need_news.harvest.generous.01",
@@ -128027,7 +128036,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.need_news.wood_forge.known.01",
@@ -131544,7 +131554,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.need_news.none_known.proud.01",
@@ -140052,7 +140063,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.field_talk.field_growing.love.02",
@@ -140163,7 +140175,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.field_talk.field_growing.love.03",
@@ -140274,7 +140287,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.field_talk.field_growing.love.04",
@@ -140386,7 +140400,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.field_talk.field_ripe.hate.01",
@@ -140907,7 +140922,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.field_talk.field_ripe.love.02",
@@ -141011,7 +141027,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.field_talk.field_ploughed.hate.01",
@@ -141324,7 +141341,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.field_talk.field_bare.hate.01",
@@ -141642,7 +141660,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.field_talk.no_field.hate.01",
@@ -141940,7 +141959,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.work_talk.idle.hate.01",
@@ -142486,7 +142506,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.work_talk.idle.love.02",
@@ -142595,7 +142616,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.work_talk.trade_baker.hate.01",
@@ -143023,7 +143045,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.work_talk.trade_smith.hate.01",
@@ -143430,7 +143453,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "npc.work_talk.trade_carpenter.hate.01",
@@ -143837,7 +143861,8 @@
   "level": {
    "ring": "public",
    "below": "hide"
-  }
+  },
+  "tone": "positive"
  },
  {
   "id": "player.maternal_search.named_relative.base.01",
@@ -145994,12 +146019,7 @@
   },
   "text": "All right, then.",
   "facts": [],
-  "icons": [
-   {
-    "kind": "topic",
-    "key": "village"
-   }
-  ],
+  "icons": [],
   "use_key": "answer_ack:{context.encounter_number}",
   "tradeoff": {
    "risks": [],
@@ -146046,12 +146066,7 @@
   },
   "text": "Very well.",
   "facts": [],
-  "icons": [
-   {
-    "kind": "topic",
-    "key": "village"
-   }
-  ],
+  "icons": [],
   "use_key": "answer_ack:{context.encounter_number}",
   "tradeoff": {
    "risks": [],
@@ -165977,7 +165992,7 @@
   "effects": [
    {
     "op": "set_reply_purpose",
-    "purpose": "open"
+    "purpose": "arrival_reply"
    }
   ],
   "disclosure": {
@@ -167270,5 +167285,101 @@
    "below": "hide"
   },
   "score": false
+ },
+ {
+  "id": "npc.arrival_reply.fallback_answer.base.01",
+  "speaker": "npc",
+  "family": "arrival_reply",
+  "situation": "fallback_answer",
+  "weight": 1,
+  "bindings": {},
+  "when": {
+   "all": [
+    {
+     "test": "phase_is",
+     "args": {
+      "phase": "reply"
+     }
+    }
+   ],
+   "none": []
+  },
+  "tags": {
+   "require": [],
+   "forbid": [],
+   "add": [],
+   "remove": []
+  },
+  "text": "I see. You came to find your mother's family.",
+  "facts": [],
+  "icons": [],
+  "use_key": "arrival_reply:{context.encounter_number}",
+  "tradeoff": {
+   "risks": [],
+   "reveals": [],
+   "commitment": null
+  },
+  "resolve": null,
+  "effects": [],
+  "disclosure": {
+   "to": "player",
+   "people": [],
+   "events": [],
+   "requests": [],
+   "facts": []
+  },
+  "level": {
+   "ring": "public",
+   "below": "hide"
+  },
+  "tone": "neutral"
+ },
+ {
+  "id": "npc.player_family_reply.fallback_answer.base.01",
+  "speaker": "npc",
+  "family": "player_family_reply",
+  "situation": "fallback_answer",
+  "weight": 1,
+  "bindings": {},
+  "when": {
+   "all": [
+    {
+     "test": "phase_is",
+     "args": {
+      "phase": "reply"
+     }
+    }
+   ],
+   "none": []
+  },
+  "tags": {
+   "require": [],
+   "forbid": [],
+   "add": [],
+   "remove": []
+  },
+  "text": "I see. Thank you for telling me about your family.",
+  "facts": [],
+  "icons": [],
+  "use_key": "player_family_reply:{context.encounter_number}",
+  "tradeoff": {
+   "risks": [],
+   "reveals": [],
+   "commitment": null
+  },
+  "resolve": null,
+  "effects": [],
+  "disclosure": {
+   "to": "player",
+   "people": [],
+   "events": [],
+   "requests": [],
+   "facts": []
+  },
+  "level": {
+   "ring": "public",
+   "below": "hide"
+  },
+  "tone": "neutral"
  }
 ]

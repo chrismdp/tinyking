@@ -25,7 +25,7 @@ function setup({journey=false}={}) {
 const visitor=s=>Object.keys(s.ecs.planner).filter(id=>s.ecs.planner[id].world.chatVisit?.context?.campfire);
 it("uses the same two-cell minimum for a tired but available evening caller",()=>{
   const {state:s,person:n,parent,sibling}=setup();
-  s.ecs.personable[n].tiredness=1.9;
+  s.ecs.personable[n].tiredness=.8;
   for(const id of [parent,sibling])s.ecs.planner[id].world.ordered=true;
   socialHour(s);expect(visitor(s)).toEqual([n]);
 });

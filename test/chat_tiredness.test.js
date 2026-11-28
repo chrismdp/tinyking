@@ -23,7 +23,7 @@ function setup(tiredness=0,ring="public",goodwill=0) {
 }
 
 it.each([["public",0,6],["personal",45,9],["intimate",90,12]])("seeds %s rows from the other person's tiredness at both strict thresholds",(ring,goodwill,max)=>{
-  for(const [tiredness,usable] of [[0,max],[1.2,max],[1.2001,Math.floor(max/2)],[1.8,Math.floor(max/2)],[1.8001,2]]) {
+  for(const [tiredness,usable] of [[0,max],[.45,max],[.4501,Math.floor(max/2)],[.7,Math.floor(max/2)],[.7001,2]]) {
     const {state:s,player:p,person:n}=setup(tiredness,ring,goodwill);
     expect(patience(s,p,n)).toMatchObject({max,minimum:Math.min(3,usable),free:usable});
     expect(openChat(s,p,n)).toBe(true);
@@ -36,7 +36,7 @@ it.each([["public",0,6],["personal",45,9],["intimate",90,12]])("seeds %s rows fr
 });
 
 it("ends a tired person's chat sooner by filling the same visible row",()=>{
-  for(const tiredness of [0,1.3]) {
+  for(const tiredness of [0,.5]) {
     const {state:s,player:p,person:n}=setup(tiredness);
     expect(openChat(s,p,n)).toBe(true);
     const c=s.chat.active;
@@ -49,7 +49,7 @@ it("ends a tired person's chat sooner by filling the same visible row",()=>{
 });
 
 it("never matches tired fillers in previews, speech or playback, and preserves locked cells through saves and answer overflow",()=>{
-  const {state:s,player:p,person:n}=setup(1.9);
+  const {state:s,player:p,person:n}=setup(.8);
   expect(openChat(s,p,n)).toBe(true);
   const c=s.chat.active;
   speakLine(s,line("clear-opening",c.row.filter(i=>i.kind!="tired")));
@@ -71,7 +71,7 @@ it("never matches tired fillers in previews, speech or playback, and preserves l
 });
 
 it("reserves required opening room without dropping tired cells when patience is spent",()=>{
-  const {state:s,player:p,person:n}=setup(1.9);
+  const {state:s,player:p,person:n}=setup(.8);
   chatRecord(s,p,n).resting=6;
   expect(openChat(s,p,n,{openingFamily:"greeting",required:true})).toBe(true);
   expect(s.chat.active.row.filter(i=>i.kind=="tired")).toHaveLength(4);
@@ -80,7 +80,7 @@ it("reserves required opening room without dropping tired cells when patience is
 });
 
 it("keeps the original tired cells and two usable cells when regard reduces the row size",()=>{
-  const {state:s,player:p,person:n}=setup(1.9,"intimate",90);
+  const {state:s,player:p,person:n}=setup(.8,"intimate",90);
   expect(openChat(s,p,n)).toBe(true);
   speakLine(s,line("clear-opening",s.chat.active.row.filter(i=>i.kind!="tired")));
   speakLine(s,line("defy",[],{defiant:true}));
@@ -89,7 +89,7 @@ it("keeps the original tired cells and two usable cells when regard reduces the 
   expect(patience(s,p,n).max).toBeGreaterThanOrEqual(12);
 });
 
-it.each([[0,3,3],[1.3,0,3],[1.9,0,2]])("uses occupied cells consistently for starting, hints and free-cell predicates: %s",(tiredness,resting,free)=>{
+it.each([[0,3,3],[.5,0,3],[.8,0,2]])("uses occupied cells consistently for starting, hints and free-cell predicates: %s",(tiredness,resting,free)=>{
   const {state:s,player:p,person:n,tiles,parent,sibling}=setup(tiredness);
   s.intro={active:false};s.ui.show={};
   s.ecs.playable[p].known=tiles.map(id=>Hex().fromPoint(s.ecs.spatial[id]));
@@ -111,7 +111,7 @@ it.each([[0,3,3],[1.3,0,3],[1.9,0,2]])("uses occupied cells consistently for sta
 });
 
 it("still refuses someone whose planner says they need rest before setting off",()=>{
-  const {state:s,player:p,person:n}=setup(1.9);
+  const {state:s,player:p,person:n}=setup(.8);
   s.ecs.planner[n].world.feeling.tired=true;
   expect(chatUnavailable(s,p,n)).toBeTruthy();
   expect(openChat(s,p,n)).toBe(false);

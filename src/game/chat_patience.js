@@ -21,7 +21,7 @@ export function patience(s,actor,npc) {
   // Once opened, the actual locked cells are the only fatigue cost, including
   // after a save or a change in the relationship's row size.
   const fillers=c?c.row.filter(i=>i.kind=="tired").length:
-    tiredness>1.8?usualMax-2:tiredness>1.2?usualMax-Math.max(2,Math.floor(usualMax/2)):0;
+    tiredness>.7?usualMax-2:tiredness>.45?usualMax-Math.max(2,Math.floor(usualMax/2)):0;
   const max=Math.max(usualMax,fillers+2);
   const minimum=Math.min(MIN_CHAT_SLOTS,max-fillers),reserve=c?.required?2:0;
   const resting=Math.min(Math.max(0,max-fillers-reserve),r?.resting || 0),free=max-resting-fillers;

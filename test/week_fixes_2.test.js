@@ -139,9 +139,9 @@ it("keeps a failed visit recovery available after dark with low energy",()=>{
   s.ecs.playable[p].known=tiles.map(id=>require("game/hex").Hex().fromPoint(s.ecs.spatial[id]));
   s.ui.talkResult={personId:n,recovery:"move_closer"};
   const hint=require("game/guidance").openingGuidance(s);
-  expect(hint).toMatchObject({job:"move_to_here",targetId:expect.any(String)});
-  enqueueTask(s,{key:hint.job},hint.targetId);
-  expect(s.ecs.manager[p].jobs[0].job.key).toBe("move_to_here");
+  expect(hint).toMatchObject({job:"chat",targetId:n,metadata:{approachOnly:true}});
+  enqueueTask(s,{key:hint.job},hint.targetId,hint.metadata);
+  expect(s.ecs.manager[p].jobs[0]).toMatchObject({job:{key:"chat"},approachOnly:true});
 });
 
 it("a neutral pair clears the row and reveals a neutral taste without losing regard",()=>{

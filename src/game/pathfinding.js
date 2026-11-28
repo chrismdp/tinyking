@@ -1,6 +1,8 @@
 import { routeBlocked, tileContents } from "game/land_use";
 import { HEX_SIZE } from "game/map";
 import * as math from "game/math";
+import { Hex } from "game/hex";
+import { fenceFootprints, clearFencePoint, fenceRoute } from "game/fences";
 
 function opposite(side) {
   return (side + 3) % 6;
@@ -128,4 +130,53 @@ export function path(state, start, goal, stepAllowed = () => true) {
     }
   }
   return null;
+}
+
+export const navTile = (state, point) => point &&
+  (state.space[Hex().fromPoint(point)] || []).find(id => state.ecs.walkable[id]);
+
+export function crossingPoint(state, step, fences) {
+  const corners = Hex().corners().map(c => c.add(state.ecs.spatial[step.id]));
+  const a = corners[step.exit], b = corners[(step.exit + 1) % 6];
+  return [.5,.3,.7,.15,.85].map(t => math.lerp(a,b,t)).find(p => clearFencePoint(p,fences));
+}
+
+// Preflight and actual walking use the same land, tile-edge and fence rules.
+export function walkingLeg(state, from, to, start, goal, fences) {
+  return fenceRoute(state, from, to, fences, (a,b) => {
+    let previous = null;
+    const count = Math.max(1, Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/6));
+    for (let i=0; i<=count; i++) {
+      const tile = navTile(state, math.lerp(a,b,i/count));
+      if (!tile || routeBlocked(state,tile,start,goal)) return false;
+      if (previous && previous != tile && !Object.values(state.ecs.walkable[previous].neighbours).includes(tile)) return false;
+      previous = tile;
+    }
+    return true;
+  });
+}
+
+export function walkingRoute(state, from, to) {
+  const start = navTile(state,from), goal = navTile(state,to);
+  if (!start || !goal) return null;
+  const fences = fenceFootprints(state), blocked = new Set();
+  // A geometrically blocked edge may have a public bypass. Each retry removes
+  // an edge, so disconnected searches end without a time or retry limit.
+  while (true) {
+    const route = path(state,start,goal,(a,b) => !blocked.has(a+":"+b));
+    if (!route) return null;
+    let previous = from, failed = false;
+    const legs = [];
+    for (const step of route) {
+      const point = step.exit == null ? to : crossingPoint(state,step,fences);
+      const points = point && walkingLeg(state,previous,point,start,goal,fences);
+      if (!points) {
+        if (step.exit == null) return null;
+        blocked.add(step.id+":"+state.ecs.walkable[step.id].neighbours[step.exit]);
+        failed = true; break;
+      }
+      legs.push({id:step.id,points}); previous = point;
+    }
+    if (!failed) return {route,legs,point:to};
+  }
 }

@@ -6,14 +6,14 @@ import { FIELD_STATES, ownsField, harvestFits } from "game/farming";
 import { FOODS } from "game/goods";
 import { recordProduction, recordMeetingUse, completeTradeProduction, consumeStored, growthRecord } from "game/settlement_growth";
 import { resourcePermission, observeChop, customsVisitTarget, arriveCustoms, customsVisitFailed } from "game/village_customs";
-import { doorstep, speechPosition, SPEECH_REACH } from "game/conversation";
+import { chatApproach, speechPosition, SPEECH_REACH } from "game/conversation";
 import { goalEvidence } from "game/guidance";
 import { HUMAN_SPEED } from "game/locomotion";
-import { fenceFootprints, fenceRevision, fenceRoute, clearFencePoint, fenceHandoffClear } from "game/fences";
+import { fenceFootprints, fenceRevision, fenceHandoffClear } from "game/fences";
 import { leaveHome, enterHome, actualHome, nightTime } from "game/home";
 import { recordRoadUse } from "game/road_wear";
 import { designationPlants } from "game/designation";
-import { canPlaceField, reserveFieldPlot, routeBlocked } from "game/land_use";
+import { canPlaceField, reserveFieldPlot } from "game/land_use";
 import { GARDEN_CARE_TIME, GARDEN_GROWTH } from "game/household_routines";
 import { exitPoint, tileAt } from "game/travel_geometry";
 import { FUEL_TRADES, FUEL_HOURS, harvestRouteReason, fuelReady, householdFood, householdStore, favourReceiver, favourCargoAvailable, requestForTask, reasonGone, expireFavour, finishFavour, favourSource } from "game/favours";
@@ -26,7 +26,7 @@ import { chatTogether, canCourt, courtTogether } from "game/social";
 import { beginSocialSpeech } from "game/news";
 import { campfireVisitValid } from "game/campfire_visits";
 import { Hex, Grid, HEX_SIZE, TRIANGLES, triangleCenters, TRIANGLE_INTERIOR_RADIUS } from "game/map";
-import { path } from "game/pathfinding";
+import { path, crossingPoint, walkingLeg } from "game/pathfinding";
 import { give, take } from "game/holder";
 import * as math from "game/math";
 import * as time from "game/time";
@@ -78,7 +78,7 @@ function closestNavPointTo(state, point) {
   return entities[0];
 }
 
-export function walk_to(state, actorId, world, dt, firstRun, target, { plotAccess = false, handoff = false } = {}) {
+export function walk_to(state, actorId, world, dt, firstRun, target, { plotAccess = false, handoff = false, checkedRoute = null } = {}) {
   const s = state.ecs.spatial[actorId];
   if (state.ecs.haulable?.[target]?.heldBy == actorId) return Task.FINISH;
 
@@ -126,7 +126,7 @@ export function walk_to(state, actorId, world, dt, firstRun, target, { plotAcces
   };
   if (firstRun || world.routeLandUse != revision || world.routeFences != geometry) {
     delete world.fenceWaypoints;
-    world.route = path(state, closestNavPointTo(state, s), closestNavPointTo(state, targetPoint), (a,b)=>!world.blockedWalkEdges[a+":"+b]);
+    world.route = checkedRoute ? checkedRoute.map(step=>({...step})) : path(state, closestNavPointTo(state, s), closestNavPointTo(state, targetPoint), (a,b)=>!world.blockedWalkEdges[a+":"+b]);
     world.routeLandUse = revision;
     world.routeFences = geometry;
   }
@@ -138,30 +138,16 @@ export function walk_to(state, actorId, world, dt, firstRun, target, { plotAcces
   }
 
   if ("exit" in next) {
-    const corners = Hex().corners().map(c => c.add(state.ecs.spatial[next.id]));
-    const a = corners[next.exit], b = corners[(next.exit + 1) % 6];
     // An offset yard can cover the usual edge midpoint. Cross the same tile
     // edge through an open part, rather than treating transit as pen access.
-    targetPoint = [.5,.3,.7,.15,.85].map(t => math.lerp(a,b,t)).find(p => clearFencePoint(p,fences));
+    targetPoint = crossingPoint(state,next,fences);
     if (!targetPoint) return fail();
   }
 
   const segmentKey = [next.id, targetPoint.x, targetPoint.y].join(":");
   if (world.fenceSegment != segmentKey || !world.fenceWaypoints) {
     const startTile = closestNavPointTo(state,s), goalTile = closestNavPointTo(state,typeof world.target == "object" ? world.target : state.ecs.spatial[world.target]);
-    const canWalk = (a,b) => {
-      let previous = null;
-      const count = Math.max(1, Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/6));
-      for (let i=0; i<=count; i++) {
-        const point = math.lerp(a,b,i/count);
-        const tile = (state.space[Hex().fromPoint(point)] || []).find(id=>state.ecs.walkable[id]);
-        if (!tile || routeBlocked(state,tile,startTile,goalTile)) return false;
-        if (previous && previous != tile && !Object.values(state.ecs.walkable[previous].neighbours).includes(tile)) return false;
-        previous = tile;
-      }
-      return true;
-    };
-    world.fenceWaypoints = fenceRoute(state, s, targetPoint, fences, canWalk);
+    world.fenceWaypoints = walkingLeg(state,s,targetPoint,startTile,goalTile,fences);
     world.fenceSegment = segmentKey;
   }
   if (!world.fenceWaypoints) return fail();
@@ -970,7 +956,8 @@ export function approach_chat(state, actorId, world, dt, firstRun, targetId) {
   const e=state.ecs,target=e.planner[targetId];
   if(!target||e.personable[targetId]?.dead)return Task.ABORT;
   const order=jobQueueFor(e,actorId).find(j=>j.assignedId==actorId);
-  const busy=chatUnavailable(state,actorId,targetId);
+  const visiting=order || jobQueueFor(e,actorId).find(j=>j.job.key=="chat" && j.targetId==targetId);
+  const busy=chatUnavailable(state,actorId,targetId,!!visiting);
   if(busy) {
     state.ui.talkResult={personId:targetId,message:busy,availability:true};
     if(order)completeChatOrder(state,order.id);
@@ -979,15 +966,25 @@ export function approach_chat(state, actorId, world, dt, firstRun, targetId) {
   const reason=chatIntentUnavailable(state,actorId,targetId,order?.chatIntent);
   if(reason&&math.squaredDistance(e.spatial[actorId],e.spatial[targetId])<=SPEECH_REACH**2){state.ui.talkResult={personId:targetId,message:reason};return Task.ABORT;}
   const home=e.interior?.[targetId]?.buildingId;
+  if(!e.spatial[targetId])return Task.ABORT;
+  const position=e.spatial[targetId],geometry=fenceRevision(fenceFootprints(state));
+  const routeKey=[targetId,position.x,position.y,home,state.landUseRevision||0,geometry].join(":");
+  if(firstRun || world.chatRouteKey!=routeKey) {
+    world.chatRoute=chatApproach(state,actorId,targetId);world.chatRouteKey=routeKey;
+    delete world.chatWalk;
+    // A person leaving the house is now an outdoor moving target.
+    if(world.doorCall && world.doorCall.home!=home && !world.doorCall.coming)delete world.doorCall;
+  }
+  if(!world.chatRoute)return Task.ABORT;
   if(home&&home!=e.interior?.[actorId]?.buildingId || world.doorCall?.targetId==targetId) {
     if(!world.doorCall||world.doorCall.targetId!=targetId) {
-      const point=doorstep(state,home),outside=doorstep(state,home,10);
+      const {point,outside}=world.chatRoute;
       if(!point)return Task.ABORT;
       world.doorCall={targetId,home,point,outside};
     }
     const call=world.doorCall;
     if(math.squaredDistance(e.spatial[actorId],call.point)>10**2) {
-      const result=walk_to(state,actorId,world,dt,!call.walked,call.point);call.walked=true;
+      const result=walk_to(state,actorId,world,dt,!call.walked,call.point,{checkedRoute:world.chatRoute.route});call.walked=true;
       return result==Task.ABORT?result:Task.CONTINUE;
     }
     if(!call.knocked) {
@@ -1011,11 +1008,12 @@ export function approach_chat(state, actorId, world, dt, firstRun, targetId) {
     delete world.doorCall;
   } else {
     if(math.squaredDistance(e.spatial[actorId],e.spatial[targetId])>SPEECH_REACH**2) {
-      const point=speechPosition(state,actorId,targetId);if(!point)return Task.ABORT;
+      const point=world.chatRoute.point;
       const key=[targetId,point.x,point.y].join(":");
-      const result=walk_to(state,actorId,world,dt,world.chatWalk!=key,point);world.chatWalk=key;
+      const result=walk_to(state,actorId,world,dt,world.chatWalk!=key,point,{checkedRoute:world.chatRoute.route});world.chatWalk=key;
       return result==Task.ABORT?result:Task.CONTINUE;
     }
+    if(order?.approachOnly)return Task.FINISH;
     if(target.world.capturedBy!=actorId) {
       world.chatActivity=snapshotActivity(state,targetId);target.world.capturedBy=actorId;
       world.capturedAttentionOf=targetId;replan(target);

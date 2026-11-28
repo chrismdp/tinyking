@@ -71,5 +71,5 @@ export function chatReadyLabel(s, id, readyAt) {
   const days=Math.floor(readyAt)-Math.floor(s.days);
   if(s.ecs.planner[id].task?.[0]=="sleep" && hour>=6 && hour<12 && days<=1)return tomorrow?"tomorrow morning":"this morning";
   const when=days>1?`in ${days} days around `:tomorrow?"tomorrow around ":"around ";
-  return when+clock(readyAt);
+  return when+clock(Math.ceil(readyAt/HOUR-1e-6)*HOUR);
 }

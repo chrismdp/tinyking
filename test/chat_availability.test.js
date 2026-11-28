@@ -1,6 +1,6 @@
 /* global it, expect */
 import { peopleWorld } from "./support/people";
-import { chatReadyAt } from "game/chat_availability";
+import { chatReadyAt, chatReadyLabel } from "game/chat_availability";
 import { patience, recoverSlots } from "game/chat_patience";
 import { path } from "game/pathfinding";
 
@@ -115,4 +115,12 @@ it("estimates building only after all required timber is delivered", () => {
   expect(chatReadyAt(s,p,n)).toBeNull();
   s.ecs.construction.site.delivered=4;
   expect(chatReadyAt(s,p,n)).toBeCloseTo(s.days+1.5/24);
+});
+
+it("rounds a return time up to the next whole hour so nobody is told to come back early", () => {
+  const { state:s, person:n } = peopleWorld();
+  s.days = 10;
+  s.ecs.planner[n].task = ["chop_tree", "tree"];
+  expect(chatReadyLabel(s, n, 10 + 13.75/24)).toBe("around 2pm");
+  expect(chatReadyLabel(s, n, 10 + 13/24)).toBe("around 1pm");
 });

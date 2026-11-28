@@ -78,7 +78,8 @@ it.each(Object.keys(routes))("routes every authored %s line to a fitting answer 
     const {state:s,person:n}=setup(["timid","greedy","gloomy"]);
     const icons=row.icons.filter(i=>i.kind!="event").map(i=>i.kind=="person"?{kind:"person",personId:n}:i);
     const answer=exchange(s,row,icons);
-    expect([...routes[family],"answer_acknowledged"]).toContain(answer.family);
+    const initiative=purpose=="open"||family=="direct_answer"&&purpose=="answer_acknowledged";
+    expect([...routes[family],"answer_acknowledged",...(initiative?["own_news","visit_news","event_news","work_talk","season_talk"]:[])]).toContain(answer.family);
     if(s.chat.active.lastPops.some(p=>p.amount<0)) {
       expect(answer.tone).toBe("negative");
       expect(answer.text).not.toMatch(/lovely day|pleased to meet|a bit of company cheers|ha! they can have mine/i);
@@ -92,6 +93,8 @@ it("audits every player-line family in the catalogue",()=>{
 
 it.each(["player_match","reply_match","mixed_matches"])("keeps negative weather reactions and reply words together: %s",where=>{
   const {state:s,person:n}=setup(["timid","cheerful"]),c=s.chat.active;
+  // This is an unsolicited weather topic; invited topics have their own tests.
+  c.transcript[0].icons=[];
   const icons=[{kind:"topic",key:"season"}];
   if(where=="player_match")c.row=[...icons];
   if(where=="mixed_matches") {

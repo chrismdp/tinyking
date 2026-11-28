@@ -1,0 +1,22 @@
+[
+  {
+    "source": "reply-accept-12:shots/accept-12/09-03-geoffrey-ordinary-answer.png",
+    "gitBlob": "e0c3cdfdc0954134f30724b0da7022c9e4136540",
+    "sha256": "27920e7054475da232f64eb3392fc08546c9961a842720d87bf345619de4e729"
+  },
+  {
+    "source": "reply-accept-12:shots/accept-12/17-06-aldith-camp.png",
+    "gitBlob": "367bfe63c924a443d3d957d76afe86a05dcaf6e3",
+    "sha256": "78bc9c337f0f7cf27aa3e0653aef88a5e1104ec283407b9b0de075e529879f59"
+  },
+  {
+    "source": "reply-accept-12:shots/accept-12/40-11-humphrey-clear-weather.png",
+    "gitBlob": "e88bdbcce2a39a3ac2be9d08f0291eda32598396",
+    "sha256": "2edadd63dd4a48001af8f9ca0a15ec3f48f2394e80ff2ba350f53830a6a811cd"
+  },
+  {
+    "source": "reply-accept-12:shots/accept-12/41-11-humphrey-clear-transcript.png",
+    "gitBlob": "ebe851ebc8bb5d928c96862dac031a331f43a73b",
+    "sha256": "bc7a0a304c2c9269a66be6f349a81a2a516a5a8b4881ade70cccded5c2a1e8f8"
+  }
+]

@@ -1,0 +1,4 @@
+ba7beec7e5a52c34397693ac89e4933960854886e99ed77776fddf473ef1bb60  src/game/chat.js
+ac05233530e72ca9534fc4434bd825cd5311caba101be76634885dbb406d291a  test/chat_replies.test.js
+915eff283eb36bc92dcd24632fc8936fb0196c8c925057cc4530d8f168a6dbe0  test/chat_reply_findings.test.js
+9447638e0353a67761a6306f374e546ca9ea8045557fe32c4ece52fc9fbb4b3f  test/week_fixes_2.test.js

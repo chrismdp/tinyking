@@ -1,0 +1,18 @@
+{
+  "command": [
+    "flock",
+    "-w",
+    "7200",
+    "/tmp/27agents-gate-2.lock",
+    "npx",
+    "jest",
+    "--runInBand",
+    "--runTestsByPath",
+    "test/chat_reply_findings.test.js",
+    "test/chat_replies.test.js",
+    "test/week_fixes_2.test.js"
+  ],
+  "exitCode": 0,
+  "seconds": 8.62383773700276,
+  "output": "\nTest Suites: 3 passed, 3 total\nTests:       90 passed, 90 total\nSnapshots:   0 total\nTime:        7.306 s\nRan all test suites within paths \"test/chat_reply_findings.test.js\", \"test/chat_replies.test.js\", \"test/week_fixes_2.test.js\".\n"
+}

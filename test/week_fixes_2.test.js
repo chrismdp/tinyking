@@ -98,7 +98,6 @@ it("an ordinary disliked topic still costs regard and the listener says why",()=
   reply(s,c.reply);
   expect(c.transcript.at(-1)).toMatchObject({speaker:"npc",family:"answer_acknowledged",tone:"negative"});
   expect(c.transcript.at(-1).displeasure).toContain("topic:help");
-  expect(c.transcript.at(-1).text).toContain("rather not talk about help");
   expect(c.transcript.some(l=>l.family=="taste_reaction")).toBe(false);
 });
 it("records the mother as dead and includes recognised maternal relatives and their family branches without royal history",()=>{

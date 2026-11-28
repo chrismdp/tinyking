@@ -37,13 +37,30 @@ function supportiveExchange(c,line) {
     line.family=="mood_reply" && line.situation=="guarded" ||
     line.family=="answer_acknowledged" && c.question?.family=="mood_reply" && c.question?.situation=="guarded";
 }
+function invitedTopic(c,icon) {
+  return icon.kind=="topic" && c.invitedTopics?.includes(icon.key);
+}
 function tasteObjection(s,c,icons) {
-  const moods={guarded:"I would rather we spoke plainly than kept things guarded.",grumbling:"I do not care for grumbling.",cheerful:"I am not feeling cheerful. I would rather have a quiet moment.",joking:"I do not feel like joking."};
-  return [...new Map(icons.map(i=>[iconKey(i),i])).values()].map(i=>{
-    if(i.kind=="mood")return moods[i.key];
-    const subject=i.kind=="topic"?TOPICS[i.key].toLowerCase():i.personId==c.npcId?"myself":i.personId==c.actorId?"you":displayName(s,i.personId);
-    return `I would rather not talk about ${subject} just now.`;
-  }).join(" ");
+  const topics={...TOPICS,season:"the weather"};
+  const moods={guarded:"keeping things guarded",grumbling:"grumbling",cheerful:"cheerful talk",joking:"joking"};
+  const subjects=[...new Map(icons.map(i=>[iconKey(i),i])).values()].map(i=>
+    i.kind=="mood"?moods[i.key]:i.kind=="topic"?topics[i.key].toLowerCase():i.personId==c.npcId?"my own affairs":i.personId==c.actorId?"your own business":displayName(s,i.personId));
+  const subject=subjects.length<2?subjects[0]:subjects.slice(0,-1).join(", ")+" and "+subjects.at(-1);
+  const wording=icons.every(i=>i.kind=="mood"&&i.key==icons[0].key)?{
+    guarded:["I would rather we spoke plainly than kept things guarded.","I'd sooner hear plain words.","There's no need to be so guarded with me."],
+    grumbling:["I do not care for grumbling.","I've heard enough grumbling for now.","Could we leave the grumbling for another day?"],
+    cheerful:["I am not feeling cheerful just now.","I'd rather have a quiet moment.","I've little cheer in me today."],
+    joking:["I do not feel like joking.","I'm in no mood for jokes.","Save the jokes for another day."]
+  }[icons[0].key]:[
+    `I'd rather leave ${subject} alone for now.`,
+    `I've little wish to discuss ${subject} today.`,
+    `Could we speak of something besides ${subject}?`
+  ];
+  const recent=(s.chat.recentNpc[c.actorId].taste_objection ||= []);
+  const fresh=[0,1,2].filter(i=>!recent.includes(i));
+  const choice=fresh[Math.floor(hashUnit(`${s.peopleSeed}:objection:${c.npcId}:${c.encounter}:${c.transcript.length}`)*fresh.length)];
+  recent.push(choice);recent.splice(0,Math.max(0,recent.length-2));
+  return wording[choice];
 }
 // Levels refer to the NPC's directional relationship with this player. Standing
 // is local to that NPC's village, and an explicit departure revokes it.
@@ -164,7 +181,7 @@ function pickNpc(s,c,family,realOnly=false) {
   if(family=="favour_progress"&&c.question?.requestId)rows=rows.filter(l=>l.b.request?.id==c.question.requestId);
   // Resolve tone before choosing wording. A warm factual variant can yield to
   // neutral wording of the same fact; tastes and matching still score normally.
-  rows=rows.filter(l=>l.tone!="positive"||!(c.lastPops?.some(p=>p.amount<0)||rowAfter(c,l).popped.some(i=>iconScore(s,i,c.actorId,c.npcId)<0)));
+  rows=rows.filter(l=>l.tone!="positive"||!(c.lastPops?.some(p=>p.amount<0)||rowAfter(c,l).popped.some(i=>!invitedTopic(c,i)&&iconScore(s,i,c.actorId,c.npcId)<0)));
   rows=variants(s,c,rows);
   if(family=="work_talk"&&c.question?.family=="work_question") {
     const trade="trade_"+s.ecs.profession?.[c.npcId]?.trade;
@@ -375,7 +392,12 @@ export function speakLine(s,line) {
   }
   const risk=lineRisk(s,c,line);
   if(risk&&line.level.below=="hide")return false;
-  if(line.speaker=="player") {c.lastPops=[];delete c.reply;}
+  if(line.speaker=="player") {
+    c.lastPops=[];delete c.reply;
+    // Only the first answer accepts the topics their opener invited. Keep this
+    // through the NPC reply too, since either speaker may complete the pair.
+    c.invitedTopics=c.transcript.some(l=>l.speaker=="player")?[]:c.transcript.flatMap(l=>l.icons).filter(i=>i.kind=="topic"&&line.icons.some(x=>iconKey(x)==iconKey(i))).map(i=>i.key);
+  }
   const snapshot=()=>({row:c.row.map(i=>({...i})),regard:s.ecs.relationships[c.npcId]?.known[c.actorId]?.goodwill||0,learned:JSON.parse(JSON.stringify(s.knowledge?.[c.actorId]?.people?.[c.npcId]||{}))});
   const before=snapshot();
   const {row,popped}=rowAfter(c,{...line,risk}),pops=[];
@@ -387,6 +409,7 @@ export function speakLine(s,line) {
   for(const i of popped) {
     if(initiative)continue;
     const score=iconScore(s,i,c.actorId,c.npcId),raw=score;
+    if(raw<0&&invitedTopic(c,i))continue;
     const amount=supportiveExchange(c,line)?Math.max(0,raw):raw;
     if(line.score!==false && !(line.family=="flirt"&&courtingToday(s,c.actorId,c.npcId)) && !(line.family=="flirt_reply"&&c.romanceResult?.grew===false)) {
       addGoodwill(s,c.actorId,c.npcId,amount);pops.push({...i,score,amount,listenerId:c.npcId});
@@ -470,10 +493,15 @@ export function speakLine(s,line) {
 export function reply(s,requested) {
   const c=s.chat.active;c.phase="reply";
   let line;
+  const open=["open","player_introduction_or_open","practical","favour_choice"].includes(requested) || requested=="answer_acknowledged"&&c.question?.family=="direct_answer";
   if(requested=="gossip_reaction" && eventById(s,c.toldEventId)?.type=="death")line=pickNpc(s,c,"death_reaction");
-  if(!line&&c.finishAfterReply&&["open","practical"].includes(requested))line=pickNpc(s,c,"answer_acknowledged");
+  if(!line&&c.finishAfterReply&&open)line=pickNpc(s,c,"answer_acknowledged");
   if(!line&&requested=="need_news")line=pickNpc(s,c,"favour_ask",true);
-  if(!line&&requested&&!["open","player_introduction_or_open","practical","favour_choice"].includes(requested))line=pickNpc(s,c,requested);
+  if(!line&&requested&&!open)line=pickNpc(s,c,requested);
+  if(!line&&open)for(const family of ["own_news","visit_news","event_news","work_talk","season_talk"]) {
+    line=pickNpc(s,c,family,["own_news","visit_news","event_news"].includes(family));
+    if(line)break;
+  }
   if(!line)line=pickNpc(s,c,"answer_acknowledged");
   if(line){speakLine(s,line);noteExhausted(s,c,line);
     if(requested=="maternal_recognition"&&firstFamilyRequest(s,c.actorId,c.npcId)) {

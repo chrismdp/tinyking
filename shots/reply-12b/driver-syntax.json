@@ -1,0 +1,10 @@
+{
+  "command": [
+    "node",
+    "--check",
+    "shots/reply-12b/play.cjs"
+  ],
+  "exitCode": 0,
+  "seconds": 0.07319308000296587,
+  "output": ""
+}

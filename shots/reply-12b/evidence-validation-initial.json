@@ -1,0 +1,9 @@
+{
+  "command": [
+    "python3",
+    "shots/reply-12b/validate.py"
+  ],
+  "exitCode": 1,
+  "seconds": 0.19994208600110142,
+  "output": "Traceback (most recent call last):\n  File \"/home/cp/code/tk-reply-12/shots/reply-12b/validate.py\", line 10, in <module>\n    assert (report.parent/link).is_file(),link\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ?:\\s|$\n"
+}

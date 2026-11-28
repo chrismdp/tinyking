@@ -1,0 +1,143 @@
+FAIL test/chat_reply_findings.test.js
+  ● volunteers real own news after a open answer
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "event-1"
+    Received string:    "npc.own_news.death.guarded.01"
+
+      67 |   const spoken=answer(s,c,[],purpose,{family:"direct_answer",situation:"fallback_answer_wellbeing"});
+      68 |   expect(spoken.family).toBe("own_news");
+    > 69 |   expect(spoken.id).toContain(event.id);
+         |                     ^
+      70 | });
+      71 |
+      72 | it("uses a neutral acknowledgement when no real continuation remains",()=>{
+
+      at test/chat_reply_findings.test.js:69:21
+
+  ● volunteers real own news after a practical answer
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "event-1"
+    Received string:    "npc.own_news.death.guarded.01"
+
+      67 |   const spoken=answer(s,c,[],purpose,{family:"direct_answer",situation:"fallback_answer_wellbeing"});
+      68 |   expect(spoken.family).toBe("own_news");
+    > 69 |   expect(spoken.id).toContain(event.id);
+         |                     ^
+      70 | });
+      71 |
+      72 | it("uses a neutral acknowledgement when no real continuation remains",()=>{
+
+      at test/chat_reply_findings.test.js:69:21
+
+  ● volunteers real own news after a answer_acknowledged answer
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "event-1"
+    Received string:    "npc.own_news.death.guarded.01"
+
+      67 |   const spoken=answer(s,c,[],purpose,{family:"direct_answer",situation:"fallback_answer_wellbeing"});
+      68 |   expect(spoken.family).toBe("own_news");
+    > 69 |   expect(spoken.id).toContain(event.id);
+         |                     ^
+      70 | });
+      71 |
+      72 | it("uses a neutral acknowledgement when no real continuation remains",()=>{
+
+      at test/chat_reply_findings.test.js:69:21
+
+FAIL test/chat_replies.test.js
+  ● routes every authored referral_reply line to a fitting answer or neutral acknowledgement
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "work_talk"
+    Received array: ["open", "answer_acknowledged"]
+
+      79 |     const icons=row.icons.filter(i=>i.kind!="event").map(i=>i.kind=="person"?{kind:"person",personId:n}:i);
+      80 |     const answer=exchange(s,row,icons);
+    > 81 |     expect([...routes[family],"answer_acknowledged"]).toContain(answer.family);
+         |                                                       ^
+      82 |     if(s.chat.active.lastPops.some(p=>p.amount<0)) {
+      83 |       expect(answer.tone).toBe("negative");
+      84 |       expect(answer.text).not.toMatch(/lovely day|pleased to meet|a bit of company cheers|ha! they can have mine/i);
+
+      at test/chat_replies.test.js:81:55
+
+  ● routes every authored direct_answer line to a fitting answer or neutral acknowledgement
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "work_talk"
+    Received array: ["answer_acknowledged", "guarded_acknowledged", "arrival_reply", "answer_acknowledged"]
+
+      79 |     const icons=row.icons.filter(i=>i.kind!="event").map(i=>i.kind=="person"?{kind:"person",personId:n}:i);
+      80 |     const answer=exchange(s,row,icons);
+    > 81 |     expect([...routes[family],"answer_acknowledged"]).toContain(answer.family);
+         |                                                       ^
+      82 |     if(s.chat.active.lastPops.some(p=>p.amount<0)) {
+      83 |       expect(answer.tone).toBe("negative");
+      84 |       expect(answer.text).not.toMatch(/lovely day|pleased to meet|a bit of company cheers|ha! they can have mine/i);
+
+      at test/chat_replies.test.js:81:55
+
+  ● keeps negative weather reactions and reply words together: player_match
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      101 |   }
+      102 |   const answer=exchange(s,player("season_talk","named"),icons);
+    > 103 |   expect(c.lastPops.some(p=>p.amount<0)).toBe(true);
+          |                                          ^
+      104 |   expect(answer.displeasure).toContain("topic:season");
+      105 |   expect(answer.tone).toBe("negative");
+      106 |   expect(answer.text).not.toMatch(/lovely|fine day|can't complain|cheers|well done|pleased/i);
+
+      at test/chat_replies.test.js:103:42
+
+  ● keeps negative weather reactions and reply words together: reply_match
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      101 |   }
+      102 |   const answer=exchange(s,player("season_talk","named"),icons);
+    > 103 |   expect(c.lastPops.some(p=>p.amount<0)).toBe(true);
+          |                                          ^
+      104 |   expect(answer.displeasure).toContain("topic:season");
+      105 |   expect(answer.tone).toBe("negative");
+      106 |   expect(answer.text).not.toMatch(/lovely|fine day|can't complain|cheers|well done|pleased/i);
+
+      at test/chat_replies.test.js:103:42
+
+  ● keeps negative weather reactions and reply words together: mixed_matches
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      101 |   }
+      102 |   const answer=exchange(s,player("season_talk","named"),icons);
+    > 103 |   expect(c.lastPops.some(p=>p.amount<0)).toBe(true);
+          |                                          ^
+      104 |   expect(answer.displeasure).toContain("topic:season");
+      105 |   expect(answer.tone).toBe("negative");
+      106 |   expect(answer.text).not.toMatch(/lovely|fine day|can't complain|cheers|well done|pleased/i);
+
+      at test/chat_replies.test.js:103:42
+
+Test Suites: 2 failed, 2 total
+Tests:       8 failed, 68 passed, 76 total
+Snapshots:   0 total
+Time:        5.767 s, estimated 8 s
+Ran all test suites within paths "test/chat_reply_findings.test.js", "test/chat_replies.test.js".

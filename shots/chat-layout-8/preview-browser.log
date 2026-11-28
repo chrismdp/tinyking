@@ -1,0 +1,19 @@
+STARTUP menu ready after 2.445 seconds
+STARTUP character/world ready after 90.631 seconds
+CANDIDATES []
+APPROACH {
+  person: 'terrain5_3-person-4147',
+  moves: [
+    'terrain5_3-789',
+    'terrain5_3-744',
+    'terrain5_3-699',
+    'terrain5_3-698',
+    'terrain5_3-697',
+    'terrain5_3-696'
+  ],
+  indoors: false
+} DAY 0.3763888888888889
+CHAT approach terrain5_3-person-4147
+Error: Chat approach ended without a panel: {"day":0.3798611111111111,"result":{"personId":"terrain5_3-person-4147","message":"They are on their way somewhere. Try after they arrive, or chat with another neighbour.","availability":true,"recovery":null}}
+    at waitForChatPanel (/home/cp/code/tk-chat8/scripts/acceptance-selection.js:105:57)
+    at async /home/cp/code/tk-chat8/shots/chat-layout-8/inspect.cjs:26:3

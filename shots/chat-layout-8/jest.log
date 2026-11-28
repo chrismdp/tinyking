@@ -1,0 +1,6 @@
+
+Test Suites: 5 passed, 5 total
+Tests:       88 passed, 88 total
+Snapshots:   0 total
+Time:        21.358 s
+Ran all test suites within paths "test/chat.test.js", "test/chat_answers.test.js", "test/chat_row_rules.test.js", "test/chat_tiredness.test.js", "test/chat_own_question.test.js".

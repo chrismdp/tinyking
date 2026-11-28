@@ -1,0 +1,22 @@
+{
+  "base": "49ef0dcc7330f44dd6ef88cb0b41025db58a73b4",
+  "files": {
+    "dist/COMMITHASH": "60781527e6314c7223ac009be93e8de749df2ce967d7fc0afcb0b386d59b5d02",
+    "dist/LASTCOMMITDATETIME": "99e5a1de9218ac8defe889cd5b527bb7a8af56e967e80a8c9e9746c594fbcf77",
+    "dist/VERSION": "688df50335cc9e6e746bb09d2793ada7c96be2cdbc96cc29e5b7cace7c39c82a",
+    "dist/app.feb2d8c60772f0e56c49.js": "4d248168521f012998ed4665843b0edfa622e2cd9826db5bf1545ede86a056f6",
+    "dist/app.feb2d8c60772f0e56c49.js.map": "9fc3bd8466291471a9bb351e60d9128dd46fa4bf5cfdda307e8dcabb9f141425",
+    "dist/index.html": "44a093cc8037e52b176b2168624a7c9ff7c1dddfcc3e8cb09cae27d23fb6385e",
+    "dist/runtime.42ef496b93112205a055.js": "d793d8a5c309165daeeb8df3b48f6e82d52c7b9eb5224c069e49a454b4587e89",
+    "dist/runtime.42ef496b93112205a055.js.map": "b3399636438a56cb0409b7cc3b9b8a77c5117c3e0efc626659d8dcd530674fde",
+    "dist/save-worker.js": "1771d063b5b2ca8cd9af234cc82827ddd4e72a477ecb649c31be2e2c1678ca65",
+    "dist/save-worker.js.map": "d84e2d517c26dd32fa5ae0ca5c3678d8a1de360775fc472e6f1c6616ea2a84f4",
+    "dist/vendors.735462fcf6f21438b365.js": "7b737c2e7e2a692385aa9937ea91c1afeff9498ed486b430ccd4a49b963bb18d",
+    "dist/vendors.735462fcf6f21438b365.js.LICENSE.txt": "66897ac1545bae10b3c68cfcfd5f5e6b479fb741d20099e807aa2e302c1ee664",
+    "dist/vendors.735462fcf6f21438b365.js.map": "61c26162920cd2fe1bfef93a8cf4217df3f0f9f8f8b22c3e5dc4b69add2a5941"
+  },
+  "source": {
+    "src/components/chat_panel.js": "7ab40f19105735d64e0d20b2a6ca19c87bf4abf7378889086cac0b8841644903",
+    "src/style.scss": "36b8212fc8b6732f398012d3008006cf08237dbff73f5791179de8cd6fa96bab"
+  }
+}

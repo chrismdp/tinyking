@@ -1,0 +1,9 @@
+{
+  "command": [
+    "sha256sum",
+    "--check",
+    "shots/reply-12/artifact.sha256"
+  ],
+  "exitCode": 0,
+  "output": "dist/COMMITHASH: OK\ndist/LASTCOMMITDATETIME: OK\ndist/VERSION: OK\ndist/app.4745a628c343883fd306.js: OK\ndist/app.4745a628c343883fd306.js.map: OK\ndist/index.html: OK\ndist/runtime.42ef496b93112205a055.js: OK\ndist/runtime.42ef496b93112205a055.js.map: OK\ndist/save-worker.js: OK\ndist/save-worker.js.map: OK\ndist/vendors.735462fcf6f21438b365.js: OK\ndist/vendors.735462fcf6f21438b365.js.LICENSE.txt: OK\ndist/vendors.735462fcf6f21438b365.js.map: OK\n"
+}

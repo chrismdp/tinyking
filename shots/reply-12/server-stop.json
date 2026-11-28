@@ -1,0 +1,7 @@
+{
+  "pid": 142176,
+  "cwd": "/home/cp/code/tk-reply-12",
+  "command": "python3 scripts/serve-frozen.py dist --port 8192",
+  "signal": "SIGTERM",
+  "ports8080to8082": "untouched"
+}

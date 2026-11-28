@@ -1,0 +1,9 @@
+{
+  "command": [
+    "sha256sum",
+    "--check",
+    "shots/reply-12/source.sha256"
+  ],
+  "exitCode": 0,
+  "output": "src/game/chat.js: OK\nsrc/data/conversation_lines.json: OK\ndocs/conversations.md: OK\ntest/chat_replies.test.js: OK\ntest/week_fixes_2.test.js: OK\n"
+}

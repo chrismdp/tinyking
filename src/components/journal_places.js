@@ -28,7 +28,7 @@ export function ComingFair() {
 }
 export function RestChoice({onRest,disabled=false}) {
   const s=React.useContext(GameState),f=upcomingFestival(s),tonight=Math.floor(f.day)==Math.floor(s.days);
-  return <span className="rest-choice"><button disabled={disabled} onClick={onRest}>Rest · sleep until morning</button><small>Go home and sleep until morning.{tonight&&<> Tonight: {f.title} · {clock(f.day)}–11pm.</>}</small></span>;
+  return <span className="rest-choice"><button disabled={disabled} onClick={onRest}>Rest · go home and sleep</button><small>Daytime sleep lasts at least six hours. Night sleep lasts until morning.{tonight&&<> Tonight: {f.title} · {clock(f.day)}–11pm.</>}</small></span>;
 }
 RestChoice.propTypes={onRest:PropTypes.func.isRequired,disabled:PropTypes.bool};
 export function EarnedMilestones() {

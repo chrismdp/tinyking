@@ -1,0 +1,37 @@
+{
+  "browser": {
+    "command": "TMPDIR=/home/cp/code/tk-court20/shots/accept-20/runtime flock -w 7200 /tmp/27agents-gate-2.lock node shots/accept-20/play.cjs",
+    "pid": 249890,
+    "closeMessage": "CLOSED",
+    "exit": 0,
+    "note": "The console process exited 0 after EOF following browser closure."
+  },
+  "source": {
+    "command": "sha256sum --check shots/accept-20/source-before.sha256",
+    "exit": 0,
+    "output": "source-check.log"
+  },
+  "artifact": {
+    "command": "sha256sum --check shots/accept-20/artifact-before.sha256",
+    "exit": 0,
+    "output": "artifact-check.log"
+  },
+  "server": {
+    "pid": 249607,
+    "commandAtStart": [
+      "python3",
+      "scripts/serve-frozen.py",
+      "dist",
+      "--port",
+      "8208"
+    ],
+    "cwdAtStart": "/home/cp/code/tk-court20",
+    "absentBeforeCleanup": true,
+    "cleanupSignalSent": false,
+    "owningExecExit": 143,
+    "port": 8208,
+    "connect_ex": 111,
+    "listenerAbsent": true,
+    "note": "The saved server PID was already absent when cleanup read /proc. No signal was sent to another process."
+  }
+}

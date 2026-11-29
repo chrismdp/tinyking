@@ -1,0 +1,6 @@
+{
+  "command": "node --check shots/accept-20/play.cjs",
+  "exit": 0,
+  "stdout": "",
+  "stderr": ""
+}

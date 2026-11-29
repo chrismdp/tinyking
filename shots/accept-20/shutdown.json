@@ -1,0 +1,18 @@
+{
+  "pid": 249607,
+  "commandAtStart": [
+    "python3",
+    "scripts/serve-frozen.py",
+    "dist",
+    "--port",
+    "8208"
+  ],
+  "cwdAtStart": "/home/cp/code/tk-court20",
+  "absentBeforeCleanup": true,
+  "cleanupSignalSent": false,
+  "owningExecExit": 143,
+  "port": 8208,
+  "connect_ex": 111,
+  "listenerAbsent": true,
+  "note": "The saved server PID was already absent when cleanup read /proc. No signal was sent to another process."
+}

@@ -1,0 +1,34 @@
+{
+  "frames": 36,
+  "pngFiles": 36,
+  "allScreenshots1440x1000": true,
+  "seeds": [
+    13
+  ],
+  "startDay": 0.375,
+  "endDay": 7.25,
+  "pageErrors": [],
+  "consoleErrors": [
+    {
+      "utc": "2026-11-29T04:02:42.692Z",
+      "consoleError": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "location": {
+        "url": "http://127.0.0.1:8208/favicon.ico",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    }
+  ],
+  "driverErrors": [
+    "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /WoodOn the ground/ })\u001b[22m\n",
+    "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Close', exact: true })\u001b[22m\n",
+    "locator.click: Error: strict mode violation: getByRole('button', { name: 'Chat with Cecily Bobarin', exact: true }) resolved to 2 elements:\n    1) <button>Chat with Cecily Bobarin</button> aka getByRole('dialog', { name: 'Cecily Bobarin\\'s panel' }).getByRole('button', { name: 'Chat with Cecily Bobarin' })\n    2) <button>Chat with Cecily Bobarin</button> aka getByRole('dialog', { name: 'Journal' }).getByRole('button', { name: 'Chat with Cecily Bobarin' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Chat with Cecily Bobarin', exact: true })\u001b[22m\n",
+    "locator.scrollIntoViewIfNeeded: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Then you are my nephew! Your mother is my own kin. Welcome, child; you have found family here.', { exact: true })\u001b[22m\n"
+  ],
+  "recordedWaitTimeouts": 15,
+  "missingOptionalScreenshot": 36,
+  "sourceFilesVerified": 200,
+  "compiledFilesVerified": 13
+}

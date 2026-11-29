@@ -1,0 +1,5 @@
+Verified owned frozen server PID 238019 in /home/cp/code/tk-talk20.
+Command: python3 scripts/serve-frozen.py dist --port 8206
+Sent SIGTERM to PID 238019.
+Frozen server command returned exit 143, with literal output: Terminated
+Browser driver returned exit 0 after closing Chromium.

@@ -1,0 +1,6 @@
+
+Test Suites: 3 passed, 3 total
+Tests:       25 passed, 25 total
+Snapshots:   0 total
+Time:        1.637 s, estimated 5 s
+Ran all test suites within paths "test/chat_reply_findings.test.js", "test/festival_opening.test.js", "test/season_personal.test.js".

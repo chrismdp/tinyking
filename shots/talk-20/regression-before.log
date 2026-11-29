@@ -1,0 +1,207 @@
+FAIL test/chat_reply_findings.test.js
+  ● excludes a shared quarrel from volunteered own news but keeps news with someone else
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      117 |   c.phase="reply";
+      118 |   const candidates=lineCandidates(s,c,"own_news","npc");
+    > 119 |   expect(candidates.some(l=>l.b.event?.id==shared.id)).toBe(false);
+          |                                                        ^
+      120 |   expect(candidates.some(l=>l.b.event?.id==other.id)).toBe(true);
+      121 | });
+      122 |
+
+      at test/chat_reply_findings.test.js:119:56
+
+  ● excludes a shared reconciliation from volunteered own news but keeps news with someone else
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      117 |   c.phase="reply";
+      118 |   const candidates=lineCandidates(s,c,"own_news","npc");
+    > 119 |   expect(candidates.some(l=>l.b.event?.id==shared.id)).toBe(false);
+          |                                                        ^
+      120 |   expect(candidates.some(l=>l.b.event?.id==other.id)).toBe(true);
+      121 | });
+      122 |
+
+      at test/chat_reply_findings.test.js:119:56
+
+  ● excludes a shared marriage from volunteered own news but keeps news with someone else
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      117 |   c.phase="reply";
+      118 |   const candidates=lineCandidates(s,c,"own_news","npc");
+    > 119 |   expect(candidates.some(l=>l.b.event?.id==shared.id)).toBe(false);
+          |                                                        ^
+      120 |   expect(candidates.some(l=>l.b.event?.id==other.id)).toBe(true);
+      121 | });
+      122 |
+
+      at test/chat_reply_findings.test.js:119:56
+
+  ● binds an answer's objection to its question, excluding incidental portrait matches
+
+    expect(received).toBeUndefined()
+
+    Received: ["person:8"]
+
+      126 |   const spoken=answer(s,c,[topic("village")],"lands_villages",{family:"lands_question",situation:"villages"});
+      127 |   expect(c.lastPops.some(p=>p.kind=="person"&&p.personId==n&&p.amount<0)).toBe(true);
+    > 128 |   expect(spoken.displeasure).toBeUndefined();
+          |                              ^
+      129 |   expect(spoken.family).toBe("lands_villages");
+      130 | });
+      131 |
+
+      at Object.<anonymous> (test/chat_reply_findings.test.js:128:30)
+
+FAIL test/season_personal.test.js
+  ● keeps a completed shelter and accepted gift ahead of aggregate work in a busy recap
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "id": "shelter:home:lean-to",
+    -   "section": "player",
+    +   "id": "event-2",
+    +   "section": "life",
+      }
+
+      13 |   const lines=seasonLines(s,0);
+      14 |   expect(lines).toHaveLength(SEASON_PAGE_LINES);
+    > 15 |   expect(lines[0]).toMatchObject({id:"shelter:home:lean-to",section:"player"});
+         |                    ^
+      16 |   expect(lines[1]).toMatchObject({id:gift.id,section:"player",eventIds:[gift.id]});
+      17 |   expect(lines.findIndex(l=>l.id=="harvest")).toBeGreaterThan(1);
+      18 |   expect(seasonLines(s,1)).toEqual([]);
+
+      at Object.<anonymous> (test/season_personal.test.js:15:20)
+
+  ● selects one significant gift, preferring a personal possession over repeated ordinary gifts
+
+    TypeError: Cannot read properties of undefined (reading 'keepsake')
+
+      109 |     items: [...items],
+      110 |     ...(state.newsModel?{hexKey:personHex(state,people[0]) || state.map?.worldKey || state.travel?.active,awareness:{status:"private",knowers:[],villages:[],hexes:[]}}:{}),
+    > 111 |     ...(type == "gift" ? { gifts: items.map(id => ({ id, type: state.ecs.good[id]?.type, ownerId: state.ecs.controllable[id]?.controllerId })), positions: Object.fromEntries(people.filter(id => state.ecs.spatial?.[id]).map(id =>
+          |                                                                              ^
+      112 |       [id, { x: state.ecs.spatial[id].x, y: state.ecs.spatial[id].y }])) } : {}), ...details };
+      113 |   if(EVENT_TYPES[type]?.affected)event.affected=affectedParties(state,event);
+      114 |   state.events.push(event);
+
+      at src/game/events.js:111:78
+          at Array.map (<anonymous>)
+      at recordEvent (src/game/events.js:111:41)
+      at Object.<anonymous> (test/season_personal.test.js:24:29)
+
+FAIL test/festival_opening.test.js
+  ● leaves a fitting introduction after a tired guest's festival opener on day 6.8
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      15 |   expect(c.transcript[0].family).toBe("festival");
+      16 |   expect(c.row.some(i=>i.kind=="tired")).toBe(true);
+    > 17 |   expect(chatChoices(s).some(l=>l.family=="introduction"&&previewLine(s,l).fits)).toBe(true);
+         |                                                                                   ^
+      18 | });
+      19 |
+      20 | it("refreshes festival shortcuts when guests leave the current candidate list",()=>{
+
+      at test/festival_opening.test.js:17:83
+
+  ● leaves a fitting introduction after a tired guest's festival opener on day 13.8
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      15 |   expect(c.transcript[0].family).toBe("festival");
+      16 |   expect(c.row.some(i=>i.kind=="tired")).toBe(true);
+    > 17 |   expect(chatChoices(s).some(l=>l.family=="introduction"&&previewLine(s,l).fits)).toBe(true);
+         |                                                                                   ^
+      18 | });
+      19 |
+      20 | it("refreshes festival shortcuts when guests leave the current candidate list",()=>{
+
+      at test/festival_opening.test.js:17:83
+
+  ● leaves a fitting introduction after a tired guest's festival opener on day 20.8
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      15 |   expect(c.transcript[0].family).toBe("festival");
+      16 |   expect(c.row.some(i=>i.kind=="tired")).toBe(true);
+    > 17 |   expect(chatChoices(s).some(l=>l.family=="introduction"&&previewLine(s,l).fits)).toBe(true);
+         |                                                                                   ^
+      18 | });
+      19 |
+      20 | it("refreshes festival shortcuts when guests leave the current candidate list",()=>{
+
+      at test/festival_opening.test.js:17:83
+
+  ● leaves a fitting introduction after a tired guest's festival opener on day 27.8
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      15 |   expect(c.transcript[0].family).toBe("festival");
+      16 |   expect(c.row.some(i=>i.kind=="tired")).toBe(true);
+    > 17 |   expect(chatChoices(s).some(l=>l.family=="introduction"&&previewLine(s,l).fits)).toBe(true);
+         |                                                                                   ^
+      18 | });
+      19 |
+      20 | it("refreshes festival shortcuts when guests leave the current candidate list",()=>{
+
+      at test/festival_opening.test.js:17:83
+
+  ● refreshes festival shortcuts when guests leave the current candidate list
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 2
+
+      Array [
+    +   "8",
+    +   "9",
+        "10",
+      ]
+
+      22 |   s.festivals={active:{}};
+      23 |   expect(festivalPeople(s,[n,parent])).toEqual(expect.arrayContaining([n,parent]));
+    > 24 |   expect(festivalPeople(s,[sibling])).toEqual([sibling]);
+         |                                       ^
+      25 |   expect(festivalPeople(s,[])).toEqual([]);
+      26 | });
+      27 |
+
+      at Object.<anonymous> (test/festival_opening.test.js:24:39)
+
+Test Suites: 3 failed, 3 total
+Tests:       11 failed, 14 passed, 25 total
+Snapshots:   0 total
+Time:        4.577 s
+Ran all test suites within paths "test/chat_reply_findings.test.js", "test/festival_opening.test.js", "test/season_personal.test.js".

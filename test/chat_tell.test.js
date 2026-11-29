@@ -185,3 +185,34 @@ it("keeps a real story available on a later visit and truthfully calls it known 
   expect(s.chat.active.transcript.some(l=>l.family=="gossip_reaction"&&l.situation=="known")).toBe(true);
   expect(s.knowledge[n].events.filter(id=>id==event.id)).toHaveLength(1);
 });
+
+it("groups equivalent anonymous harvests while keeping distinct places and personal news first",()=>{
+  const {state:s,player:p,person:n}=setup();
+  const {newEntities}=require("game/entities");
+  const strangers=newEntities(s,Array.from({length:8},()=>({personable:{age:30}})));
+  const personal=recordEvent(s,"house_built",[p],[],{day:s.days-1,kind:"house",audienceIds:[p]});
+  const harvests=strangers.slice(0,7).map(id=>recordEvent(s,"harvest",[id],[],{quantity:6,villageId:"village",audienceIds:[p]}));
+  const elsewhere=recordEvent(s,"harvest",[strangers[7]],[],{quantity:6,villageId:"elsewhere",audienceIds:[p]});
+  s.chat.active.focus="tell";
+  const cards=chatChoices(s).filter(l=>l.family=="gossip_tell");
+  expect(cards[0].b.event.id).toBe(personal.id);
+  expect(cards.filter(l=>harvests.some(e=>e.id==l.b.event.id))).toHaveLength(1);
+  expect(cards.find(l=>harvests.some(e=>e.id==l.b.event.id)).reportCount).toBe(7);
+  expect(cards.some(l=>l.b.event.id==elsewhere.id)).toBe(true);
+  // One representative actual event is told, without inventing a composite event.
+  const grouped=cards.find(l=>l.reportCount==7);
+  expect(chooseLine(s,grouped.key)).toBe(true);
+  expect(s.knowledge[n].events).toContain(grouped.b.event.id);
+});
+
+it("offers a long public event as a short opening and tells the original event",()=>{
+  const {state:s,player:p,person:n,parent,sibling}=setup();
+  const event=recordEvent(s,"festival",[p,n,parent,sibling,...Array.from({length:28},(_,i)=>"guest"+i)],[],{title:"Seedwake Fair",audienceIds:[p]});
+  s.chat.active.focus="tell";
+  const card=chatChoices(s).find(l=>l.b.event?.id==event.id);
+  expect(card.icons).toEqual([{kind:"topic",key:"season"}]);
+  expect(card.text.length).toBeLessThan(100);
+  expect(chooseLine(s,card.key)).toBe(true);
+  expect(s.knowledge[n].events).toContain(event.id);
+  expect(s.events.find(e=>e.id==event.id).people).toHaveLength(32);
+});

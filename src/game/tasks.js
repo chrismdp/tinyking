@@ -1075,7 +1075,7 @@ export function release_attention(state, actorId, world, dt, firstRun, targetId)
 export function approach_gift(state, actorId, world, dt, firstRun, targetId) {
   const e = state.ecs, target = e.planner?.[targetId];
   const busy = giftRecipientUnavailable(state, actorId, targetId);
-  if (busy) { state.ui.talkResult = { personId: targetId, message: busy }; return Task.ABORT; }
+  if (busy) { state.ui.talkResult = { personId: targetId, message: busy, giftAvailability:true }; return Task.ABORT; }
   const home = e.interior?.[targetId]?.buildingId;
   if (home && home != e.interior?.[actorId]?.buildingId || world.doorCall?.targetId == targetId) {
     if (!world.doorCall) {
@@ -1186,6 +1186,8 @@ export function talk(state, actorId, world, dt, firstRun, personId, key, aboutId
     addGoodwill(state, actorId, personId, goodwill);
     state.redraws.push(personId, actorId, itemId);
     completeConversation(state, actorId, personId);
+    const visit=state.ui.visitIntention;
+    if(visit?.jobKey=="give_gift"&&visit.actorId==actorId&&visit.personId==personId)delete state.ui.visitIntention;
     result = { ok: true };
   }
   state.ui.talkResult = { personId, message: result.message || (key == "ask_about" ? "They shared family news and their feelings." : key == "chat" ? "You spent some time together." : "They accepted your gift.") };

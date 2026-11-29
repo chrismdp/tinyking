@@ -59,10 +59,10 @@ function walkingDays(s, id) {
 
 // Absolute game day, or null when the current obligation cannot be timed.
 // Read-only: never starts a task, recovers slots or changes the planner.
-export function chatReadyAt(s, actor, id) {
+export function chatReadyAt(s, actor, id, {includePatience=true}={}) {
   const e=s.ecs,p=e.planner?.[id],person=e.personable?.[id];
   if(!p || !person || person.dead || !e.spatial?.[id])return null;
-  const w=p.world,key=p.task?.[0],slots=patience(s,actor,id);
+  const w=p.world,key=p.task?.[0],slots=includePatience?patience(s,actor,id):{readyIn:0};
   if(w.capturedBy && w.capturedBy!=actor)return null;
   let ready=s.days;
   if(key=="sleep") {

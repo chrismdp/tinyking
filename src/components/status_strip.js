@@ -1,3 +1,4 @@
+import { VisitIntention } from "./visit_intention";
 import { FamilyLeads, ComingFair, EarnedMilestones, RestChoice } from "./journal_places";
 import { CourtshipJournal } from "./courtship_entry";
 import { playerWeddings } from "game/player_wedding";
@@ -133,7 +134,6 @@ export function StatusStrip() {
     window.addEventListener("keydown",key);
     return ()=>window.removeEventListener("keydown",key);
   },[state]);
-  const back=state.ui.returnToPerson;
   return <aside ref={strip} id="status-strip" aria-label="Your activity">
     <div className="status-line">
       <div className="energy-readout" title={energy<40 ? "Low energy · work is slower" : "Energy"}>
@@ -144,14 +144,11 @@ export function StatusStrip() {
     </div>
     {gift && <small className="gift-route">{job.gift.possession?.name || job.gift.type} · From {job.giftSource} → {displayName(state,job.targetId)}</small>}
     <div className="daily-actions">
-      {back?.actorId==id && back.personId!=state.ui.show.selected_person && !state.chat?.active && <button className="return-to-person" onClick={()=>{
-        delete state.ui.returnToPerson;
-        state.ui.actions.select_entity(back.personId,false);
-      }}>Back to {displayName(state,back.personId)}</button>}
       {!person.dead && <RestChoice disabled={sleeping} onRest={()=>state.ui.actions.choose_job(id,{key:"rest"},id)}/>}
       {meals.map(meal=><button key={meal.type} onClick={()=>{enqueueTask(state,{key:"eat_food"},meal.sourceId,{foodType:meal.type});state.ui.actions.end_turn();}} title={"Restores " + FOOD_ENERGY[meal.type] + " energy"}>Eat {meal.type}</button>)}
       <button className="journal-toggle" aria-expanded={!!state.ui.show?.journal} onClick={()=>{state.ui.show.journal=!state.ui.show.journal;state.ui.actions.end_turn();}}>Journal · J</button>
     </div>
+    <VisitIntention/>
     <ConstructionCard/>
   </aside>;
 }

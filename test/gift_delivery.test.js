@@ -1,4 +1,4 @@
-/* global it, expect */
+/* global it, expect, require */
 import { peopleWorld } from "./support/people";
 import { newEntities } from "game/entities";
 import { enqueueTask, cancelTask } from "game/manager";
@@ -124,4 +124,37 @@ it("derives collection, carrying and physical handoff from the selected order an
   s.ecs.planner[player].world.doorCall = { targetId: person, knocked: true };
   expect(giftPhase(s, order)).toBe("handoff");
   expect(giftPhase(s, { job: { key: "chat" }, targetId: person })).toBeNull();
+});
+
+it("retains a gift-only intention and refreshes sleep, meal and work estimates without borrowing Chat restrictions",()=>{
+  const {state:s,player,person,gift}=setup(),planner=s.ecs.planner[person];
+  planner.task=["sleep"];s.ecs.personable[person].tiredness=.4;
+  enqueueTask(s,{key:"give_gift"},person,{gift});
+  const {intendedVisit,chatResultMessage}=require("game/manager");
+  expect(intendedVisit(s)).toMatchObject({personId:person,jobKey:"give_gift",metadata:{gift},ready:false});
+  planner.task=["eat","meal"];planner.world.mealRemaining=.5/24;
+  expect(intendedVisit(s).readyAt).toBeCloseTo(s.days+.5/24);
+  expect(chatResultMessage(s,person)).not.toMatch(/sleep/);
+  planner.task=["trade_work"];planner.world.workRemaining=2/24;
+  expect(intendedVisit(s).readyAt).toBeCloseTo(s.days+2/24);
+  planner.plan=[["carry_home"]];
+  expect(intendedVisit(s).readyAt).toBeNull();
+  planner.plan=[];planner.task=["wait_for",1];
+  s.ecs.relationships[person].known[player]={ring:"public",goodwill:-3};
+  s.chat={pairs:{[player+":"+person]:{resting:6}}};
+  expect(intendedVisit(s)).toMatchObject({ready:true});
+  planner.task=["eat","meal"];planner.world.mealRemaining=.5/24;
+  expect(intendedVisit(s).readyAt).toBeCloseTo(s.days+.5/24);
+});
+
+it("clears a gift intention only after the real handoff, while a gift can leave a Chat intention in place",()=>{
+  const w=setup(),{state:s,person,gift}=w;
+  const {intendedVisit}=require("game/manager");
+  const order=enqueueTask(s,{key:"give_gift"},person,{gift});
+  expect(intendedVisit(s).queued).toBe(true);
+  until(w,()=>order.progress==1);
+  expect(intendedVisit(s)).toBeNull();
+  enqueueTask(s,{key:"chat"},person,{chatFocus:"family"});
+  enqueueTask(s,{key:"give_gift"},person,{gift});
+  expect(intendedVisit(s)).toMatchObject({jobKey:"chat",metadata:{chatFocus:"family"}});
 });

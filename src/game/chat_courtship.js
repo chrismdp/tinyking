@@ -6,7 +6,7 @@ import { eventText } from "game/events";
 import { knownEvents } from "game/events";
 import { personLabel } from "game/knowledge";
 import { marriageTasteReason, marriageReason } from "game/family";
-import { courtshipClosure } from "game/courtship_readiness";
+import { courtshipClosure, courtshipBondAction } from "game/courtship_readiness";
 import { personComponent } from "game/residents";
 import { name } from "game/name";
 
@@ -44,8 +44,7 @@ export function courtingResult(s,c,exchange,result) {
   else if(!playerCourtship(s,a,b).ready)barrier="courtship_time";
   reason ||= barrier=="courtship_time"?marriageReason(s,a,b):WORDS.barriers[barrier]||null;
   if(barrier=="player_closeness") {
-    const male=s.ecs.nameable[b]?.male,possessive=male===true?"his":male===false?"her":"their";
-    reason+=` Ask about ${possessive} people when we next talk. Learning something new can count as a courting day.`;
+    reason+=` ${courtshipBondAction(s,a,b)} when we next talk. Learning something new can count as a courting day.`;
   }
   const answer=result.ok?exchange?.reply:exchange?.refusal;
   return {barrier,reason,listenerRing,reply:[answer,reason].filter(Boolean).join(" ")};
@@ -98,4 +97,12 @@ export function rememberCourtingReply(s,c) {
   const pair=chatRecord(s,c.actorId,c.npcId);
   const used=(pair.courtingReplies ||= {})[exchange.stage] ||= [];
   if(!used.includes(exchange.reply))used.push(exchange.reply);
+}
+
+// The warning must match the portrait's discoveries, never reveal hidden tastes.
+export function courtingDislikes(s,c,icons) {
+  const learned=s.knowledge?.[c.actorId]?.people?.[c.npcId]||{};
+  return [...new Set(icons.flatMap(i=>i.kind=="topic"&&learned.topicTastes?.[i.key]<0?
+    [i.key[0].toUpperCase()+i.key.slice(1)]:i.kind=="person"&&learned.personReactions?.[i.personId]?.score<0?
+      [i.personId==c.npcId?"attention":"talk of "+personLabel(s,i.personId)]:[]))];
 }

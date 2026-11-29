@@ -1,5 +1,6 @@
 import { courtingToday } from "game/player_courtship";
 import { eventById } from "game/events";
+import { tellChoices, publicEventOpening } from "game/chat_stories";
 import EVENT_TYPES from "data/event_types.json";
 import { displayName } from "game/knowledge";
 import { MOODS, moodScore } from "game/chat_moods";
@@ -14,7 +15,7 @@ import { recogniseConversation } from "game/guidance";
 import { acceptFavour, withFavourQuery } from "game/favours";
 import { makePeace, introduce } from "game/social_interventions";
 import { courtPlayer, proposeMarriage, courtshipDisclosure } from "game/family";
-import { courtingResult, rememberCourtingReply, newPersonalDisclosure, closedCourtshipLine } from "game/chat_courtship";
+import { courtingResult, rememberCourtingReply, newPersonalDisclosure, closedCourtshipLine, courtingDislikes } from "game/chat_courtship";
 import { hashUnit } from "game/math";
 import { patience, chatRecord } from "game/chat_patience";
 import { baseBindings, sourceValues, predicate, snapshotActivity, heard, personFact, knows } from "game/chat_facts";
@@ -131,13 +132,15 @@ function queryLineCandidates(s,c,family,speaker) {
       if(text==null||useKey==null)continue;
       const reoffer=family=="favour_ask" && c.tags.includes("offered_help") && s.knowledge?.[c.actorId]?.declinedOffers?.[b.request?.id];
       if(pair.used[useKey] && !row.answers?.includes(c.expectation) && !row.situation.startsWith("fallback_") && family!="referral_reply" && !reoffer && !["greeting","leave_taking","introduction_reply","name_answer"].includes(family))continue;
-      const icons=row.icons.flatMap(i=>i.kind=="event"?
+      let icons=row.icons.flatMap(i=>i.kind=="event"?
         [{kind:"topic",key:EVENT_TYPES[b[i.ref]?.type]?.topic},...(b[i.ref]?.people||[]).map(personId=>({kind:"person",personId}))]:
         i.kind=="person"?[{kind:"person",personId:b[i.ref]?.id}]:[{...i}]);
       if(icons.some(i=>i.kind=="person"&&!i.personId))continue;
+      const opening=row.family=="gossip_tell"&&publicEventOpening(b.event);
+      if(opening) {text=opening;icons=[{kind:"topic",key:EVENT_TYPES[b.event.type].topic}];}
       const risk=lineRisk(s,c,row);
       if(risk&&row.level.below=="hide")continue;
-      result.push({...row,id,text,useKey,...(promise?{promiseId:promise.id}:{}),key:row.id+"|"+useKey,icons,b,...(risk?{risk}:{})});
+      result.push({...row,id,text,useKey,...(promise?{promiseId:promise.id}:{}),key:row.id+"|"+useKey,icons,b,...(row.family=="flirt"?{knownDislikes:courtingDislikes(s,c,icons)}:{}),...(risk?{risk}:{})});
     }
   }
   return result;
@@ -241,7 +244,7 @@ function queryChatChoices(s) {
     return combined.filter(l=>l.family!="maternal_search"||++searches<=1).slice(0,limit?4:undefined);
   };
   if(c.closingReply) return withAnswers(all.filter(l=>(c.closingReply=="offer"?["favour_accept","favour_decline"]:["referral_reply"]).includes(l.family)));
-  if(c.focus=="tell")return withAnswers(all.filter(l=>l.family=="gossip_tell"&&l.situation.startsWith("catalogue_")).sort((a,b)=>b.b.event.day-a.b.event.day||a.useKey.localeCompare(b.useKey)),false);
+  if(c.focus=="tell")return withAnswers(tellChoices(s,c,all.filter(l=>l.family=="gossip_tell"&&l.situation.startsWith("catalogue_"))),false);
   if (c.focus) {
     const focus={family:["promise_followup","make_peace","introduce","maternal_introduction","maternal_search","family_question","own_question","player_family","confidence_question","flirt"],work:["work_question","player_work"],news:["promise_followup","make_peace","introduce","gossip_question","gossip_tell","visit_question"],help:["need_question","help_offer","favour_accept","favour_decline","favour_progress","promise_followup","make_peace"],village:["lands_question","village_question"],season:["season_talk"],mood:["own_question","mood_talk","mood_reply"]}[c.focus];
     all=all.filter(l=>focus.includes(l.family)||l.family=="customs_question"||c.focus=="season"&&l.family=="lands_question"&&l.situation=="country");
@@ -613,6 +616,7 @@ export function openChat(s,actor,npc,options={}) {
   const focus=e.manager?.[actor]?.jobs.find(j=>j.id==c.taskId)?.chatFocus;
   if(focus)c.focus=focus;
   c.phase="player_turn";
+  if(s.ui.visitIntention?.actorId==actor && s.ui.visitIntention.personId==npc)delete s.ui.visitIntention;
   if(s.ui.show)s.ui.show.selected_person=null;
   s.redraws?.push(actor,npc);return true;
 }

@@ -34,6 +34,8 @@ export function ChatChoice({line,preview,selected,onSelect,onSpeak,onExplain,onP
     <button type="button" className="chat-choice-text" disabled={!preview.fits} aria-pressed={!!selected}>{l.family=="gossip_tell"&&"Tell: "}<Words text={l.title}/></button>
     <div className="choice-icons">{l.icons.map((i,n)=><ChatIcon key={iconKey(i)+n} icon={i} reaction={reaction(i)} matches={preview.matchingKeys.includes(iconKey(i))} onExplain={icon=>{onSelect(l.key);onExplain(icon);}}/>)}</div>
     {l.answer&&<small className="chat-answer">{l.answer}</small>}
+    {!!l.knownDislikes?.length&&<strong className="chat-risk">Known dislike: {l.knownDislikes.join(" and ")}. Matching these icons can lower their regard.</strong>}
+    {l.reportCount>1&&<small>{l.reportCount} similar harvest reports · tell one account</small>}
     {l.risk&&<strong className="chat-risk">⚠ Risk: {l.risk.message} · rebuff and lost regard{l.risk.grievance?"; grievance":""}</strong>}
     {l.evasive&&<small>Avoiding the question costs 1 regard.</small>}
     {l.source&&<small>{l.source}</small>}

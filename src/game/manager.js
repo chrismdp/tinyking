@@ -56,6 +56,8 @@ export function enqueueTask(state, job, targetId, metadata = {}) {
   if(job.key=="rest" && (active.task?.[0]=="sleep" || active.world.forcedRest))return manager.jobs.find(j=>j.job.key=="rest") || entry;
   if(job.key == "move_to_here")delete state.ui.talkResult;
   if(CHAT_APPROACH_JOBS.includes(job.key)) {
+    if(!metadata.keepVisitIntention)state.ui.visitIntention={actorId:state.ui.playerId,personId:targetId,jobKey:"chat",
+      metadata:{chatFocus:metadata.chatFocus,chatIntent:metadata.chatIntent}};
     entry.chatStartedAt=state.days;
     delete state.ui.talkResult;
     const unavailable = chatIntentUnavailable(state,state.ui.playerId,targetId,metadata.chatIntent) || chatUnavailable(state, state.ui.playerId, targetId);
@@ -67,11 +69,14 @@ export function enqueueTask(state, job, targetId, metadata = {}) {
     }
   }
   if (job.key == "give_gift") {
+    const visit=state.ui.visitIntention;
+    if(!visit || visit.personId!=targetId || visit.jobKey=="give_gift")
+      state.ui.visitIntention={actorId:state.ui.playerId,personId:targetId,jobKey:"give_gift",metadata:{gift:metadata.gift}};
     delete state.ui.talkResult;
     const reason = giftUnavailable(state, state.ui.playerId, entry);
     if (reason) {
       entry.failed = true; entry.waiting = entry.detail = reason;
-      state.ui.talkResult = { personId: targetId, message: reason };
+      state.ui.talkResult = { personId: targetId, message: reason, giftAvailability:true };
       return entry;
     }
     entry.giftSource = giftSourceLabel(state, entry.gift);
@@ -302,10 +307,32 @@ function busyChatMessage(state,actor,target,activity) {
   const readyAt=chatReadyAt(state,actor,target);
   return subject+" "+activity+"."+(readyAt==null?"":" Try again "+chatReadyLabel(state,target,readyAt)+".");
 }
+// An intention is separate from an order: needs can stop a walk without
+// forgetting the person. Availability is always read from the current planner.
+export function intendedVisit(state) {
+  const visit=state.ui.visitIntention;
+  if(!visit || visit.actorId!=state.ui.playerId)return null;
+  const jobKey=visit.jobKey||"chat";
+  const pending=state.ecs.manager?.[visit.actorId]?.jobs.find(j=>j.job.key==jobKey&&j.targetId==visit.personId);
+  if(jobKey=="give_gift") {
+    const order=pending||{targetId:visit.personId,...visit.metadata};
+    const reason=giftUnavailable(state,visit.actorId,order);
+    const busy=giftRecipientUnavailable(state,visit.actorId,visit.personId);
+    return {...visit,jobKey,reason,ready:!reason,queued:!!pending,approaching:!!pending&&!pending.waiting,
+      readyAt:reason?(busy?chatReadyAt(state,visit.actorId,visit.personId,{includePatience:false}):null):state.days};
+  }
+  const intentReason=chatIntentUnavailable(state,visit.actorId,visit.personId,visit.metadata?.chatIntent);
+  const unavailable=chatUnavailable(state,visit.actorId,visit.personId),route=unavailable?null:chatRouteUnavailable(state,visit.actorId,visit.personId);
+  const reason=intentReason || unavailable || route;
+  const approaching=!!pending&&!pending.failed;
+  return {...visit,jobKey,reason,ready:!reason,queued:!!pending,approaching,readyAt:intentReason||route||chatUnfriendly(state,visit.actorId,visit.personId)?null:chatReadyAt(state,visit.actorId,visit.personId)};
+}
 export function chatResultMessage(state,target) {
+  const visit=intendedVisit(state);
+  if(visit?.personId==target)return visit.reason;
   const result=state.ui.talkResult;
   if(result?.personId!=target)return null;
-  return result.availability ? chatUnavailable(state,state.ui.playerId,target) : result.message;
+  return result.giftAvailability ? giftRecipientUnavailable(state,state.ui.playerId,target) : result.availability ? chatUnavailable(state,state.ui.playerId,target) : result.message;
 }
 export function completeChatOrder(state, taskId) {
   const jobs=state.ecs.manager[state.ui.playerId].jobs;
@@ -429,7 +456,7 @@ export function deferPlayerTask(state) {
   interruptOrder(state);
   job.waiting = job.detail = reason;
   job.failed = !job.favourId;
-  if (job.job.key == "give_gift") state.ui.talkResult = { personId: job.targetId, message: reason };
+  if (job.job.key == "give_gift") state.ui.talkResult = { personId: job.targetId, message: reason, giftAvailability:true };
 }
 
 // Recheck at the edge for promises/orders added during the walk out. Keep the

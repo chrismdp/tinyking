@@ -25,7 +25,7 @@ export function giftRecipientUnavailable(state, actor, target) {
     after = "after they finish";
   }
   if (!activity) return null;
-  const ready = chatReadyAt(state, actor, target);
+  const ready = chatReadyAt(state, actor, target, {includePatience:false});
   return `${subject} ${be} ${activity}. Offer the gift ${ready == null ? after : chatReadyLabel(state, target, ready)}.`;
 }
 

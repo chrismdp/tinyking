@@ -50,9 +50,19 @@ export function playerCourtships(s,actor=s.ui.playerId) {
   return Object.values(s.chat?.pairs||{}).filter(pair=>pair.actorId==actor && pair.courtship).map(pair=>courtshipReadiness(s,actor,pair.npcId));
 }
 
+// Use spoken refusals and learned tastes only, including pairs in older saves.
+export function familyQuestionWelcome(s,a,b) {
+  const pair=s.chat?.pairs?.[a+":"+b];
+  return !(s.knowledge?.[a]?.people?.[b]?.topicTastes?.family<0) &&
+    !Object.keys(pair?.last||{}).some(key=>key.startsWith("family_answer:refuse_"));
+}
+export function courtshipBondAction(s,a,b,today=false) {
+  const male=personComponent(s,"nameable",b)?.male,possessive=male===true?"his":male===false?"her":"their";
+  return familyQuestionWelcome(s,a,b)?`${today?"Tomorrow, ask":"Ask"} about ${possessive} people`:
+    today?"Give them more time; offer a gift or help with a favour":"Offer a gift, help with a favour, or spend time courting";
+}
 export function courtshipGuidance(s,entry) {
   const {personId:b,closure,blockers,today}=entry,a=s.ui.playerId;
-  const male=personComponent(s,"nameable",b)?.male,possessive=male===true?"his":male===false?"her":"their";
   if(entry.status=="married")return {missing:"You married and made a home together.",action:null};
   if(closure) {
     const who=closure.personId==a?"You":displayName(s,b),partner=closure.partnerId&&displayName(s,closure.partnerId);
@@ -63,7 +73,7 @@ export function courtshipGuidance(s,entry) {
   let action;
   if(blockers.some(key=>["eligibility","consent"].includes(key)))action="Talk about your future together";
   else if(blockers.includes("ill_will"))action="Offer a gift or help with a favour";
-  else if(blockers.includes("player_bond"))action=`${today?"Tomorrow, ask":"Ask"} about ${possessive} people`;
+  else if(blockers.includes("player_bond"))action=courtshipBondAction(s,a,b,today);
   else if(blockers.includes("prospect_bond")||blockers.includes("days"))action=today?"Return tomorrow and court again":"Spend time courting today";
   else if(blockers.includes("elapsed")||blockers.includes("betrothal_time"))action="Visit again after more time together";
   else if(blockers.includes("housing"))action="Finish a house or make room in a family home";

@@ -3,7 +3,8 @@ import { isAdult } from "game/life_stages";
 import { mutuallyOriented } from "game/orientation";
 import { householdMembers, refreshPersonIndex } from "game/population_index";
 import { canCourt, eligiblePartner, marry, chatTogether, moveHouse } from "game/social";
-import { addGoodwill, relationshipCap, spendPatience, beginInteraction, completeConversation } from "game/people";
+import { addGoodwill, disposition, relationshipCap, spendPatience, beginInteraction, completeConversation } from "game/people";
+import { lifeClockRate } from "game/social_clock";
 import { entityId } from "game/residents";
 import { Hex } from "game/hex";
 import { closeFamily, recordEvent } from "game/events";
@@ -31,6 +32,13 @@ export function courtPlayer(s,a,b) {
   if(grew)chatTogether(s,a,b);
   completeConversation(s,a,b);
   return {ok:true,grew,message:"You spent time courting. Your feelings grow at their own pace."};
+}
+// A new personal fact can take the place of today's courting exchange. It
+// grows the listener's understanding, using the same daily ledger and rate.
+export function courtshipDisclosure(s,a,b) {
+  if(!s.chat?.pairs?.[a+":"+b]?.courtship || !eligiblePartner(s,a,b,true) || marriageTasteReason(s,a,b) || !recordCourtingDay(s,a,b))return false;
+  addGoodwill(s,b,a,lifeClockRate({hate:-.25,like:1,love:4}[disposition(s,a,b)]));
+  return true;
 }
 export function familyConversation(s,a,b,key) {
   if (key == "play") {

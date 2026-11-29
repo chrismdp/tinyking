@@ -1,0 +1,32 @@
+FAIL test/courtship_progress.test.js
+  ● Test suite failed to run
+
+    Configuration error:
+
+    Could not locate module game/courtship_readiness mapped as:
+    /home/cp/code/tk-court20/src/game/$1.
+
+    Please check your configuration for these entries:
+    {
+      "moduleNameMapper": {
+        "/game\/(.*)/": "/home/cp/code/tk-court20/src/game/$1"
+      },
+      "resolver": undefined
+    }
+
+      1 | import { peopleWorld } from "./support/people";
+      2 | import { courtPlayer } from "game/family";
+    > 3 | import { courtshipReadiness, playerCourtships } from "game/courtship_readiness";
+        | ^
+      4 | import { chatRecord } from "game/chat_patience";
+      5 | import { openChat, closeChat, lineCandidates, chooseLine, speakLine } from "game/chat";
+      6 | import { serialiseGame, restoreGame } from "game/save_game";
+
+      at createNoMappedModuleFoundError (node_modules/jest-resolve/build/index.js:1322:17)
+      at Object.<anonymous> (test/courtship_progress.test.js:3:1)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        3.425 s
+Ran all test suites matching test/courtship_progress.test.js.

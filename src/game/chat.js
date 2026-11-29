@@ -13,8 +13,8 @@ import { learnEvent, recordEvent } from "game/events";
 import { recogniseConversation } from "game/guidance";
 import { acceptFavour, withFavourQuery } from "game/favours";
 import { makePeace, introduce } from "game/social_interventions";
-import { courtPlayer, proposeMarriage } from "game/family";
-import { courtingResult, rememberCourtingReply } from "game/chat_courtship";
+import { courtPlayer, proposeMarriage, courtshipDisclosure } from "game/family";
+import { courtingResult, rememberCourtingReply, newPersonalDisclosure, closedCourtshipLine } from "game/chat_courtship";
 import { hashUnit } from "game/math";
 import { patience, chatRecord } from "game/chat_patience";
 import { baseBindings, sourceValues, predicate, snapshotActivity, heard, personFact, knows } from "game/chat_facts";
@@ -400,6 +400,7 @@ export function speakLine(s,line) {
   }
   const snapshot=()=>({row:c.row.map(i=>({...i})),regard:s.ecs.relationships[c.npcId]?.known[c.actorId]?.goodwill||0,learned:JSON.parse(JSON.stringify(s.knowledge?.[c.actorId]?.people?.[c.npcId]||{}))});
   const before=snapshot();
+  const personalFact=!risk && newPersonalDisclosure(s,c,line);
   const {row,popped}=rowAfter(c,{...line,risk}),pops=[];
   // Their own trouble, request or welcome is not a choice the player made.
   const initiative=line.speaker=="npc" && (c.phase=="opening" || ["own_news","favour_ask","maternal_recognition"].includes(line.family));
@@ -451,6 +452,7 @@ export function speakLine(s,line) {
     for(const t of line.tags?.add||[])if(!c.tags.includes(t))c.tags.push(t);
     c.tags=c.tags.filter(t=>!line.tags?.remove?.includes(t));
     effects(s,c,line);
+    if(personalFact && courtshipDisclosure(s,c.actorId,c.npcId))spoken.courtshipProgress=true;
   }
   if(line.evasive) {
     const npcSpeaks=line.speaker=="npc";
@@ -592,6 +594,10 @@ export function openChat(s,actor,npc,options={}) {
   line ||= pickNpc(s,c,"recall");
   line ||= pickNpc(s,c,"greeting");
   if(line)speakLine(s,line);else {s.game_speed="normal";delete s.chat.active;return false;}
+  const closure=closedCourtshipLine(s,c,learnIdentity);
+  if(closure)speakLine(s,closure);
+  const focus=e.manager?.[actor]?.jobs.find(j=>j.id==c.taskId)?.chatFocus;
+  if(focus)c.focus=focus;
   c.phase="player_turn";
   if(s.ui.show)s.ui.show.selected_person=null;
   s.redraws?.push(actor,npc);return true;

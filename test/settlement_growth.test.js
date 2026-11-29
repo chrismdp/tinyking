@@ -37,6 +37,23 @@ it("builds only after material and spatial reservations succeed and keeps owners
   expect(Object.keys(s.ecs.building)).toHaveLength(count);
 });
 
+it("previews a marriage cottage without spending timber, reserving land or changing sites",()=>{
+  const {s,house,people}=fixture();
+  s.villages.v.centre={x:4,y:4};
+  s.settlement.sites.v=s.settlement.sites.v.slice(0,1);
+  s.map.geography={version:1,routes:[],heights:{}};
+  for(const tile of Object.keys(s.ecs.mappable))for(const corner of Hex().corners()) {
+    const p=s.ecs.spatial[tile];s.map.geography.heights[Math.round((p.x+corner.x)*1000)+","+Math.round((p.y+corner.y)*1000)]=20;
+  }
+  const store=s.ecs.container[s.ecs.household[house].storeId];
+  store.amounts.wood=40;
+  const before=JSON.stringify(s);
+  expect(constructHome(s,"v",people,{preview:true})).toBe(true);
+  expect(JSON.stringify(s)).toBe(before);
+  expect(constructHome(s,"v",people)).toBeTruthy();
+  expect(store.amounts.wood).toBe(28);
+});
+
 it("grows a productive occupied home and adjacent workshop in stages, and consumes real materials once", () => {
   const {s,house,people}=fixture();
   const h=s.ecs.household[house], store=s.ecs.container[h.storeId];

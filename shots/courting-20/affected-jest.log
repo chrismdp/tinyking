@@ -1,0 +1,6 @@
+
+Test Suites: 19 passed, 19 total
+Tests:       255 passed, 255 total
+Snapshots:   0 total
+Time:        32.487 s
+Ran all test suites matching test/courtship_progress.test.js|test/player_courtship_season.test.js|test/chat_courtship.test.js|test/player_wedding.test.js|test/courtship_contact.test.js|test/practical_marriage.test.js|test/arranged_marriage.test.js|test/social.test.js|test/nearby_courtship.test.js|test/household_birth_capacity.test.js|test/settlement_growth.test.js|test/settlement_history.test.js|test/chat.test.js|test/chat_acceptance.test.js|test/chat_tell.test.js|test/chat_rungs.test.js|test/chat_travel.test.js|test/chat_interventions.test.js|test/chat_patience.test.js|test/chat_visits.test.js|test/save_game.test.js.

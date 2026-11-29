@@ -1,0 +1,74 @@
+FAIL test/courtship_progress.test.js
+  ● credits a newly earned family answer towards the player's bond and the shared daily allowance
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      66 |   const before=s.ecs.relationships[p].known[n].goodwill;
+      67 |   const question=lineCandidates(s,s.chat.active,"family_question","player").find(l=>l.situation=="parents");
+    > 68 |   expect(chooseLine(s,question.key)).toBe(true);
+         |                                      ^
+      69 |   expect(s.knowledge[p].kinLinks).toBeDefined();
+      70 |   expect(s.ecs.relationships[p].known[n].goodwill).toBeGreaterThan(before);
+      71 |   expect(chatRecord(s,p,n).courtship.visits).toBe(7);
+
+      at Object.<anonymous> (test/courtship_progress.test.js:68:38)
+
+  ● credits new personal history from residence_answer, but never repeated facts, small talk or a second fact that day
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 56
+    Received: 72
+
+      86 |   s.days+=1;
+      87 |   expect(speakLine(s,line)).toBe(true);
+    > 88 |   expect(s.ecs.relationships[p].known[n].goodwill).toBe(after);
+         |                                                    ^
+      89 |   expect(chatRecord(s,p,n).courtship.visits).toBe(7);
+      90 |   expect(speakLine(s,{...line,family:"season_talk",disclosure:{to:"player",events:[]}})).toBe(true);
+      91 |   expect(chatRecord(s,p,n).courtship.visits).toBe(7);
+
+      at test/courtship_progress.test.js:88:52
+
+  ● credits new personal history from own_news, but never repeated facts, small talk or a second fact that day
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 56
+    Received: 72
+
+      86 |   s.days+=1;
+      87 |   expect(speakLine(s,line)).toBe(true);
+    > 88 |   expect(s.ecs.relationships[p].known[n].goodwill).toBe(after);
+         |                                                    ^
+      89 |   expect(chatRecord(s,p,n).courtship.visits).toBe(7);
+      90 |   expect(speakLine(s,{...line,family:"season_talk",disclosure:{to:"player",events:[]}})).toBe(true);
+      91 |   expect(chatRecord(s,p,n).courtship.visits).toBe(7);
+
+      at test/courtship_progress.test.js:88:52
+
+  ● does not credit a disclosure again after daily courting, or outside an active courtship
+
+    TypeError: Cannot read properties of undefined (reading 'icons')
+
+      77 | function rowAfter(c,line) {
+      78 |   const row=[...c.row],popped=[];
+    > 79 |   for(const icon of line.icons) {
+         |                          ^
+      80 |     const at=lockedIcon(icon)?-1:row.findIndex(x=>!lockedIcon(x)&&iconKey(x)==iconKey(icon));
+      81 |     if(at<0)row.push({...icon});else {row.splice(at,1);popped.push(icon);}
+      82 |   }
+
+      at rowAfter (src/game/chat.js:79:26)
+      at previewLine (src/game/chat.js:165:22)
+      at speakLine (src/game/chat.js:372:42)
+      at Object.<anonymous> (test/courtship_progress.test.js:100:19)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 4 passed, 8 total
+Snapshots:   0 total
+Time:        1.28 s, estimated 2 s
+Ran all test suites matching test/courtship_progress.test.js.

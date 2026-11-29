@@ -6,6 +6,9 @@ import { eventText } from "game/events";
 import { knownEvents } from "game/events";
 import { personLabel } from "game/knowledge";
 import { marriageTasteReason, marriageReason } from "game/family";
+import { courtshipClosure } from "game/courtship_readiness";
+import { personComponent } from "game/residents";
+import { name } from "game/name";
 
 const rank=(s,a,b)=>Math.max(0,RINGS.indexOf(s.ecs.relationships?.[a]?.known[b]?.ring));
 
@@ -40,8 +43,54 @@ export function courtingResult(s,c,exchange,result) {
   else if(rank(s,a,b)<2)barrier="player_closeness";
   else if(!playerCourtship(s,a,b).ready)barrier="courtship_time";
   reason ||= barrier=="courtship_time"?marriageReason(s,a,b):WORDS.barriers[barrier]||null;
+  if(barrier=="player_closeness") {
+    const male=s.ecs.nameable[b]?.male,possessive=male===true?"his":male===false?"her":"their";
+    reason+=` Ask about ${possessive} people when we next talk. Learning something new can count as a courting day.`;
+  }
   const answer=result.ok?exchange?.reply:exchange?.refusal;
   return {barrier,reason,listenerRing,reply:[answer,reason].filter(Boolean).join(" ")};
+}
+
+// Inspect only facts that this actual answer is about to teach. Refusals,
+// repeated facts and news about somebody else never earn courting progress.
+export function newPersonalDisclosure(s,c,line) {
+  if(line.speaker!="npc" || line.disclosure?.to!="player")return false;
+  const k=s.knowledge?.[c.actorId]||{};
+  for(const op of line.effects||[])if(op.op=="learn_kin_link") {
+    const link=line.b?.[op.link];
+    if(link?.speaker_id==c.npcId && !k.kinLinks?.[link.id])return true;
+  }
+  const known=new Set(knownEvents(s,c.actorId).map(e=>e.id));
+  const personalHistory=["birth","death","marriage","move","world_move","inheritance","founding","household_arrival","arrival","departure","return","world_visit","house_built","household_join","quarrel","reconciliation"];
+  for(const key of line.disclosure.events||[]) {
+    const event=line.b?.[key];
+    if(personalHistory.includes(event?.type) && event.people?.includes(c.npcId) && !known.has(event.id))return true;
+  }
+  return line.family=="lands_beyond" && ["came_from","went_out"].includes(line.situation) &&
+    !!line.b?.trip?.id && k.observations?.[c.npcId+":lands:"+line.situation]?.value?.id!=line.b.trip.id;
+}
+
+// The first real meeting after a commitment closes the romantic route aloud.
+// The journal may name only an already known partner; this spoken line can
+// disclose that identity, just like an ordinary family answer.
+export function closedCourtshipLine(s,c,learnIdentity) {
+  const record=s.chat?.pairs?.[c.actorId+":"+c.npcId]?.courtship,closure=record&&courtshipClosure(s,c.actorId,c.npcId);
+  if(!closure || closure.kind=="death")return null;
+  const key=[closure.kind,closure.personId,closure.partnerId].join(":");
+  if(record.closureTold==key)return null;
+  record.closureTold=key;
+  let text;
+  if(closure.personId==c.actorId)text="You have made a promise to someone else. We must leave our courtship here.";
+  else {
+    learnIdentity(s,c.actorId,closure.partnerId);
+    const partner=personComponent(s,"nameable",closure.partnerId),who=partner?name(partner):"someone else";
+    text=closure.kind=="spouse"?`I have married ${who}. Our courtship is over. I wanted you to hear it from me.`:`I have promised to marry ${who}. I cannot keep courting you.`;
+    if(closure.kind=="spouse") {
+      const k=s.knowledge[c.actorId];
+      (k.kinLinks ||= {})[c.npcId+":"+closure.partnerId]={speaker_id:c.npcId,relative_id:closure.partnerId,kinship:"spouse",speakerId:c.npcId,day:s.days};
+    }
+  }
+  return {id:"courtship_closed:"+key,family:"courtship_closed",situation:closure.kind,speaker:"npc",text,icons:[],score:false,useKey:"courtship_closed:"+key,effects:[],b:{}};
 }
 
 export function rememberCourtingReply(s,c) {

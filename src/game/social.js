@@ -205,7 +205,7 @@ function householdCounts(s,roster,excluded=new Set()) {
   }
   return counts;
 }
-function coupleHouse(s, a, b, dependents = []) {
+function coupleHouse(s, a, b, dependents = [], preview = false) {
   const ecs = s.ecs,
     village = s.villages?.[ecs.village[a]?.villageId];
   const counts=householdCounts(s,residentPeople(s),new Set([a,b,...dependents]));
@@ -218,7 +218,7 @@ function coupleHouse(s, a, b, dependents = []) {
   const empty = villageHomes.find(id => members(id) == 0 && familyHomeAvailable(s, id, [a, b]));
   if (empty) return empty;
   if (!village) return null;
-  if (s.settlement) return constructHome(s,village.id,[a,b,...dependents]);
+  if (s.settlement) return constructHome(s,village.id,[a,b,...dependents],{preview});
   if (village.houses.length >= 8) return null;
   // A summary world can provide build sites as plain coordinates. Rendered worlds
   // derive them from reachable village grassland, outside existing plots.
@@ -229,6 +229,7 @@ function coupleHouse(s, a, b, dependents = []) {
   if (!point) return null;
   const fundingHouse = ecs.household[a]?.houseId, sourceStore = ecs.household[fundingHouse]?.storeId;
   if (s.compact && amountOf(ecs.container?.[sourceStore]?.amounts, TIMBER) < HOUSE_TIMBER) return null;
+  if (preview) return true;
   if (s.compact) consumeTimber(s, fundingHouse, HOUSE_TIMBER, sourceStore);
   const tile = Object.keys(ecs.mappable || {}).find(id => Math.abs(ecs.spatial[id].x - point.x) < 0.1 && Math.abs(ecs.spatial[id].y - point.y) < 0.1);
   if (tile) ecs.mappable[tile] = {
@@ -298,12 +299,17 @@ function coupleHouse(s, a, b, dependents = []) {
     timber: HOUSE_TIMBER, sourceStore, reason: "household establishment", summary: true });
   return house;
 }
+const coupleDependents = (s,a,b) => [...new Set([a,b].flatMap(id=>s.ecs.kinship[id].children))].filter(id=>alive(s,id) && isDependent(s.ecs.personable[id].age) && [s.ecs.household[a]?.houseId,s.ecs.household[b]?.houseId].includes(s.ecs.household[id]?.houseId));
+export function marriageHousing(s,a,b) {
+  const dependents=coupleDependents(s,a,b);
+  return dependents.length<=HOUSEHOLD_CAPACITY-2 && !!coupleHouse(s,a,b,dependents,true);
+}
 export function marry(s, a, b, summary = false, deliberate = false) {
   if (!canCourt(s, a, b, deliberate)) return false;
   const promise=betrothal(s,a,b);
   if(promise && s.days/DAYS_IN_SEASON-promise.since/DAYS_IN_SEASON<promise.waitSeasons)return false;
   const kind=promise?.kind || (loveMatch(s,a,b)?"love":"practical");
-  const dependents = [...new Set([a, b].flatMap(id => s.ecs.kinship[id].children))].filter(id => alive(s, id) && isDependent(s.ecs.personable[id].age) && [s.ecs.household[a]?.houseId, s.ecs.household[b]?.houseId].includes(s.ecs.household[id]?.houseId));
+  const dependents = coupleDependents(s,a,b);
   if (dependents.length > HOUSEHOLD_CAPACITY - 2) return false;
   const house = coupleHouse(s, a, b, dependents);
   if (!house) return false;

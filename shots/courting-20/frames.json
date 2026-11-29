@@ -1,0 +1,4708 @@
+[
+  {
+    "file": "01-arrival.png",
+    "day": 0.375,
+    "speed": "paused",
+    "seed": 13,
+    "player": "terrain5_3-person-4145",
+    "position": {
+      "x": 2008,
+      "y": 227.84609690826525,
+      "id": "terrain5_3-person-4145"
+    },
+    "needs": {
+      "type": "person",
+      "age": 24,
+      "size": 20,
+      "male": true,
+      "hair": 5,
+      "body": 5127984,
+      "tiredness": 0.35603153038677565,
+      "hunger": 0.6356813358691711,
+      "id": "terrain5_3-person-4145"
+    },
+    "jobs": [],
+    "knowledge": {
+      "people": {
+        "terrain5_3-backstory-4146": {
+          "traits": []
+        },
+        "w5_3-social-66": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-69": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "terrain5_3-person-4147": {
+          "traits": [],
+          "nameOnly": true
+        }
+      },
+      "feelings": {},
+      "maternalFamily": {
+        "motherId": "terrain5_3-backstory-4146",
+        "origin": "this region",
+        "met": []
+      },
+      "peopleGoals": {
+        "villageId": "w5_3-village-1",
+        "earned": {}
+      }
+    }
+  },
+  {
+    "file": "02-first-conversation.png",
+    "day": 0.668749999999999,
+    "speed": "paused",
+    "seed": 13,
+    "player": "terrain5_3-person-4145",
+    "position": {
+      "x": 3053.1384387633066,
+      "y": 1251.0381056766576,
+      "id": "terrain5_3-person-4145"
+    },
+    "needs": {
+      "type": "person",
+      "age": 24,
+      "size": 20,
+      "male": true,
+      "hair": 5,
+      "body": 5127984,
+      "tiredness": 0.6476981970534422,
+      "id": "terrain5_3-person-4145",
+      "energy": 71.77274656523332
+    },
+    "jobs": [
+      {
+        "chatFocus": "family",
+        "id": "task-12",
+        "job": {
+          "key": "chat"
+        },
+        "targetId": "w5_3-social-55",
+        "progress": 0,
+        "chatStartedAt": 0.668749999999999,
+        "waiting": null,
+        "assignedId": "terrain5_3-person-4145"
+      }
+    ],
+    "task": [
+      "talk",
+      "w5_3-social-55",
+      "chat",
+      null,
+      null
+    ],
+    "chat": {
+      "npc": "w5_3-social-55",
+      "focus": "family",
+      "transcript": [
+        {
+          "id": "npc.greeting.first_meeting.humble.01",
+          "family": "greeting",
+          "situation": "first_meeting",
+          "speaker": "npc",
+          "text": "I'm only Isabel. Nobody special in Reedford.",
+          "tone": "neutral",
+          "icons": [
+            {
+              "kind": "topic",
+              "key": "village"
+            },
+            {
+              "kind": "person",
+              "personId": "w5_3-social-55"
+            }
+          ],
+          "pops": [],
+          "requestIds": [],
+          "presentation": {
+            "before": {
+              "row": [],
+              "regard": 0,
+              "learned": {}
+            },
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "village"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-55"
+              }
+            ],
+            "after": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "village"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-55"
+                }
+              ],
+              "regard": 0,
+              "learned": {
+                "traits": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    "pairs": {
+      "terrain5_3-person-4145:w5_3-social-55": {
+        "actorId": "terrain5_3-person-4145",
+        "npcId": "w5_3-social-55",
+        "resting": 0,
+        "credit": 0,
+        "encounters": 1,
+        "used": {
+          "introduce:w5_3-social-55:terrain5_3-person-4145": true
+        },
+        "last": {
+          "greeting:first_meeting": {
+            "id": "npc.greeting.first_meeting.humble.01",
+            "encounter": 1
+          }
+        }
+      }
+    },
+    "knowledge": {
+      "people": {
+        "terrain5_3-backstory-4146": {
+          "traits": []
+        },
+        "w5_3-social-66": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-69": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "terrain5_3-person-4147": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-55": {
+          "traits": []
+        }
+      },
+      "feelings": {},
+      "maternalFamily": {
+        "motherId": "terrain5_3-backstory-4146",
+        "origin": "this region",
+        "met": []
+      },
+      "peopleGoals": {
+        "villageId": "w5_3-village-1",
+        "earned": {}
+      },
+      "noticedNeeds": {
+        "w5_3-social-65:food": {
+          "speakerId": "w5_3-social-65",
+          "kind": "food",
+          "householdId": "w5_3-social-82",
+          "day": 0.5833333333333333
+        },
+        "w5_3-social-65:visit": {
+          "speakerId": "w5_3-social-65",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 0.5833333333333333
+        },
+        "w5_3-social-69:visit": {
+          "speakerId": "w5_3-social-69",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 0.5833333333333333
+        },
+        "w5_3-social-76:visit": {
+          "speakerId": "w5_3-social-76",
+          "kind": "visit",
+          "householdId": "w5_3-home-11",
+          "day": 0.4583333333333333
+        },
+        "w5_3-social-77:peace": {
+          "speakerId": "w5_3-social-77",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 0.5
+        },
+        "w5_3-social-93:peace": {
+          "speakerId": "w5_3-social-93",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-61:food": {
+          "speakerId": "w5_3-social-61",
+          "kind": "food",
+          "householdId": "w5_3-home-21",
+          "day": 0.5
+        },
+        "w5_3-social-86:food": {
+          "speakerId": "w5_3-social-86",
+          "kind": "food",
+          "householdId": "w5_3-social-99",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-93:find": {
+          "speakerId": "w5_3-social-93",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-58:food": {
+          "speakerId": "w5_3-social-58",
+          "kind": "food",
+          "householdId": "w5_3-social-62",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-58:visit": {
+          "speakerId": "w5_3-social-58",
+          "kind": "visit",
+          "householdId": "w5_3-social-62",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-68:peace": {
+          "speakerId": "w5_3-social-68",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-72:peace": {
+          "speakerId": "w5_3-social-72",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-72:find": {
+          "speakerId": "w5_3-social-72",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-49:food": {
+          "speakerId": "w5_3-social-49",
+          "kind": "food",
+          "householdId": "w5_3-home-31",
+          "day": 0.5833333333333333
+        },
+        "w5_3-social-55:visit": {
+          "speakerId": "w5_3-social-55",
+          "kind": "visit",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-55:peace": {
+          "speakerId": "w5_3-social-55",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        }
+      }
+    }
+  },
+  {
+    "file": "03-first-courting-answer.png",
+    "day": 0.668749999999999,
+    "speed": "paused",
+    "seed": 13,
+    "player": "terrain5_3-person-4145",
+    "position": {
+      "x": 3053.1384387633066,
+      "y": 1251.0381056766576,
+      "id": "terrain5_3-person-4145"
+    },
+    "needs": {
+      "type": "person",
+      "age": 24,
+      "size": 20,
+      "male": true,
+      "hair": 5,
+      "body": 5127984,
+      "tiredness": 0.6476981970534422,
+      "id": "terrain5_3-person-4145",
+      "energy": 71.77274656523332
+    },
+    "jobs": [
+      {
+        "chatFocus": "family",
+        "id": "task-12",
+        "job": {
+          "key": "chat"
+        },
+        "targetId": "w5_3-social-55",
+        "progress": 0,
+        "chatStartedAt": 0.668749999999999,
+        "waiting": null,
+        "assignedId": "terrain5_3-person-4145"
+      }
+    ],
+    "task": [
+      "talk",
+      "w5_3-social-55",
+      "chat",
+      null,
+      null
+    ],
+    "chat": {
+      "npc": "w5_3-social-55",
+      "focus": null,
+      "transcript": [
+        {
+          "id": "npc.greeting.first_meeting.humble.01",
+          "family": "greeting",
+          "situation": "first_meeting",
+          "speaker": "npc",
+          "text": "I'm only Isabel. Nobody special in Reedford.",
+          "tone": "neutral",
+          "icons": [
+            {
+              "kind": "topic",
+              "key": "village"
+            },
+            {
+              "kind": "person",
+              "personId": "w5_3-social-55"
+            }
+          ],
+          "pops": [],
+          "requestIds": [],
+          "presentation": {
+            "before": {
+              "row": [],
+              "regard": 0,
+              "learned": {}
+            },
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "village"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-55"
+              }
+            ],
+            "after": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "village"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-55"
+                }
+              ],
+              "regard": 0,
+              "learned": {
+                "traits": []
+              }
+            }
+          }
+        },
+        {
+          "id": "player.flirt.company.base.01@public:0",
+          "family": "flirt",
+          "situation": "company",
+          "speaker": "player",
+          "text": "I would like to know you better.",
+          "tone": "neutral",
+          "icons": [
+            {
+              "kind": "topic",
+              "key": "family"
+            },
+            {
+              "kind": "person",
+              "personId": "w5_3-social-55"
+            }
+          ],
+          "pops": [
+            {
+              "kind": "person",
+              "personId": "w5_3-social-55",
+              "score": 0,
+              "amount": 0,
+              "listenerId": "w5_3-social-55"
+            }
+          ],
+          "requestIds": [],
+          "presentation": {
+            "before": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "village"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-55"
+                }
+              ],
+              "regard": 0,
+              "learned": {
+                "traits": []
+              }
+            },
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "family"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-55"
+              }
+            ],
+            "after": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "village"
+                },
+                {
+                  "kind": "topic",
+                  "key": "family"
+                }
+              ],
+              "regard": 4,
+              "learned": {
+                "traits": [
+                  "timid"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 0.668749999999999
+                  }
+                },
+                "conversation": {
+                  "day": 0.668749999999999,
+                  "position": {
+                    "x": 3053.1384387633066,
+                    "y": 1251.0381056766576
+                  },
+                  "otherPosition": {
+                    "x": 3050.9288526477785,
+                    "y": 1251.9030413856833
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "npc.flirt_reply.fallback_company.base.01",
+          "family": "flirt_reply",
+          "situation": "fallback_company",
+          "speaker": "npc",
+          "text": "We can begin with a little time together. What would you like to know? I like your company, but I do not know you well enough to promise a life together. Let us spend more time together.",
+          "tone": "neutral",
+          "icons": [
+            {
+              "kind": "topic",
+              "key": "family"
+            },
+            {
+              "kind": "person",
+              "personId": "w5_3-social-55"
+            }
+          ],
+          "pops": [
+            {
+              "kind": "topic",
+              "key": "family",
+              "score": 2,
+              "amount": 2,
+              "listenerId": "w5_3-social-55"
+            }
+          ],
+          "requestIds": [],
+          "presentation": {
+            "before": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "village"
+                },
+                {
+                  "kind": "topic",
+                  "key": "family"
+                }
+              ],
+              "regard": 4,
+              "learned": {
+                "traits": [
+                  "timid"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 0.668749999999999
+                  }
+                },
+                "conversation": {
+                  "day": 0.668749999999999,
+                  "position": {
+                    "x": 3053.1384387633066,
+                    "y": 1251.0381056766576
+                  },
+                  "otherPosition": {
+                    "x": 3050.9288526477785,
+                    "y": 1251.9030413856833
+                  }
+                }
+              }
+            },
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "family"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-55"
+              }
+            ],
+            "after": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "village"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-55"
+                }
+              ],
+              "regard": 6,
+              "learned": {
+                "traits": [
+                  "timid"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 0.668749999999999
+                  }
+                },
+                "conversation": {
+                  "day": 0.668749999999999,
+                  "position": {
+                    "x": 3053.1384387633066,
+                    "y": 1251.0381056766576
+                  },
+                  "otherPosition": {
+                    "x": 3050.9288526477785,
+                    "y": 1251.9030413856833
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "pairs": {
+      "terrain5_3-person-4145:w5_3-social-55": {
+        "actorId": "terrain5_3-person-4145",
+        "npcId": "w5_3-social-55",
+        "resting": 0,
+        "credit": 0,
+        "encounters": 1,
+        "used": {
+          "introduce:w5_3-social-55:terrain5_3-person-4145": true,
+          "flirt:w5_3-social-55:public:I would like to know you better.": true,
+          "flirt_reply:1": true
+        },
+        "last": {
+          "greeting:first_meeting": {
+            "id": "npc.greeting.first_meeting.humble.01",
+            "encounter": 1
+          },
+          "flirt:company": {
+            "id": "player.flirt.company.base.01@public:0",
+            "encounter": 1
+          },
+          "flirt_reply:fallback_company": {
+            "id": "npc.flirt_reply.fallback_company.base.01",
+            "encounter": 1
+          }
+        },
+        "courtship": {
+          "started": 0.668749999999999,
+          "visits": 1,
+          "lastDay": 0
+        },
+        "contacts": 1,
+        "courtingReplies": {
+          "public": [
+            "We can begin with a little time together. What would you like to know?"
+          ]
+        }
+      }
+    },
+    "knowledge": {
+      "people": {
+        "terrain5_3-backstory-4146": {
+          "traits": []
+        },
+        "w5_3-social-66": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-69": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "terrain5_3-person-4147": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-55": {
+          "traits": [
+            "timid"
+          ],
+          "personReactions": {
+            "w5_3-social-55": {
+              "score": 0,
+              "day": 0.668749999999999
+            }
+          },
+          "conversation": {
+            "day": 0.668749999999999,
+            "position": {
+              "x": 3053.1384387633066,
+              "y": 1251.0381056766576
+            },
+            "otherPosition": {
+              "x": 3050.9288526477785,
+              "y": 1251.9030413856833
+            }
+          },
+          "topicTastes": {
+            "family": 2
+          }
+        }
+      },
+      "feelings": {},
+      "maternalFamily": {
+        "motherId": "terrain5_3-backstory-4146",
+        "origin": "this region",
+        "met": []
+      },
+      "peopleGoals": {
+        "villageId": "w5_3-village-1",
+        "earned": {}
+      },
+      "noticedNeeds": {
+        "w5_3-social-65:food": {
+          "speakerId": "w5_3-social-65",
+          "kind": "food",
+          "householdId": "w5_3-social-82",
+          "day": 0.5833333333333333
+        },
+        "w5_3-social-65:visit": {
+          "speakerId": "w5_3-social-65",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 0.5833333333333333
+        },
+        "w5_3-social-69:visit": {
+          "speakerId": "w5_3-social-69",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 0.5833333333333333
+        },
+        "w5_3-social-76:visit": {
+          "speakerId": "w5_3-social-76",
+          "kind": "visit",
+          "householdId": "w5_3-home-11",
+          "day": 0.4583333333333333
+        },
+        "w5_3-social-77:peace": {
+          "speakerId": "w5_3-social-77",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 0.5
+        },
+        "w5_3-social-93:peace": {
+          "speakerId": "w5_3-social-93",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-61:food": {
+          "speakerId": "w5_3-social-61",
+          "kind": "food",
+          "householdId": "w5_3-home-21",
+          "day": 0.5
+        },
+        "w5_3-social-86:food": {
+          "speakerId": "w5_3-social-86",
+          "kind": "food",
+          "householdId": "w5_3-social-99",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-93:find": {
+          "speakerId": "w5_3-social-93",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-58:food": {
+          "speakerId": "w5_3-social-58",
+          "kind": "food",
+          "householdId": "w5_3-social-62",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-58:visit": {
+          "speakerId": "w5_3-social-58",
+          "kind": "visit",
+          "householdId": "w5_3-social-62",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-68:peace": {
+          "speakerId": "w5_3-social-68",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-72:peace": {
+          "speakerId": "w5_3-social-72",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-72:find": {
+          "speakerId": "w5_3-social-72",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-49:food": {
+          "speakerId": "w5_3-social-49",
+          "kind": "food",
+          "householdId": "w5_3-home-31",
+          "day": 0.5833333333333333
+        },
+        "w5_3-social-55:visit": {
+          "speakerId": "w5_3-social-55",
+          "kind": "visit",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-55:peace": {
+          "speakerId": "w5_3-social-55",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        }
+      }
+    }
+  },
+  {
+    "file": "04-day1-person-entry.png",
+    "day": 0.6701388888888878,
+    "speed": "paused",
+    "seed": 13,
+    "player": "terrain5_3-person-4145",
+    "position": {
+      "x": 3053.1384387633066,
+      "y": 1251.0381056766576,
+      "id": "terrain5_3-person-4145"
+    },
+    "needs": {
+      "type": "person",
+      "age": 24,
+      "size": 20,
+      "male": true,
+      "hair": 5,
+      "body": 5127984,
+      "tiredness": 0.6476981970534422,
+      "id": "terrain5_3-person-4145",
+      "energy": 71.77274656523332
+    },
+    "jobs": [],
+    "task": [
+      "wait_for",
+      0.020833333333333332
+    ],
+    "pairs": {
+      "terrain5_3-person-4145:w5_3-social-55": {
+        "actorId": "terrain5_3-person-4145",
+        "npcId": "w5_3-social-55",
+        "resting": 2,
+        "credit": 0,
+        "encounters": 1,
+        "used": {
+          "introduce:w5_3-social-55:terrain5_3-person-4145": true,
+          "flirt:w5_3-social-55:public:I would like to know you better.": true,
+          "flirt_reply:1": true
+        },
+        "last": {
+          "greeting:first_meeting": {
+            "id": "npc.greeting.first_meeting.humble.01",
+            "encounter": 1
+          },
+          "flirt:company": {
+            "id": "player.flirt.company.base.01@public:0",
+            "encounter": 1
+          },
+          "flirt_reply:fallback_company": {
+            "id": "npc.flirt_reply.fallback_company.base.01",
+            "encounter": 1
+          },
+          "leave_taking:player_farewell": {
+            "id": "player.leave_taking.player_farewell.base.02",
+            "encounter": 1
+          },
+          "leave_taking:npc_farewell": {
+            "id": "npc.leave_taking.npc_farewell.wet.01",
+            "encounter": 1
+          }
+        },
+        "courtship": {
+          "started": 0.668749999999999,
+          "visits": 1,
+          "lastDay": 0
+        },
+        "contacts": 1,
+        "courtingReplies": {
+          "public": [
+            "We can begin with a little time together. What would you like to know?"
+          ]
+        }
+      }
+    },
+    "knowledge": {
+      "people": {
+        "terrain5_3-backstory-4146": {
+          "traits": []
+        },
+        "w5_3-social-66": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-69": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "terrain5_3-person-4147": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-55": {
+          "traits": [
+            "timid"
+          ],
+          "personReactions": {
+            "w5_3-social-55": {
+              "score": 0,
+              "day": 0.668749999999999
+            }
+          },
+          "conversation": {
+            "day": 0.668749999999999,
+            "position": {
+              "x": 3053.1384387633066,
+              "y": 1251.0381056766576
+            },
+            "otherPosition": {
+              "x": 3050.9288526477785,
+              "y": 1251.9030413856833
+            }
+          },
+          "topicTastes": {
+            "family": 2
+          }
+        }
+      },
+      "feelings": {},
+      "maternalFamily": {
+        "motherId": "terrain5_3-backstory-4146",
+        "origin": "this region",
+        "met": []
+      },
+      "peopleGoals": {
+        "villageId": "w5_3-village-1",
+        "earned": {}
+      },
+      "noticedNeeds": {
+        "w5_3-social-65:food": {
+          "speakerId": "w5_3-social-65",
+          "kind": "food",
+          "householdId": "w5_3-social-82",
+          "day": 0.5833333333333333
+        },
+        "w5_3-social-65:visit": {
+          "speakerId": "w5_3-social-65",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 0.5833333333333333
+        },
+        "w5_3-social-69:visit": {
+          "speakerId": "w5_3-social-69",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 0.5833333333333333
+        },
+        "w5_3-social-76:visit": {
+          "speakerId": "w5_3-social-76",
+          "kind": "visit",
+          "householdId": "w5_3-home-11",
+          "day": 0.4583333333333333
+        },
+        "w5_3-social-77:peace": {
+          "speakerId": "w5_3-social-77",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 0.5
+        },
+        "w5_3-social-93:peace": {
+          "speakerId": "w5_3-social-93",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-61:food": {
+          "speakerId": "w5_3-social-61",
+          "kind": "food",
+          "householdId": "w5_3-home-21",
+          "day": 0.5
+        },
+        "w5_3-social-86:food": {
+          "speakerId": "w5_3-social-86",
+          "kind": "food",
+          "householdId": "w5_3-social-99",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-93:find": {
+          "speakerId": "w5_3-social-93",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-58:food": {
+          "speakerId": "w5_3-social-58",
+          "kind": "food",
+          "householdId": "w5_3-social-62",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-58:visit": {
+          "speakerId": "w5_3-social-58",
+          "kind": "visit",
+          "householdId": "w5_3-social-62",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-68:peace": {
+          "speakerId": "w5_3-social-68",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-72:peace": {
+          "speakerId": "w5_3-social-72",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-72:find": {
+          "speakerId": "w5_3-social-72",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-49:food": {
+          "speakerId": "w5_3-social-49",
+          "kind": "food",
+          "householdId": "w5_3-home-31",
+          "day": 0.5833333333333333
+        },
+        "w5_3-social-55:visit": {
+          "speakerId": "w5_3-social-55",
+          "kind": "visit",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-55:peace": {
+          "speakerId": "w5_3-social-55",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        }
+      }
+    }
+  },
+  {
+    "file": "05-day1-journal-entry.png",
+    "day": 0.6701388888888878,
+    "speed": "paused",
+    "seed": 13,
+    "player": "terrain5_3-person-4145",
+    "position": {
+      "x": 3053.1384387633066,
+      "y": 1251.0381056766576,
+      "id": "terrain5_3-person-4145"
+    },
+    "needs": {
+      "type": "person",
+      "age": 24,
+      "size": 20,
+      "male": true,
+      "hair": 5,
+      "body": 5127984,
+      "tiredness": 0.6476981970534422,
+      "id": "terrain5_3-person-4145",
+      "energy": 71.77274656523332
+    },
+    "jobs": [],
+    "task": [
+      "wait_for",
+      0.020833333333333332
+    ],
+    "pairs": {
+      "terrain5_3-person-4145:w5_3-social-55": {
+        "actorId": "terrain5_3-person-4145",
+        "npcId": "w5_3-social-55",
+        "resting": 2,
+        "credit": 0,
+        "encounters": 1,
+        "used": {
+          "introduce:w5_3-social-55:terrain5_3-person-4145": true,
+          "flirt:w5_3-social-55:public:I would like to know you better.": true,
+          "flirt_reply:1": true
+        },
+        "last": {
+          "greeting:first_meeting": {
+            "id": "npc.greeting.first_meeting.humble.01",
+            "encounter": 1
+          },
+          "flirt:company": {
+            "id": "player.flirt.company.base.01@public:0",
+            "encounter": 1
+          },
+          "flirt_reply:fallback_company": {
+            "id": "npc.flirt_reply.fallback_company.base.01",
+            "encounter": 1
+          },
+          "leave_taking:player_farewell": {
+            "id": "player.leave_taking.player_farewell.base.02",
+            "encounter": 1
+          },
+          "leave_taking:npc_farewell": {
+            "id": "npc.leave_taking.npc_farewell.wet.01",
+            "encounter": 1
+          }
+        },
+        "courtship": {
+          "started": 0.668749999999999,
+          "visits": 1,
+          "lastDay": 0
+        },
+        "contacts": 1,
+        "courtingReplies": {
+          "public": [
+            "We can begin with a little time together. What would you like to know?"
+          ]
+        }
+      }
+    },
+    "knowledge": {
+      "people": {
+        "terrain5_3-backstory-4146": {
+          "traits": []
+        },
+        "w5_3-social-66": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-69": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "terrain5_3-person-4147": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-55": {
+          "traits": [
+            "timid"
+          ],
+          "personReactions": {
+            "w5_3-social-55": {
+              "score": 0,
+              "day": 0.668749999999999
+            }
+          },
+          "conversation": {
+            "day": 0.668749999999999,
+            "position": {
+              "x": 3053.1384387633066,
+              "y": 1251.0381056766576
+            },
+            "otherPosition": {
+              "x": 3050.9288526477785,
+              "y": 1251.9030413856833
+            }
+          },
+          "topicTastes": {
+            "family": 2
+          }
+        }
+      },
+      "feelings": {},
+      "maternalFamily": {
+        "motherId": "terrain5_3-backstory-4146",
+        "origin": "this region",
+        "met": []
+      },
+      "peopleGoals": {
+        "villageId": "w5_3-village-1",
+        "earned": {}
+      },
+      "noticedNeeds": {
+        "w5_3-social-65:food": {
+          "speakerId": "w5_3-social-65",
+          "kind": "food",
+          "householdId": "w5_3-social-82",
+          "day": 0.5833333333333333
+        },
+        "w5_3-social-65:visit": {
+          "speakerId": "w5_3-social-65",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 0.5833333333333333
+        },
+        "w5_3-social-69:visit": {
+          "speakerId": "w5_3-social-69",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 0.5833333333333333
+        },
+        "w5_3-social-76:visit": {
+          "speakerId": "w5_3-social-76",
+          "kind": "visit",
+          "householdId": "w5_3-home-11",
+          "day": 0.4583333333333333
+        },
+        "w5_3-social-77:peace": {
+          "speakerId": "w5_3-social-77",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 0.5
+        },
+        "w5_3-social-93:peace": {
+          "speakerId": "w5_3-social-93",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-61:food": {
+          "speakerId": "w5_3-social-61",
+          "kind": "food",
+          "householdId": "w5_3-home-21",
+          "day": 0.5
+        },
+        "w5_3-social-86:food": {
+          "speakerId": "w5_3-social-86",
+          "kind": "food",
+          "householdId": "w5_3-social-99",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-93:find": {
+          "speakerId": "w5_3-social-93",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-58:food": {
+          "speakerId": "w5_3-social-58",
+          "kind": "food",
+          "householdId": "w5_3-social-62",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-58:visit": {
+          "speakerId": "w5_3-social-58",
+          "kind": "visit",
+          "householdId": "w5_3-social-62",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-68:peace": {
+          "speakerId": "w5_3-social-68",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-72:peace": {
+          "speakerId": "w5_3-social-72",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-72:find": {
+          "speakerId": "w5_3-social-72",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-49:food": {
+          "speakerId": "w5_3-social-49",
+          "kind": "food",
+          "householdId": "w5_3-home-31",
+          "day": 0.5833333333333333
+        },
+        "w5_3-social-55:visit": {
+          "speakerId": "w5_3-social-55",
+          "kind": "visit",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-55:peace": {
+          "speakerId": "w5_3-social-55",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        }
+      }
+    }
+  },
+  {
+    "file": "06-day2-courting-answer.png",
+    "day": 1.356944444444498,
+    "speed": "paused",
+    "seed": 13,
+    "player": "terrain5_3-person-4145",
+    "position": {
+      "x": 2965.8549389084287,
+      "y": 1192.774436964812,
+      "id": "terrain5_3-person-4145"
+    },
+    "needs": {
+      "type": "person",
+      "age": 24,
+      "size": 20,
+      "male": true,
+      "hair": 5,
+      "body": 5127984,
+      "tiredness": 0.22499999999999998,
+      "id": "terrain5_3-person-4145",
+      "energy": 98.06666666666678
+    },
+    "jobs": [
+      {
+        "chatFocus": "family",
+        "id": "task-15",
+        "job": {
+          "key": "chat"
+        },
+        "targetId": "w5_3-social-55",
+        "progress": 0,
+        "chatStartedAt": 1.356944444444498,
+        "waiting": null,
+        "assignedId": "terrain5_3-person-4145"
+      }
+    ],
+    "task": [
+      "talk",
+      "w5_3-social-55",
+      "chat",
+      null,
+      null
+    ],
+    "chat": {
+      "npc": "w5_3-social-55",
+      "focus": null,
+      "expectation": "weather",
+      "transcript": [
+        {
+          "id": "npc.greeting.acquaintance.timid.01",
+          "expects": "weather",
+          "family": "greeting",
+          "situation": "acquaintance",
+          "speaker": "npc",
+          "text": "Oh! It's only you, William. Out in this rain?",
+          "tone": "neutral",
+          "icons": [
+            {
+              "kind": "topic",
+              "key": "season"
+            },
+            {
+              "kind": "person",
+              "personId": "w5_3-social-55"
+            }
+          ],
+          "pops": [],
+          "requestIds": [],
+          "presentation": {
+            "before": {
+              "row": [],
+              "regard": 5.314285714285717,
+              "learned": {
+                "traits": [
+                  "timid"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 0.668749999999999
+                  }
+                },
+                "conversation": {
+                  "day": 0.668749999999999,
+                  "position": {
+                    "x": 3053.1384387633066,
+                    "y": 1251.0381056766576
+                  },
+                  "otherPosition": {
+                    "x": 3050.9288526477785,
+                    "y": 1251.9030413856833
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            },
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "season"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-55"
+              }
+            ],
+            "after": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-55"
+                }
+              ],
+              "regard": 5.314285714285717,
+              "learned": {
+                "traits": [
+                  "timid"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 0.668749999999999
+                  }
+                },
+                "conversation": {
+                  "day": 0.668749999999999,
+                  "position": {
+                    "x": 3053.1384387633066,
+                    "y": 1251.0381056766576
+                  },
+                  "otherPosition": {
+                    "x": 3050.9288526477785,
+                    "y": 1251.9030413856833
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "player.flirt.company.base.01@public:0",
+          "family": "flirt",
+          "situation": "company",
+          "speaker": "player",
+          "text": "Your timid nature caught my attention.",
+          "tone": "neutral",
+          "icons": [
+            {
+              "kind": "topic",
+              "key": "family"
+            },
+            {
+              "kind": "person",
+              "personId": "w5_3-social-55"
+            }
+          ],
+          "pops": [
+            {
+              "kind": "person",
+              "personId": "w5_3-social-55",
+              "score": 0,
+              "amount": 0,
+              "listenerId": "w5_3-social-55"
+            }
+          ],
+          "requestIds": [],
+          "presentation": {
+            "before": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-55"
+                }
+              ],
+              "regard": 5.314285714285717,
+              "learned": {
+                "traits": [
+                  "timid"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 0.668749999999999
+                  }
+                },
+                "conversation": {
+                  "day": 0.668749999999999,
+                  "position": {
+                    "x": 3053.1384387633066,
+                    "y": 1251.0381056766576
+                  },
+                  "otherPosition": {
+                    "x": 3050.9288526477785,
+                    "y": 1251.9030413856833
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            },
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "family"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-55"
+              }
+            ],
+            "after": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "topic",
+                  "key": "family"
+                }
+              ],
+              "regard": 9.314285714285717,
+              "learned": {
+                "traits": [
+                  "timid",
+                  "humble"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 1.356944444444498
+                  }
+                },
+                "conversation": {
+                  "day": 1.356944444444498,
+                  "position": {
+                    "x": 2965.8549389084287,
+                    "y": 1192.774436964812
+                  },
+                  "otherPosition": {
+                    "x": 2957.091923115016,
+                    "y": 1186.7737656222375
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "npc.flirt_reply.fallback_company.base.01",
+          "family": "flirt_reply",
+          "situation": "fallback_company",
+          "speaker": "npc",
+          "text": "My timid ways can make a first step hard. You make it easier. I am curious to learn your ways too. I like your company, but I do not know you well enough to promise a life together. Let us spend more time together.",
+          "tone": "neutral",
+          "icons": [
+            {
+              "kind": "topic",
+              "key": "family"
+            },
+            {
+              "kind": "person",
+              "personId": "w5_3-social-55"
+            }
+          ],
+          "pops": [
+            {
+              "kind": "topic",
+              "key": "family",
+              "score": 2,
+              "amount": 2,
+              "listenerId": "w5_3-social-55"
+            }
+          ],
+          "requestIds": [],
+          "presentation": {
+            "before": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "topic",
+                  "key": "family"
+                }
+              ],
+              "regard": 9.314285714285717,
+              "learned": {
+                "traits": [
+                  "timid",
+                  "humble"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 1.356944444444498
+                  }
+                },
+                "conversation": {
+                  "day": 1.356944444444498,
+                  "position": {
+                    "x": 2965.8549389084287,
+                    "y": 1192.774436964812
+                  },
+                  "otherPosition": {
+                    "x": 2957.091923115016,
+                    "y": 1186.7737656222375
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            },
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "family"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-55"
+              }
+            ],
+            "after": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-55"
+                }
+              ],
+              "regard": 11.314285714285717,
+              "learned": {
+                "traits": [
+                  "timid",
+                  "humble"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 1.356944444444498
+                  }
+                },
+                "conversation": {
+                  "day": 1.356944444444498,
+                  "position": {
+                    "x": 2965.8549389084287,
+                    "y": 1192.774436964812
+                  },
+                  "otherPosition": {
+                    "x": 2957.091923115016,
+                    "y": 1186.7737656222375
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "pairs": {
+      "terrain5_3-person-4145:w5_3-social-55": {
+        "actorId": "terrain5_3-person-4145",
+        "npcId": "w5_3-social-55",
+        "resting": 0,
+        "credit": 0,
+        "encounters": 2,
+        "used": {
+          "introduce:w5_3-social-55:terrain5_3-person-4145": true,
+          "flirt:w5_3-social-55:public:I would like to know you better.": true,
+          "flirt_reply:1": true,
+          "greeting:w5_3-social-55:terrain5_3-person-4145:2": true,
+          "flirt:w5_3-social-55:public:Your timid nature caught my attention.": true,
+          "flirt_reply:2": true
+        },
+        "last": {
+          "greeting:first_meeting": {
+            "id": "npc.greeting.first_meeting.humble.01",
+            "encounter": 1
+          },
+          "flirt:company": {
+            "id": "player.flirt.company.base.01@public:0",
+            "encounter": 2
+          },
+          "flirt_reply:fallback_company": {
+            "id": "npc.flirt_reply.fallback_company.base.01",
+            "encounter": 2
+          },
+          "leave_taking:player_farewell": {
+            "id": "player.leave_taking.player_farewell.base.02",
+            "encounter": 1
+          },
+          "leave_taking:npc_farewell": {
+            "id": "npc.leave_taking.npc_farewell.wet.01",
+            "encounter": 1
+          },
+          "greeting:acquaintance": {
+            "id": "npc.greeting.acquaintance.timid.01",
+            "encounter": 2
+          }
+        },
+        "courtship": {
+          "started": 0.668749999999999,
+          "visits": 2,
+          "lastDay": 1
+        },
+        "contacts": 2,
+        "courtingReplies": {
+          "public": [
+            "We can begin with a little time together. What would you like to know?",
+            "My timid ways can make a first step hard. You make it easier. I am curious to learn your ways too."
+          ]
+        }
+      }
+    },
+    "knowledge": {
+      "people": {
+        "terrain5_3-backstory-4146": {
+          "traits": []
+        },
+        "w5_3-social-66": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-69": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "terrain5_3-person-4147": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-55": {
+          "traits": [
+            "timid",
+            "humble"
+          ],
+          "personReactions": {
+            "w5_3-social-55": {
+              "score": 0,
+              "day": 1.356944444444498
+            }
+          },
+          "conversation": {
+            "day": 1.356944444444498,
+            "position": {
+              "x": 2965.8549389084287,
+              "y": 1192.774436964812
+            },
+            "otherPosition": {
+              "x": 2957.091923115016,
+              "y": 1186.7737656222375
+            }
+          },
+          "topicTastes": {
+            "family": 2
+          }
+        }
+      },
+      "feelings": {},
+      "maternalFamily": {
+        "motherId": "terrain5_3-backstory-4146",
+        "origin": "this region",
+        "met": []
+      },
+      "peopleGoals": {
+        "villageId": "w5_3-village-1",
+        "earned": {}
+      },
+      "noticedNeeds": {
+        "w5_3-social-65:food": {
+          "speakerId": "w5_3-social-65",
+          "kind": "food",
+          "householdId": "w5_3-social-82",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-65:visit": {
+          "speakerId": "w5_3-social-65",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-69:visit": {
+          "speakerId": "w5_3-social-69",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-76:visit": {
+          "speakerId": "w5_3-social-76",
+          "kind": "visit",
+          "householdId": "w5_3-home-11",
+          "day": 1.2916666666666665
+        },
+        "w5_3-social-77:peace": {
+          "speakerId": "w5_3-social-77",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-93:peace": {
+          "speakerId": "w5_3-social-93",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-61:food": {
+          "speakerId": "w5_3-social-61",
+          "kind": "food",
+          "householdId": "w5_3-home-21",
+          "day": 0.5
+        },
+        "w5_3-social-86:food": {
+          "speakerId": "w5_3-social-86",
+          "kind": "food",
+          "householdId": "w5_3-social-99",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-93:find": {
+          "speakerId": "w5_3-social-93",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-58:food": {
+          "speakerId": "w5_3-social-58",
+          "kind": "food",
+          "householdId": "w5_3-social-62",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-58:visit": {
+          "speakerId": "w5_3-social-58",
+          "kind": "visit",
+          "householdId": "w5_3-social-62",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-68:peace": {
+          "speakerId": "w5_3-social-68",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-72:peace": {
+          "speakerId": "w5_3-social-72",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-72:find": {
+          "speakerId": "w5_3-social-72",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-49:food": {
+          "speakerId": "w5_3-social-49",
+          "kind": "food",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-55:visit": {
+          "speakerId": "w5_3-social-55",
+          "kind": "visit",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-55:peace": {
+          "speakerId": "w5_3-social-55",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-96:visit": {
+          "speakerId": "w5_3-social-96",
+          "kind": "visit",
+          "householdId": "w5_3-home-16",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-66:word": {
+          "speakerId": "w5_3-social-66",
+          "kind": "word",
+          "householdId": "w5_3-home-6",
+          "day": 1.2916666666666665
+        },
+        "w5_3-social-70:visit": {
+          "speakerId": "w5_3-social-70",
+          "kind": "visit",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-70:peace": {
+          "speakerId": "w5_3-social-70",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-78:visit": {
+          "speakerId": "w5_3-social-78",
+          "kind": "visit",
+          "householdId": "w5_3-home-16",
+          "day": 1.3333333333333333
+        },
+        "w6_3-social-71:peace": {
+          "speakerId": "w6_3-social-71",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-81:peace": {
+          "speakerId": "w5_3-social-81",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-78:food": {
+          "speakerId": "w5_3-social-78",
+          "kind": "food",
+          "householdId": "w5_3-home-16",
+          "day": 1.3333333333333333
+        }
+      }
+    }
+  },
+  {
+    "file": "07-day2-person-entry.png",
+    "day": 1.3576388888889426,
+    "speed": "paused",
+    "seed": 13,
+    "player": "terrain5_3-person-4145",
+    "position": {
+      "x": 2965.8549389084287,
+      "y": 1192.774436964812,
+      "id": "terrain5_3-person-4145"
+    },
+    "needs": {
+      "type": "person",
+      "age": 24,
+      "size": 20,
+      "male": true,
+      "hair": 5,
+      "body": 5127984,
+      "tiredness": 0.22499999999999998,
+      "id": "terrain5_3-person-4145",
+      "energy": 98.06666666666678
+    },
+    "jobs": [],
+    "task": [
+      "wait_for",
+      0.020833333333333332
+    ],
+    "pairs": {
+      "terrain5_3-person-4145:w5_3-social-55": {
+        "actorId": "terrain5_3-person-4145",
+        "npcId": "w5_3-social-55",
+        "resting": 2,
+        "credit": 0,
+        "encounters": 2,
+        "used": {
+          "introduce:w5_3-social-55:terrain5_3-person-4145": true,
+          "flirt:w5_3-social-55:public:I would like to know you better.": true,
+          "flirt_reply:1": true,
+          "greeting:w5_3-social-55:terrain5_3-person-4145:2": true,
+          "flirt:w5_3-social-55:public:Your timid nature caught my attention.": true,
+          "flirt_reply:2": true
+        },
+        "last": {
+          "greeting:first_meeting": {
+            "id": "npc.greeting.first_meeting.humble.01",
+            "encounter": 1
+          },
+          "flirt:company": {
+            "id": "player.flirt.company.base.01@public:0",
+            "encounter": 2
+          },
+          "flirt_reply:fallback_company": {
+            "id": "npc.flirt_reply.fallback_company.base.01",
+            "encounter": 2
+          },
+          "leave_taking:player_farewell": {
+            "id": "player.leave_taking.player_farewell.day.01",
+            "encounter": 2
+          },
+          "leave_taking:npc_farewell": {
+            "id": "npc.leave_taking.npc_farewell.base.04",
+            "encounter": 2
+          },
+          "greeting:acquaintance": {
+            "id": "npc.greeting.acquaintance.timid.01",
+            "encounter": 2
+          }
+        },
+        "courtship": {
+          "started": 0.668749999999999,
+          "visits": 2,
+          "lastDay": 1
+        },
+        "contacts": 2,
+        "courtingReplies": {
+          "public": [
+            "We can begin with a little time together. What would you like to know?",
+            "My timid ways can make a first step hard. You make it easier. I am curious to learn your ways too."
+          ]
+        }
+      }
+    },
+    "knowledge": {
+      "people": {
+        "terrain5_3-backstory-4146": {
+          "traits": []
+        },
+        "w5_3-social-66": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-69": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "terrain5_3-person-4147": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-55": {
+          "traits": [
+            "timid",
+            "humble"
+          ],
+          "personReactions": {
+            "w5_3-social-55": {
+              "score": 0,
+              "day": 1.356944444444498
+            }
+          },
+          "conversation": {
+            "day": 1.356944444444498,
+            "position": {
+              "x": 2965.8549389084287,
+              "y": 1192.774436964812
+            },
+            "otherPosition": {
+              "x": 2957.091923115016,
+              "y": 1186.7737656222375
+            }
+          },
+          "topicTastes": {
+            "family": 2
+          }
+        }
+      },
+      "feelings": {},
+      "maternalFamily": {
+        "motherId": "terrain5_3-backstory-4146",
+        "origin": "this region",
+        "met": []
+      },
+      "peopleGoals": {
+        "villageId": "w5_3-village-1",
+        "earned": {}
+      },
+      "noticedNeeds": {
+        "w5_3-social-65:food": {
+          "speakerId": "w5_3-social-65",
+          "kind": "food",
+          "householdId": "w5_3-social-82",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-65:visit": {
+          "speakerId": "w5_3-social-65",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-69:visit": {
+          "speakerId": "w5_3-social-69",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-76:visit": {
+          "speakerId": "w5_3-social-76",
+          "kind": "visit",
+          "householdId": "w5_3-home-11",
+          "day": 1.2916666666666665
+        },
+        "w5_3-social-77:peace": {
+          "speakerId": "w5_3-social-77",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-93:peace": {
+          "speakerId": "w5_3-social-93",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-61:food": {
+          "speakerId": "w5_3-social-61",
+          "kind": "food",
+          "householdId": "w5_3-home-21",
+          "day": 0.5
+        },
+        "w5_3-social-86:food": {
+          "speakerId": "w5_3-social-86",
+          "kind": "food",
+          "householdId": "w5_3-social-99",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-93:find": {
+          "speakerId": "w5_3-social-93",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-58:food": {
+          "speakerId": "w5_3-social-58",
+          "kind": "food",
+          "householdId": "w5_3-social-62",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-58:visit": {
+          "speakerId": "w5_3-social-58",
+          "kind": "visit",
+          "householdId": "w5_3-social-62",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-68:peace": {
+          "speakerId": "w5_3-social-68",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-72:peace": {
+          "speakerId": "w5_3-social-72",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-72:find": {
+          "speakerId": "w5_3-social-72",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-49:food": {
+          "speakerId": "w5_3-social-49",
+          "kind": "food",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-55:visit": {
+          "speakerId": "w5_3-social-55",
+          "kind": "visit",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-55:peace": {
+          "speakerId": "w5_3-social-55",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-96:visit": {
+          "speakerId": "w5_3-social-96",
+          "kind": "visit",
+          "householdId": "w5_3-home-16",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-66:word": {
+          "speakerId": "w5_3-social-66",
+          "kind": "word",
+          "householdId": "w5_3-home-6",
+          "day": 1.2916666666666665
+        },
+        "w5_3-social-70:visit": {
+          "speakerId": "w5_3-social-70",
+          "kind": "visit",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-70:peace": {
+          "speakerId": "w5_3-social-70",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-78:visit": {
+          "speakerId": "w5_3-social-78",
+          "kind": "visit",
+          "householdId": "w5_3-home-16",
+          "day": 1.3333333333333333
+        },
+        "w6_3-social-71:peace": {
+          "speakerId": "w6_3-social-71",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-81:peace": {
+          "speakerId": "w5_3-social-81",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-78:food": {
+          "speakerId": "w5_3-social-78",
+          "kind": "food",
+          "householdId": "w5_3-home-16",
+          "day": 1.3333333333333333
+        }
+      }
+    }
+  },
+  {
+    "file": "08-day2-journal-entry.png",
+    "day": 1.3576388888889426,
+    "speed": "paused",
+    "seed": 13,
+    "player": "terrain5_3-person-4145",
+    "position": {
+      "x": 2965.8549389084287,
+      "y": 1192.774436964812,
+      "id": "terrain5_3-person-4145"
+    },
+    "needs": {
+      "type": "person",
+      "age": 24,
+      "size": 20,
+      "male": true,
+      "hair": 5,
+      "body": 5127984,
+      "tiredness": 0.22499999999999998,
+      "id": "terrain5_3-person-4145",
+      "energy": 98.06666666666678
+    },
+    "jobs": [],
+    "task": [
+      "wait_for",
+      0.020833333333333332
+    ],
+    "pairs": {
+      "terrain5_3-person-4145:w5_3-social-55": {
+        "actorId": "terrain5_3-person-4145",
+        "npcId": "w5_3-social-55",
+        "resting": 2,
+        "credit": 0,
+        "encounters": 2,
+        "used": {
+          "introduce:w5_3-social-55:terrain5_3-person-4145": true,
+          "flirt:w5_3-social-55:public:I would like to know you better.": true,
+          "flirt_reply:1": true,
+          "greeting:w5_3-social-55:terrain5_3-person-4145:2": true,
+          "flirt:w5_3-social-55:public:Your timid nature caught my attention.": true,
+          "flirt_reply:2": true
+        },
+        "last": {
+          "greeting:first_meeting": {
+            "id": "npc.greeting.first_meeting.humble.01",
+            "encounter": 1
+          },
+          "flirt:company": {
+            "id": "player.flirt.company.base.01@public:0",
+            "encounter": 2
+          },
+          "flirt_reply:fallback_company": {
+            "id": "npc.flirt_reply.fallback_company.base.01",
+            "encounter": 2
+          },
+          "leave_taking:player_farewell": {
+            "id": "player.leave_taking.player_farewell.day.01",
+            "encounter": 2
+          },
+          "leave_taking:npc_farewell": {
+            "id": "npc.leave_taking.npc_farewell.base.04",
+            "encounter": 2
+          },
+          "greeting:acquaintance": {
+            "id": "npc.greeting.acquaintance.timid.01",
+            "encounter": 2
+          }
+        },
+        "courtship": {
+          "started": 0.668749999999999,
+          "visits": 2,
+          "lastDay": 1
+        },
+        "contacts": 2,
+        "courtingReplies": {
+          "public": [
+            "We can begin with a little time together. What would you like to know?",
+            "My timid ways can make a first step hard. You make it easier. I am curious to learn your ways too."
+          ]
+        }
+      }
+    },
+    "knowledge": {
+      "people": {
+        "terrain5_3-backstory-4146": {
+          "traits": []
+        },
+        "w5_3-social-66": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-69": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "terrain5_3-person-4147": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-55": {
+          "traits": [
+            "timid",
+            "humble"
+          ],
+          "personReactions": {
+            "w5_3-social-55": {
+              "score": 0,
+              "day": 1.356944444444498
+            }
+          },
+          "conversation": {
+            "day": 1.356944444444498,
+            "position": {
+              "x": 2965.8549389084287,
+              "y": 1192.774436964812
+            },
+            "otherPosition": {
+              "x": 2957.091923115016,
+              "y": 1186.7737656222375
+            }
+          },
+          "topicTastes": {
+            "family": 2
+          }
+        }
+      },
+      "feelings": {},
+      "maternalFamily": {
+        "motherId": "terrain5_3-backstory-4146",
+        "origin": "this region",
+        "met": []
+      },
+      "peopleGoals": {
+        "villageId": "w5_3-village-1",
+        "earned": {}
+      },
+      "noticedNeeds": {
+        "w5_3-social-65:food": {
+          "speakerId": "w5_3-social-65",
+          "kind": "food",
+          "householdId": "w5_3-social-82",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-65:visit": {
+          "speakerId": "w5_3-social-65",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-69:visit": {
+          "speakerId": "w5_3-social-69",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-76:visit": {
+          "speakerId": "w5_3-social-76",
+          "kind": "visit",
+          "householdId": "w5_3-home-11",
+          "day": 1.2916666666666665
+        },
+        "w5_3-social-77:peace": {
+          "speakerId": "w5_3-social-77",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-93:peace": {
+          "speakerId": "w5_3-social-93",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-61:food": {
+          "speakerId": "w5_3-social-61",
+          "kind": "food",
+          "householdId": "w5_3-home-21",
+          "day": 0.5
+        },
+        "w5_3-social-86:food": {
+          "speakerId": "w5_3-social-86",
+          "kind": "food",
+          "householdId": "w5_3-social-99",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-93:find": {
+          "speakerId": "w5_3-social-93",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-58:food": {
+          "speakerId": "w5_3-social-58",
+          "kind": "food",
+          "householdId": "w5_3-social-62",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-58:visit": {
+          "speakerId": "w5_3-social-58",
+          "kind": "visit",
+          "householdId": "w5_3-social-62",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-68:peace": {
+          "speakerId": "w5_3-social-68",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.625
+        },
+        "w5_3-social-72:peace": {
+          "speakerId": "w5_3-social-72",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-72:find": {
+          "speakerId": "w5_3-social-72",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 0.5416666666666666
+        },
+        "w5_3-social-49:food": {
+          "speakerId": "w5_3-social-49",
+          "kind": "food",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-55:visit": {
+          "speakerId": "w5_3-social-55",
+          "kind": "visit",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-55:peace": {
+          "speakerId": "w5_3-social-55",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-96:visit": {
+          "speakerId": "w5_3-social-96",
+          "kind": "visit",
+          "householdId": "w5_3-home-16",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-66:word": {
+          "speakerId": "w5_3-social-66",
+          "kind": "word",
+          "householdId": "w5_3-home-6",
+          "day": 1.2916666666666665
+        },
+        "w5_3-social-70:visit": {
+          "speakerId": "w5_3-social-70",
+          "kind": "visit",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-70:peace": {
+          "speakerId": "w5_3-social-70",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-78:visit": {
+          "speakerId": "w5_3-social-78",
+          "kind": "visit",
+          "householdId": "w5_3-home-16",
+          "day": 1.3333333333333333
+        },
+        "w6_3-social-71:peace": {
+          "speakerId": "w6_3-social-71",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-81:peace": {
+          "speakerId": "w5_3-social-81",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-78:food": {
+          "speakerId": "w5_3-social-78",
+          "kind": "food",
+          "householdId": "w5_3-home-16",
+          "day": 1.3333333333333333
+        }
+      }
+    }
+  },
+  {
+    "file": "09-day3-earned-family-disclosure.png",
+    "day": 2.3833333333335474,
+    "speed": "paused",
+    "seed": 13,
+    "player": "terrain5_3-person-4145",
+    "position": {
+      "x": 2983,
+      "y": 1432.4060178594611,
+      "id": "terrain5_3-person-4145"
+    },
+    "needs": {
+      "type": "person",
+      "age": 24,
+      "size": 20,
+      "male": true,
+      "hair": 5,
+      "body": 5127984,
+      "tiredness": 0.26666666666666666,
+      "id": "terrain5_3-person-4145",
+      "energy": 97.53333333333347
+    },
+    "jobs": [
+      {
+        "chatFocus": "family",
+        "id": "task-19",
+        "job": {
+          "key": "chat"
+        },
+        "targetId": "w5_3-social-55",
+        "progress": 0,
+        "chatStartedAt": 2.3548611111113207,
+        "waiting": null,
+        "assignedId": "terrain5_3-person-4145"
+      }
+    ],
+    "task": [
+      "talk",
+      "w5_3-social-55",
+      "chat",
+      null,
+      null
+    ],
+    "chat": {
+      "npc": "w5_3-social-55",
+      "focus": null,
+      "transcript": [
+        {
+          "id": "npc.greeting.familiar.weather.02",
+          "family": "greeting",
+          "situation": "familiar",
+          "speaker": "npc",
+          "text": "William. Grey, but dry, at least.",
+          "tone": "neutral",
+          "icons": [
+            {
+              "kind": "topic",
+              "key": "season"
+            },
+            {
+              "kind": "person",
+              "personId": "w5_3-social-55"
+            }
+          ],
+          "pops": [],
+          "requestIds": [],
+          "presentation": {
+            "before": {
+              "row": [],
+              "regard": 10.242857142857149,
+              "learned": {
+                "traits": [
+                  "timid",
+                  "humble"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 1.356944444444498
+                  }
+                },
+                "conversation": {
+                  "day": 1.356944444444498,
+                  "position": {
+                    "x": 2965.8549389084287,
+                    "y": 1192.774436964812
+                  },
+                  "otherPosition": {
+                    "x": 2957.091923115016,
+                    "y": 1186.7737656222375
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            },
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "season"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-55"
+              }
+            ],
+            "after": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-55"
+                }
+              ],
+              "regard": 10.242857142857149,
+              "learned": {
+                "traits": [
+                  "timid",
+                  "humble"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 1.356944444444498
+                  }
+                },
+                "conversation": {
+                  "day": 1.356944444444498,
+                  "position": {
+                    "x": 2965.8549389084287,
+                    "y": 1192.774436964812
+                  },
+                  "otherPosition": {
+                    "x": 2957.091923115016,
+                    "y": 1186.7737656222375
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "player.family_question.general.base.01",
+          "family": "family_question",
+          "situation": "general",
+          "speaker": "player",
+          "text": "Have you family here in Reedford?",
+          "tone": "neutral",
+          "icons": [
+            {
+              "kind": "topic",
+              "key": "family"
+            },
+            {
+              "kind": "person",
+              "personId": "w5_3-social-55"
+            }
+          ],
+          "pops": [
+            {
+              "kind": "person",
+              "personId": "w5_3-social-55",
+              "score": 0,
+              "amount": 0,
+              "listenerId": "w5_3-social-55"
+            }
+          ],
+          "requestIds": [],
+          "presentation": {
+            "before": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-55"
+                }
+              ],
+              "regard": 10.242857142857149,
+              "learned": {
+                "traits": [
+                  "timid",
+                  "humble"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 1.356944444444498
+                  }
+                },
+                "conversation": {
+                  "day": 1.356944444444498,
+                  "position": {
+                    "x": 2965.8549389084287,
+                    "y": 1192.774436964812
+                  },
+                  "otherPosition": {
+                    "x": 2957.091923115016,
+                    "y": 1186.7737656222375
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            },
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "family"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-55"
+              }
+            ],
+            "after": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "topic",
+                  "key": "family"
+                }
+              ],
+              "regard": 10.242857142857149,
+              "learned": {
+                "traits": [
+                  "timid",
+                  "humble"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 2.3833333333335474
+                  }
+                },
+                "conversation": {
+                  "day": 2.3833333333335474,
+                  "position": {
+                    "x": 2983,
+                    "y": 1432.4060178594611
+                  },
+                  "otherPosition": {
+                    "x": 2957,
+                    "y": 1477.4393388562526
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "npc.family_answer.sibling.base.03",
+          "family": "family_answer",
+          "situation": "sibling",
+          "speaker": "npc",
+          "text": "I'm Elias's sister.",
+          "tone": "neutral",
+          "icons": [
+            {
+              "kind": "topic",
+              "key": "family"
+            },
+            {
+              "kind": "person",
+              "personId": "w5_3-social-58"
+            }
+          ],
+          "pops": [
+            {
+              "kind": "topic",
+              "key": "family",
+              "score": 2,
+              "amount": 2,
+              "listenerId": "w5_3-social-55"
+            }
+          ],
+          "requestIds": [],
+          "presentation": {
+            "before": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "topic",
+                  "key": "family"
+                }
+              ],
+              "regard": 10.242857142857149,
+              "learned": {
+                "traits": [
+                  "timid",
+                  "humble"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 2.3833333333335474
+                  }
+                },
+                "conversation": {
+                  "day": 2.3833333333335474,
+                  "position": {
+                    "x": 2983,
+                    "y": 1432.4060178594611
+                  },
+                  "otherPosition": {
+                    "x": 2957,
+                    "y": 1477.4393388562526
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            },
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "family"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-58"
+              }
+            ],
+            "after": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-58"
+                }
+              ],
+              "regard": 12.242857142857149,
+              "learned": {
+                "traits": [
+                  "timid",
+                  "humble"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 2.3833333333335474
+                  }
+                },
+                "conversation": {
+                  "day": 2.3833333333335474,
+                  "position": {
+                    "x": 2983,
+                    "y": 1432.4060178594611
+                  },
+                  "otherPosition": {
+                    "x": 2957,
+                    "y": 1477.4393388562526
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            }
+          },
+          "courtshipProgress": true
+        }
+      ]
+    },
+    "pairs": {
+      "terrain5_3-person-4145:w5_3-social-55": {
+        "actorId": "terrain5_3-person-4145",
+        "npcId": "w5_3-social-55",
+        "resting": 0,
+        "credit": 0,
+        "encounters": 3,
+        "used": {
+          "introduce:w5_3-social-55:terrain5_3-person-4145": true,
+          "flirt:w5_3-social-55:public:I would like to know you better.": true,
+          "flirt_reply:1": true,
+          "greeting:w5_3-social-55:terrain5_3-person-4145:2": true,
+          "flirt:w5_3-social-55:public:Your timid nature caught my attention.": true,
+          "flirt_reply:2": true,
+          "greeting:w5_3-social-55:terrain5_3-person-4145:3": true,
+          "ask_family:terrain5_3-person-4145:w5_3-social-55:general:3": true,
+          "disclose_link:w5_3-social-55:terrain5_3-person-4145:w5_3-social-58:sibling": true
+        },
+        "last": {
+          "greeting:first_meeting": {
+            "id": "npc.greeting.first_meeting.humble.01",
+            "encounter": 1
+          },
+          "flirt:company": {
+            "id": "player.flirt.company.base.01@public:0",
+            "encounter": 2
+          },
+          "flirt_reply:fallback_company": {
+            "id": "npc.flirt_reply.fallback_company.base.01",
+            "encounter": 2
+          },
+          "leave_taking:player_farewell": {
+            "id": "player.leave_taking.player_farewell.day.01",
+            "encounter": 2
+          },
+          "leave_taking:npc_farewell": {
+            "id": "npc.leave_taking.npc_farewell.base.04",
+            "encounter": 2
+          },
+          "greeting:acquaintance": {
+            "id": "npc.greeting.acquaintance.timid.01",
+            "encounter": 2
+          },
+          "greeting:familiar": {
+            "id": "npc.greeting.familiar.weather.02",
+            "encounter": 3
+          },
+          "family_question:general": {
+            "id": "player.family_question.general.base.01",
+            "encounter": 3
+          },
+          "family_answer:sibling": {
+            "id": "npc.family_answer.sibling.base.03",
+            "encounter": 3
+          }
+        },
+        "courtship": {
+          "started": 0.668749999999999,
+          "visits": 3,
+          "lastDay": 2
+        },
+        "contacts": 3,
+        "courtingReplies": {
+          "public": [
+            "We can begin with a little time together. What would you like to know?",
+            "My timid ways can make a first step hard. You make it easier. I am curious to learn your ways too."
+          ]
+        }
+      }
+    },
+    "knowledge": {
+      "people": {
+        "terrain5_3-backstory-4146": {
+          "traits": []
+        },
+        "w5_3-social-66": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-69": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "terrain5_3-person-4147": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-55": {
+          "traits": [
+            "timid",
+            "humble"
+          ],
+          "personReactions": {
+            "w5_3-social-55": {
+              "score": 0,
+              "day": 2.3833333333335474
+            }
+          },
+          "conversation": {
+            "day": 2.3833333333335474,
+            "position": {
+              "x": 2983,
+              "y": 1432.4060178594611
+            },
+            "otherPosition": {
+              "x": 2957,
+              "y": 1477.4393388562526
+            }
+          },
+          "topicTastes": {
+            "family": 2
+          }
+        },
+        "w5_3-social-58": {
+          "traits": []
+        }
+      },
+      "feelings": {},
+      "maternalFamily": {
+        "motherId": "terrain5_3-backstory-4146",
+        "origin": "this region",
+        "met": []
+      },
+      "peopleGoals": {
+        "villageId": "w5_3-village-1",
+        "earned": {}
+      },
+      "noticedNeeds": {
+        "w5_3-social-65:food": {
+          "speakerId": "w5_3-social-65",
+          "kind": "food",
+          "householdId": "w5_3-social-82",
+          "day": 2.375
+        },
+        "w5_3-social-65:visit": {
+          "speakerId": "w5_3-social-65",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 2.375
+        },
+        "w5_3-social-69:visit": {
+          "speakerId": "w5_3-social-69",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 2.333333333333333
+        },
+        "w5_3-social-76:visit": {
+          "speakerId": "w5_3-social-76",
+          "kind": "visit",
+          "householdId": "w5_3-home-11",
+          "day": 2.2916666666666665
+        },
+        "w5_3-social-77:peace": {
+          "speakerId": "w5_3-social-77",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 2.333333333333333
+        },
+        "w5_3-social-93:peace": {
+          "speakerId": "w5_3-social-93",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 1.375
+        },
+        "w5_3-social-61:food": {
+          "speakerId": "w5_3-social-61",
+          "kind": "food",
+          "householdId": "w5_3-home-21",
+          "day": 2.375
+        },
+        "w5_3-social-86:food": {
+          "speakerId": "w5_3-social-86",
+          "kind": "food",
+          "householdId": "w5_3-social-99",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-93:find": {
+          "speakerId": "w5_3-social-93",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 1.375
+        },
+        "w5_3-social-58:food": {
+          "speakerId": "w5_3-social-58",
+          "kind": "food",
+          "householdId": "w5_3-social-62",
+          "day": 1.375
+        },
+        "w5_3-social-58:visit": {
+          "speakerId": "w5_3-social-58",
+          "kind": "visit",
+          "householdId": "w5_3-social-62",
+          "day": 1.375
+        },
+        "w5_3-social-68:peace": {
+          "speakerId": "w5_3-social-68",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 1.375
+        },
+        "w5_3-social-72:peace": {
+          "speakerId": "w5_3-social-72",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 2.375
+        },
+        "w5_3-social-72:find": {
+          "speakerId": "w5_3-social-72",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 2.375
+        },
+        "w5_3-social-49:food": {
+          "speakerId": "w5_3-social-49",
+          "kind": "food",
+          "householdId": "w5_3-home-31",
+          "day": 2.333333333333333
+        },
+        "w5_3-social-55:visit": {
+          "speakerId": "w5_3-social-55",
+          "kind": "visit",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-55:peace": {
+          "speakerId": "w5_3-social-55",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-96:visit": {
+          "speakerId": "w5_3-social-96",
+          "kind": "visit",
+          "householdId": "w5_3-home-16",
+          "day": 1.5
+        },
+        "w5_3-social-66:word": {
+          "speakerId": "w5_3-social-66",
+          "kind": "word",
+          "householdId": "w5_3-home-6",
+          "day": 2.2916666666666665
+        },
+        "w5_3-social-70:visit": {
+          "speakerId": "w5_3-social-70",
+          "kind": "visit",
+          "householdId": "w5_3-home-31",
+          "day": 1.375
+        },
+        "w5_3-social-70:peace": {
+          "speakerId": "w5_3-social-70",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.375
+        },
+        "w5_3-social-78:visit": {
+          "speakerId": "w5_3-social-78",
+          "kind": "visit",
+          "householdId": "w5_3-home-16",
+          "day": 2.333333333333333
+        },
+        "w6_3-social-71:peace": {
+          "speakerId": "w6_3-social-71",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 2.375
+        },
+        "w5_3-social-81:peace": {
+          "speakerId": "w5_3-social-81",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.375
+        },
+        "w5_3-social-78:food": {
+          "speakerId": "w5_3-social-78",
+          "kind": "food",
+          "householdId": "w5_3-home-16",
+          "day": 2.333333333333333
+        },
+        "w5_3-social-66:food": {
+          "speakerId": "w5_3-social-66",
+          "kind": "food",
+          "householdId": "w5_3-home-6",
+          "day": 2.2916666666666665
+        },
+        "w5_3-social-74:food": {
+          "speakerId": "w5_3-social-74",
+          "kind": "food",
+          "householdId": "w5_3-home-11",
+          "day": 2.2916666666666665
+        }
+      },
+      "kinLinks": {
+        "w5_3-social-55:w5_3-social-58:sibling": {
+          "id": "w5_3-social-55:w5_3-social-58:sibling",
+          "speaker_id": "w5_3-social-55",
+          "relative_id": "w5_3-social-58",
+          "kinship": "sibling",
+          "kin_term": "brother",
+          "inverse_term": "sister",
+          "day": 2.3833333333335474,
+          "speakerId": "w5_3-social-55"
+        }
+      }
+    }
+  },
+  {
+    "file": "10-day3-daily-courting-limit.png",
+    "day": 2.3833333333335474,
+    "speed": "paused",
+    "seed": 13,
+    "player": "terrain5_3-person-4145",
+    "position": {
+      "x": 2983,
+      "y": 1432.4060178594611,
+      "id": "terrain5_3-person-4145"
+    },
+    "needs": {
+      "type": "person",
+      "age": 24,
+      "size": 20,
+      "male": true,
+      "hair": 5,
+      "body": 5127984,
+      "tiredness": 0.26666666666666666,
+      "id": "terrain5_3-person-4145",
+      "energy": 97.53333333333347
+    },
+    "jobs": [
+      {
+        "chatFocus": "family",
+        "id": "task-19",
+        "job": {
+          "key": "chat"
+        },
+        "targetId": "w5_3-social-55",
+        "progress": 0,
+        "chatStartedAt": 2.3548611111113207,
+        "waiting": null,
+        "assignedId": "terrain5_3-person-4145"
+      }
+    ],
+    "task": [
+      "talk",
+      "w5_3-social-55",
+      "chat",
+      null,
+      null
+    ],
+    "chat": {
+      "npc": "w5_3-social-55",
+      "focus": null,
+      "transcript": [
+        {
+          "id": "player.family_question.general.base.01",
+          "family": "family_question",
+          "situation": "general",
+          "speaker": "player",
+          "text": "Have you family here in Reedford?",
+          "tone": "neutral",
+          "icons": [
+            {
+              "kind": "topic",
+              "key": "family"
+            },
+            {
+              "kind": "person",
+              "personId": "w5_3-social-55"
+            }
+          ],
+          "pops": [
+            {
+              "kind": "person",
+              "personId": "w5_3-social-55",
+              "score": 0,
+              "amount": 0,
+              "listenerId": "w5_3-social-55"
+            }
+          ],
+          "requestIds": [],
+          "presentation": {
+            "before": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-55"
+                }
+              ],
+              "regard": 10.242857142857149,
+              "learned": {
+                "traits": [
+                  "timid",
+                  "humble"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 1.356944444444498
+                  }
+                },
+                "conversation": {
+                  "day": 1.356944444444498,
+                  "position": {
+                    "x": 2965.8549389084287,
+                    "y": 1192.774436964812
+                  },
+                  "otherPosition": {
+                    "x": 2957.091923115016,
+                    "y": 1186.7737656222375
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            },
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "family"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-55"
+              }
+            ],
+            "after": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "topic",
+                  "key": "family"
+                }
+              ],
+              "regard": 10.242857142857149,
+              "learned": {
+                "traits": [
+                  "timid",
+                  "humble"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 2.3833333333335474
+                  }
+                },
+                "conversation": {
+                  "day": 2.3833333333335474,
+                  "position": {
+                    "x": 2983,
+                    "y": 1432.4060178594611
+                  },
+                  "otherPosition": {
+                    "x": 2957,
+                    "y": 1477.4393388562526
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "npc.family_answer.sibling.base.03",
+          "family": "family_answer",
+          "situation": "sibling",
+          "speaker": "npc",
+          "text": "I'm Elias's sister.",
+          "tone": "neutral",
+          "icons": [
+            {
+              "kind": "topic",
+              "key": "family"
+            },
+            {
+              "kind": "person",
+              "personId": "w5_3-social-58"
+            }
+          ],
+          "pops": [
+            {
+              "kind": "topic",
+              "key": "family",
+              "score": 2,
+              "amount": 2,
+              "listenerId": "w5_3-social-55"
+            }
+          ],
+          "requestIds": [],
+          "presentation": {
+            "before": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "topic",
+                  "key": "family"
+                }
+              ],
+              "regard": 10.242857142857149,
+              "learned": {
+                "traits": [
+                  "timid",
+                  "humble"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 2.3833333333335474
+                  }
+                },
+                "conversation": {
+                  "day": 2.3833333333335474,
+                  "position": {
+                    "x": 2983,
+                    "y": 1432.4060178594611
+                  },
+                  "otherPosition": {
+                    "x": 2957,
+                    "y": 1477.4393388562526
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            },
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "family"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-58"
+              }
+            ],
+            "after": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-58"
+                }
+              ],
+              "regard": 12.242857142857149,
+              "learned": {
+                "traits": [
+                  "timid",
+                  "humble"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 2.3833333333335474
+                  }
+                },
+                "conversation": {
+                  "day": 2.3833333333335474,
+                  "position": {
+                    "x": 2983,
+                    "y": 1432.4060178594611
+                  },
+                  "otherPosition": {
+                    "x": 2957,
+                    "y": 1477.4393388562526
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            }
+          },
+          "courtshipProgress": true
+        },
+        {
+          "id": "player.flirt.company.base.01@public:0",
+          "family": "flirt",
+          "situation": "company",
+          "speaker": "player",
+          "text": "I would like to hear more about Elias Bobarin.",
+          "tone": "neutral",
+          "icons": [
+            {
+              "kind": "topic",
+              "key": "family"
+            },
+            {
+              "kind": "person",
+              "personId": "w5_3-social-55"
+            }
+          ],
+          "pops": [],
+          "requestIds": [],
+          "presentation": {
+            "before": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-58"
+                }
+              ],
+              "regard": 12.242857142857149,
+              "learned": {
+                "traits": [
+                  "timid",
+                  "humble"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 2.3833333333335474
+                  }
+                },
+                "conversation": {
+                  "day": 2.3833333333335474,
+                  "position": {
+                    "x": 2983,
+                    "y": 1432.4060178594611
+                  },
+                  "otherPosition": {
+                    "x": 2957,
+                    "y": 1477.4393388562526
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            },
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "family"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-55"
+              }
+            ],
+            "after": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-58"
+                },
+                {
+                  "kind": "topic",
+                  "key": "family"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-55"
+                }
+              ],
+              "regard": 12.242857142857149,
+              "learned": {
+                "traits": [
+                  "timid",
+                  "humble",
+                  "worldly"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 2.3833333333335474
+                  }
+                },
+                "conversation": {
+                  "day": 2.3833333333335474,
+                  "position": {
+                    "x": 2983,
+                    "y": 1432.4060178594611
+                  },
+                  "otherPosition": {
+                    "x": 2957,
+                    "y": 1477.4393388562526
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "npc.flirt_reply.fallback_company.base.01",
+          "family": "flirt_reply",
+          "situation": "fallback_company",
+          "speaker": "npc",
+          "text": "There is more I can tell you about Elias Bobarin. I am glad you want to listen. I like your company, but I do not know you well enough to promise a life together. Let us spend more time together.",
+          "tone": "neutral",
+          "icons": [
+            {
+              "kind": "topic",
+              "key": "family"
+            },
+            {
+              "kind": "person",
+              "personId": "w5_3-social-55"
+            }
+          ],
+          "pops": [],
+          "requestIds": [],
+          "presentation": {
+            "before": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-58"
+                },
+                {
+                  "kind": "topic",
+                  "key": "family"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-55"
+                }
+              ],
+              "regard": 12.242857142857149,
+              "learned": {
+                "traits": [
+                  "timid",
+                  "humble",
+                  "worldly"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 2.3833333333335474
+                  }
+                },
+                "conversation": {
+                  "day": 2.3833333333335474,
+                  "position": {
+                    "x": 2983,
+                    "y": 1432.4060178594611
+                  },
+                  "otherPosition": {
+                    "x": 2957,
+                    "y": 1477.4393388562526
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            },
+            "icons": [
+              {
+                "kind": "topic",
+                "key": "family"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-55"
+              }
+            ],
+            "after": {
+              "row": [
+                {
+                  "kind": "topic",
+                  "key": "season"
+                },
+                {
+                  "kind": "person",
+                  "personId": "w5_3-social-58"
+                }
+              ],
+              "regard": 12.242857142857149,
+              "learned": {
+                "traits": [
+                  "timid",
+                  "humble",
+                  "worldly"
+                ],
+                "personReactions": {
+                  "w5_3-social-55": {
+                    "score": 0,
+                    "day": 2.3833333333335474
+                  }
+                },
+                "conversation": {
+                  "day": 2.3833333333335474,
+                  "position": {
+                    "x": 2983,
+                    "y": 1432.4060178594611
+                  },
+                  "otherPosition": {
+                    "x": 2957,
+                    "y": 1477.4393388562526
+                  }
+                },
+                "topicTastes": {
+                  "family": 2
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "pairs": {
+      "terrain5_3-person-4145:w5_3-social-55": {
+        "actorId": "terrain5_3-person-4145",
+        "npcId": "w5_3-social-55",
+        "resting": 0,
+        "credit": 0,
+        "encounters": 3,
+        "used": {
+          "introduce:w5_3-social-55:terrain5_3-person-4145": true,
+          "flirt:w5_3-social-55:public:I would like to know you better.": true,
+          "flirt_reply:1": true,
+          "greeting:w5_3-social-55:terrain5_3-person-4145:2": true,
+          "flirt:w5_3-social-55:public:Your timid nature caught my attention.": true,
+          "flirt_reply:2": true,
+          "greeting:w5_3-social-55:terrain5_3-person-4145:3": true,
+          "ask_family:terrain5_3-person-4145:w5_3-social-55:general:3": true,
+          "disclose_link:w5_3-social-55:terrain5_3-person-4145:w5_3-social-58:sibling": true,
+          "flirt:w5_3-social-55:public:I would like to hear more about Elias Bobarin.": true,
+          "flirt_reply:3": true
+        },
+        "last": {
+          "greeting:first_meeting": {
+            "id": "npc.greeting.first_meeting.humble.01",
+            "encounter": 1
+          },
+          "flirt:company": {
+            "id": "player.flirt.company.base.01@public:0",
+            "encounter": 3
+          },
+          "flirt_reply:fallback_company": {
+            "id": "npc.flirt_reply.fallback_company.base.01",
+            "encounter": 3
+          },
+          "leave_taking:player_farewell": {
+            "id": "player.leave_taking.player_farewell.day.01",
+            "encounter": 2
+          },
+          "leave_taking:npc_farewell": {
+            "id": "npc.leave_taking.npc_farewell.base.04",
+            "encounter": 2
+          },
+          "greeting:acquaintance": {
+            "id": "npc.greeting.acquaintance.timid.01",
+            "encounter": 2
+          },
+          "greeting:familiar": {
+            "id": "npc.greeting.familiar.weather.02",
+            "encounter": 3
+          },
+          "family_question:general": {
+            "id": "player.family_question.general.base.01",
+            "encounter": 3
+          },
+          "family_answer:sibling": {
+            "id": "npc.family_answer.sibling.base.03",
+            "encounter": 3
+          }
+        },
+        "courtship": {
+          "started": 0.668749999999999,
+          "visits": 3,
+          "lastDay": 2
+        },
+        "contacts": 3,
+        "courtingReplies": {
+          "public": [
+            "We can begin with a little time together. What would you like to know?",
+            "My timid ways can make a first step hard. You make it easier. I am curious to learn your ways too.",
+            "There is more I can tell you about Elias Bobarin. I am glad you want to listen."
+          ]
+        }
+      }
+    },
+    "knowledge": {
+      "people": {
+        "terrain5_3-backstory-4146": {
+          "traits": []
+        },
+        "w5_3-social-66": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-69": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "terrain5_3-person-4147": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-55": {
+          "traits": [
+            "timid",
+            "humble",
+            "worldly"
+          ],
+          "personReactions": {
+            "w5_3-social-55": {
+              "score": 0,
+              "day": 2.3833333333335474
+            }
+          },
+          "conversation": {
+            "day": 2.3833333333335474,
+            "position": {
+              "x": 2983,
+              "y": 1432.4060178594611
+            },
+            "otherPosition": {
+              "x": 2957,
+              "y": 1477.4393388562526
+            }
+          },
+          "topicTastes": {
+            "family": 2
+          }
+        },
+        "w5_3-social-58": {
+          "traits": []
+        }
+      },
+      "feelings": {},
+      "maternalFamily": {
+        "motherId": "terrain5_3-backstory-4146",
+        "origin": "this region",
+        "met": []
+      },
+      "peopleGoals": {
+        "villageId": "w5_3-village-1",
+        "earned": {}
+      },
+      "noticedNeeds": {
+        "w5_3-social-65:food": {
+          "speakerId": "w5_3-social-65",
+          "kind": "food",
+          "householdId": "w5_3-social-82",
+          "day": 2.375
+        },
+        "w5_3-social-65:visit": {
+          "speakerId": "w5_3-social-65",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 2.375
+        },
+        "w5_3-social-69:visit": {
+          "speakerId": "w5_3-social-69",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 2.333333333333333
+        },
+        "w5_3-social-76:visit": {
+          "speakerId": "w5_3-social-76",
+          "kind": "visit",
+          "householdId": "w5_3-home-11",
+          "day": 2.2916666666666665
+        },
+        "w5_3-social-77:peace": {
+          "speakerId": "w5_3-social-77",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 2.333333333333333
+        },
+        "w5_3-social-93:peace": {
+          "speakerId": "w5_3-social-93",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 1.375
+        },
+        "w5_3-social-61:food": {
+          "speakerId": "w5_3-social-61",
+          "kind": "food",
+          "householdId": "w5_3-home-21",
+          "day": 2.375
+        },
+        "w5_3-social-86:food": {
+          "speakerId": "w5_3-social-86",
+          "kind": "food",
+          "householdId": "w5_3-social-99",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-93:find": {
+          "speakerId": "w5_3-social-93",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 1.375
+        },
+        "w5_3-social-58:food": {
+          "speakerId": "w5_3-social-58",
+          "kind": "food",
+          "householdId": "w5_3-social-62",
+          "day": 1.375
+        },
+        "w5_3-social-58:visit": {
+          "speakerId": "w5_3-social-58",
+          "kind": "visit",
+          "householdId": "w5_3-social-62",
+          "day": 1.375
+        },
+        "w5_3-social-68:peace": {
+          "speakerId": "w5_3-social-68",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 1.375
+        },
+        "w5_3-social-72:peace": {
+          "speakerId": "w5_3-social-72",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 2.375
+        },
+        "w5_3-social-72:find": {
+          "speakerId": "w5_3-social-72",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 2.375
+        },
+        "w5_3-social-49:food": {
+          "speakerId": "w5_3-social-49",
+          "kind": "food",
+          "householdId": "w5_3-home-31",
+          "day": 2.333333333333333
+        },
+        "w5_3-social-55:visit": {
+          "speakerId": "w5_3-social-55",
+          "kind": "visit",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-55:peace": {
+          "speakerId": "w5_3-social-55",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-96:visit": {
+          "speakerId": "w5_3-social-96",
+          "kind": "visit",
+          "householdId": "w5_3-home-16",
+          "day": 1.5
+        },
+        "w5_3-social-66:word": {
+          "speakerId": "w5_3-social-66",
+          "kind": "word",
+          "householdId": "w5_3-home-6",
+          "day": 2.2916666666666665
+        },
+        "w5_3-social-70:visit": {
+          "speakerId": "w5_3-social-70",
+          "kind": "visit",
+          "householdId": "w5_3-home-31",
+          "day": 1.375
+        },
+        "w5_3-social-70:peace": {
+          "speakerId": "w5_3-social-70",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.375
+        },
+        "w5_3-social-78:visit": {
+          "speakerId": "w5_3-social-78",
+          "kind": "visit",
+          "householdId": "w5_3-home-16",
+          "day": 2.333333333333333
+        },
+        "w6_3-social-71:peace": {
+          "speakerId": "w6_3-social-71",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 2.375
+        },
+        "w5_3-social-81:peace": {
+          "speakerId": "w5_3-social-81",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.375
+        },
+        "w5_3-social-78:food": {
+          "speakerId": "w5_3-social-78",
+          "kind": "food",
+          "householdId": "w5_3-home-16",
+          "day": 2.333333333333333
+        },
+        "w5_3-social-66:food": {
+          "speakerId": "w5_3-social-66",
+          "kind": "food",
+          "householdId": "w5_3-home-6",
+          "day": 2.2916666666666665
+        },
+        "w5_3-social-74:food": {
+          "speakerId": "w5_3-social-74",
+          "kind": "food",
+          "householdId": "w5_3-home-11",
+          "day": 2.2916666666666665
+        }
+      },
+      "kinLinks": {
+        "w5_3-social-55:w5_3-social-58:sibling": {
+          "id": "w5_3-social-55:w5_3-social-58:sibling",
+          "speaker_id": "w5_3-social-55",
+          "relative_id": "w5_3-social-58",
+          "kinship": "sibling",
+          "kin_term": "brother",
+          "inverse_term": "sister",
+          "day": 2.3833333333335474,
+          "speakerId": "w5_3-social-55"
+        }
+      }
+    }
+  },
+  {
+    "file": "11-day3-person-entry.png",
+    "day": 2.3847222222224365,
+    "speed": "paused",
+    "seed": 13,
+    "player": "terrain5_3-person-4145",
+    "position": {
+      "x": 2983,
+      "y": 1432.4060178594611,
+      "id": "terrain5_3-person-4145"
+    },
+    "needs": {
+      "type": "person",
+      "age": 24,
+      "size": 20,
+      "male": true,
+      "hair": 5,
+      "body": 5127984,
+      "tiredness": 0.26666666666666666,
+      "id": "terrain5_3-person-4145",
+      "energy": 97.53333333333347
+    },
+    "jobs": [],
+    "task": [
+      "wait_for",
+      0.020833333333333332
+    ],
+    "pairs": {
+      "terrain5_3-person-4145:w5_3-social-55": {
+        "actorId": "terrain5_3-person-4145",
+        "npcId": "w5_3-social-55",
+        "resting": 2,
+        "credit": 0,
+        "encounters": 3,
+        "used": {
+          "introduce:w5_3-social-55:terrain5_3-person-4145": true,
+          "flirt:w5_3-social-55:public:I would like to know you better.": true,
+          "flirt_reply:1": true,
+          "greeting:w5_3-social-55:terrain5_3-person-4145:2": true,
+          "flirt:w5_3-social-55:public:Your timid nature caught my attention.": true,
+          "flirt_reply:2": true,
+          "greeting:w5_3-social-55:terrain5_3-person-4145:3": true,
+          "ask_family:terrain5_3-person-4145:w5_3-social-55:general:3": true,
+          "disclose_link:w5_3-social-55:terrain5_3-person-4145:w5_3-social-58:sibling": true,
+          "flirt:w5_3-social-55:public:I would like to hear more about Elias Bobarin.": true,
+          "flirt_reply:3": true
+        },
+        "last": {
+          "greeting:first_meeting": {
+            "id": "npc.greeting.first_meeting.humble.01",
+            "encounter": 1
+          },
+          "flirt:company": {
+            "id": "player.flirt.company.base.01@public:0",
+            "encounter": 3
+          },
+          "flirt_reply:fallback_company": {
+            "id": "npc.flirt_reply.fallback_company.base.01",
+            "encounter": 3
+          },
+          "leave_taking:player_farewell": {
+            "id": "player.leave_taking.player_farewell.base.03",
+            "encounter": 3
+          },
+          "leave_taking:npc_farewell": {
+            "id": "npc.leave_taking.npc_farewell.base.01",
+            "encounter": 3
+          },
+          "greeting:acquaintance": {
+            "id": "npc.greeting.acquaintance.timid.01",
+            "encounter": 2
+          },
+          "greeting:familiar": {
+            "id": "npc.greeting.familiar.weather.02",
+            "encounter": 3
+          },
+          "family_question:general": {
+            "id": "player.family_question.general.base.01",
+            "encounter": 3
+          },
+          "family_answer:sibling": {
+            "id": "npc.family_answer.sibling.base.03",
+            "encounter": 3
+          }
+        },
+        "courtship": {
+          "started": 0.668749999999999,
+          "visits": 3,
+          "lastDay": 2
+        },
+        "contacts": 3,
+        "courtingReplies": {
+          "public": [
+            "We can begin with a little time together. What would you like to know?",
+            "My timid ways can make a first step hard. You make it easier. I am curious to learn your ways too.",
+            "There is more I can tell you about Elias Bobarin. I am glad you want to listen."
+          ]
+        }
+      }
+    },
+    "knowledge": {
+      "people": {
+        "terrain5_3-backstory-4146": {
+          "traits": []
+        },
+        "w5_3-social-66": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-69": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "terrain5_3-person-4147": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-55": {
+          "traits": [
+            "timid",
+            "humble",
+            "worldly"
+          ],
+          "personReactions": {
+            "w5_3-social-55": {
+              "score": 0,
+              "day": 2.3833333333335474
+            }
+          },
+          "conversation": {
+            "day": 2.3833333333335474,
+            "position": {
+              "x": 2983,
+              "y": 1432.4060178594611
+            },
+            "otherPosition": {
+              "x": 2957,
+              "y": 1477.4393388562526
+            }
+          },
+          "topicTastes": {
+            "family": 2
+          }
+        },
+        "w5_3-social-58": {
+          "traits": []
+        }
+      },
+      "feelings": {},
+      "maternalFamily": {
+        "motherId": "terrain5_3-backstory-4146",
+        "origin": "this region",
+        "met": []
+      },
+      "peopleGoals": {
+        "villageId": "w5_3-village-1",
+        "earned": {}
+      },
+      "noticedNeeds": {
+        "w5_3-social-65:food": {
+          "speakerId": "w5_3-social-65",
+          "kind": "food",
+          "householdId": "w5_3-social-82",
+          "day": 2.375
+        },
+        "w5_3-social-65:visit": {
+          "speakerId": "w5_3-social-65",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 2.375
+        },
+        "w5_3-social-69:visit": {
+          "speakerId": "w5_3-social-69",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 2.333333333333333
+        },
+        "w5_3-social-76:visit": {
+          "speakerId": "w5_3-social-76",
+          "kind": "visit",
+          "householdId": "w5_3-home-11",
+          "day": 2.2916666666666665
+        },
+        "w5_3-social-77:peace": {
+          "speakerId": "w5_3-social-77",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 2.333333333333333
+        },
+        "w5_3-social-93:peace": {
+          "speakerId": "w5_3-social-93",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 1.375
+        },
+        "w5_3-social-61:food": {
+          "speakerId": "w5_3-social-61",
+          "kind": "food",
+          "householdId": "w5_3-home-21",
+          "day": 2.375
+        },
+        "w5_3-social-86:food": {
+          "speakerId": "w5_3-social-86",
+          "kind": "food",
+          "householdId": "w5_3-social-99",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-93:find": {
+          "speakerId": "w5_3-social-93",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 1.375
+        },
+        "w5_3-social-58:food": {
+          "speakerId": "w5_3-social-58",
+          "kind": "food",
+          "householdId": "w5_3-social-62",
+          "day": 1.375
+        },
+        "w5_3-social-58:visit": {
+          "speakerId": "w5_3-social-58",
+          "kind": "visit",
+          "householdId": "w5_3-social-62",
+          "day": 1.375
+        },
+        "w5_3-social-68:peace": {
+          "speakerId": "w5_3-social-68",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 1.375
+        },
+        "w5_3-social-72:peace": {
+          "speakerId": "w5_3-social-72",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 2.375
+        },
+        "w5_3-social-72:find": {
+          "speakerId": "w5_3-social-72",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 2.375
+        },
+        "w5_3-social-49:food": {
+          "speakerId": "w5_3-social-49",
+          "kind": "food",
+          "householdId": "w5_3-home-31",
+          "day": 2.333333333333333
+        },
+        "w5_3-social-55:visit": {
+          "speakerId": "w5_3-social-55",
+          "kind": "visit",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-55:peace": {
+          "speakerId": "w5_3-social-55",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-96:visit": {
+          "speakerId": "w5_3-social-96",
+          "kind": "visit",
+          "householdId": "w5_3-home-16",
+          "day": 1.5
+        },
+        "w5_3-social-66:word": {
+          "speakerId": "w5_3-social-66",
+          "kind": "word",
+          "householdId": "w5_3-home-6",
+          "day": 2.2916666666666665
+        },
+        "w5_3-social-70:visit": {
+          "speakerId": "w5_3-social-70",
+          "kind": "visit",
+          "householdId": "w5_3-home-31",
+          "day": 1.375
+        },
+        "w5_3-social-70:peace": {
+          "speakerId": "w5_3-social-70",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.375
+        },
+        "w5_3-social-78:visit": {
+          "speakerId": "w5_3-social-78",
+          "kind": "visit",
+          "householdId": "w5_3-home-16",
+          "day": 2.333333333333333
+        },
+        "w6_3-social-71:peace": {
+          "speakerId": "w6_3-social-71",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 2.375
+        },
+        "w5_3-social-81:peace": {
+          "speakerId": "w5_3-social-81",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.375
+        },
+        "w5_3-social-78:food": {
+          "speakerId": "w5_3-social-78",
+          "kind": "food",
+          "householdId": "w5_3-home-16",
+          "day": 2.333333333333333
+        },
+        "w5_3-social-66:food": {
+          "speakerId": "w5_3-social-66",
+          "kind": "food",
+          "householdId": "w5_3-home-6",
+          "day": 2.2916666666666665
+        },
+        "w5_3-social-74:food": {
+          "speakerId": "w5_3-social-74",
+          "kind": "food",
+          "householdId": "w5_3-home-11",
+          "day": 2.2916666666666665
+        }
+      },
+      "kinLinks": {
+        "w5_3-social-55:w5_3-social-58:sibling": {
+          "id": "w5_3-social-55:w5_3-social-58:sibling",
+          "speaker_id": "w5_3-social-55",
+          "relative_id": "w5_3-social-58",
+          "kinship": "sibling",
+          "kin_term": "brother",
+          "inverse_term": "sister",
+          "day": 2.3833333333335474,
+          "speakerId": "w5_3-social-55"
+        }
+      }
+    }
+  },
+  {
+    "file": "12-day3-journal-entry.png",
+    "day": 2.3847222222224365,
+    "speed": "paused",
+    "seed": 13,
+    "player": "terrain5_3-person-4145",
+    "position": {
+      "x": 2983,
+      "y": 1432.4060178594611,
+      "id": "terrain5_3-person-4145"
+    },
+    "needs": {
+      "type": "person",
+      "age": 24,
+      "size": 20,
+      "male": true,
+      "hair": 5,
+      "body": 5127984,
+      "tiredness": 0.26666666666666666,
+      "id": "terrain5_3-person-4145",
+      "energy": 97.53333333333347
+    },
+    "jobs": [],
+    "task": [
+      "wait_for",
+      0.020833333333333332
+    ],
+    "pairs": {
+      "terrain5_3-person-4145:w5_3-social-55": {
+        "actorId": "terrain5_3-person-4145",
+        "npcId": "w5_3-social-55",
+        "resting": 2,
+        "credit": 0,
+        "encounters": 3,
+        "used": {
+          "introduce:w5_3-social-55:terrain5_3-person-4145": true,
+          "flirt:w5_3-social-55:public:I would like to know you better.": true,
+          "flirt_reply:1": true,
+          "greeting:w5_3-social-55:terrain5_3-person-4145:2": true,
+          "flirt:w5_3-social-55:public:Your timid nature caught my attention.": true,
+          "flirt_reply:2": true,
+          "greeting:w5_3-social-55:terrain5_3-person-4145:3": true,
+          "ask_family:terrain5_3-person-4145:w5_3-social-55:general:3": true,
+          "disclose_link:w5_3-social-55:terrain5_3-person-4145:w5_3-social-58:sibling": true,
+          "flirt:w5_3-social-55:public:I would like to hear more about Elias Bobarin.": true,
+          "flirt_reply:3": true
+        },
+        "last": {
+          "greeting:first_meeting": {
+            "id": "npc.greeting.first_meeting.humble.01",
+            "encounter": 1
+          },
+          "flirt:company": {
+            "id": "player.flirt.company.base.01@public:0",
+            "encounter": 3
+          },
+          "flirt_reply:fallback_company": {
+            "id": "npc.flirt_reply.fallback_company.base.01",
+            "encounter": 3
+          },
+          "leave_taking:player_farewell": {
+            "id": "player.leave_taking.player_farewell.base.03",
+            "encounter": 3
+          },
+          "leave_taking:npc_farewell": {
+            "id": "npc.leave_taking.npc_farewell.base.01",
+            "encounter": 3
+          },
+          "greeting:acquaintance": {
+            "id": "npc.greeting.acquaintance.timid.01",
+            "encounter": 2
+          },
+          "greeting:familiar": {
+            "id": "npc.greeting.familiar.weather.02",
+            "encounter": 3
+          },
+          "family_question:general": {
+            "id": "player.family_question.general.base.01",
+            "encounter": 3
+          },
+          "family_answer:sibling": {
+            "id": "npc.family_answer.sibling.base.03",
+            "encounter": 3
+          }
+        },
+        "courtship": {
+          "started": 0.668749999999999,
+          "visits": 3,
+          "lastDay": 2
+        },
+        "contacts": 3,
+        "courtingReplies": {
+          "public": [
+            "We can begin with a little time together. What would you like to know?",
+            "My timid ways can make a first step hard. You make it easier. I am curious to learn your ways too.",
+            "There is more I can tell you about Elias Bobarin. I am glad you want to listen."
+          ]
+        }
+      }
+    },
+    "knowledge": {
+      "people": {
+        "terrain5_3-backstory-4146": {
+          "traits": []
+        },
+        "w5_3-social-66": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-69": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "terrain5_3-person-4147": {
+          "traits": [],
+          "nameOnly": true
+        },
+        "w5_3-social-55": {
+          "traits": [
+            "timid",
+            "humble",
+            "worldly"
+          ],
+          "personReactions": {
+            "w5_3-social-55": {
+              "score": 0,
+              "day": 2.3833333333335474
+            }
+          },
+          "conversation": {
+            "day": 2.3833333333335474,
+            "position": {
+              "x": 2983,
+              "y": 1432.4060178594611
+            },
+            "otherPosition": {
+              "x": 2957,
+              "y": 1477.4393388562526
+            }
+          },
+          "topicTastes": {
+            "family": 2
+          }
+        },
+        "w5_3-social-58": {
+          "traits": []
+        }
+      },
+      "feelings": {},
+      "maternalFamily": {
+        "motherId": "terrain5_3-backstory-4146",
+        "origin": "this region",
+        "met": []
+      },
+      "peopleGoals": {
+        "villageId": "w5_3-village-1",
+        "earned": {}
+      },
+      "noticedNeeds": {
+        "w5_3-social-65:food": {
+          "speakerId": "w5_3-social-65",
+          "kind": "food",
+          "householdId": "w5_3-social-82",
+          "day": 2.375
+        },
+        "w5_3-social-65:visit": {
+          "speakerId": "w5_3-social-65",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 2.375
+        },
+        "w5_3-social-69:visit": {
+          "speakerId": "w5_3-social-69",
+          "kind": "visit",
+          "householdId": "w5_3-social-82",
+          "day": 2.333333333333333
+        },
+        "w5_3-social-76:visit": {
+          "speakerId": "w5_3-social-76",
+          "kind": "visit",
+          "householdId": "w5_3-home-11",
+          "day": 2.2916666666666665
+        },
+        "w5_3-social-77:peace": {
+          "speakerId": "w5_3-social-77",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 2.333333333333333
+        },
+        "w5_3-social-93:peace": {
+          "speakerId": "w5_3-social-93",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 1.375
+        },
+        "w5_3-social-61:food": {
+          "speakerId": "w5_3-social-61",
+          "kind": "food",
+          "householdId": "w5_3-home-21",
+          "day": 2.375
+        },
+        "w5_3-social-86:food": {
+          "speakerId": "w5_3-social-86",
+          "kind": "food",
+          "householdId": "w5_3-social-99",
+          "day": 1.3333333333333333
+        },
+        "w5_3-social-93:find": {
+          "speakerId": "w5_3-social-93",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 1.375
+        },
+        "w5_3-social-58:food": {
+          "speakerId": "w5_3-social-58",
+          "kind": "food",
+          "householdId": "w5_3-social-62",
+          "day": 1.375
+        },
+        "w5_3-social-58:visit": {
+          "speakerId": "w5_3-social-58",
+          "kind": "visit",
+          "householdId": "w5_3-social-62",
+          "day": 1.375
+        },
+        "w5_3-social-68:peace": {
+          "speakerId": "w5_3-social-68",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 1.375
+        },
+        "w5_3-social-72:peace": {
+          "speakerId": "w5_3-social-72",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 2.375
+        },
+        "w5_3-social-72:find": {
+          "speakerId": "w5_3-social-72",
+          "kind": "find",
+          "householdId": "w5_3-home-26",
+          "day": 2.375
+        },
+        "w5_3-social-49:food": {
+          "speakerId": "w5_3-social-49",
+          "kind": "food",
+          "householdId": "w5_3-home-31",
+          "day": 2.333333333333333
+        },
+        "w5_3-social-55:visit": {
+          "speakerId": "w5_3-social-55",
+          "kind": "visit",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-55:peace": {
+          "speakerId": "w5_3-social-55",
+          "kind": "peace",
+          "householdId": "w5_3-home-26",
+          "day": 0.6666666666666666
+        },
+        "w5_3-social-96:visit": {
+          "speakerId": "w5_3-social-96",
+          "kind": "visit",
+          "householdId": "w5_3-home-16",
+          "day": 1.5
+        },
+        "w5_3-social-66:word": {
+          "speakerId": "w5_3-social-66",
+          "kind": "word",
+          "householdId": "w5_3-home-6",
+          "day": 2.2916666666666665
+        },
+        "w5_3-social-70:visit": {
+          "speakerId": "w5_3-social-70",
+          "kind": "visit",
+          "householdId": "w5_3-home-31",
+          "day": 1.375
+        },
+        "w5_3-social-70:peace": {
+          "speakerId": "w5_3-social-70",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.375
+        },
+        "w5_3-social-78:visit": {
+          "speakerId": "w5_3-social-78",
+          "kind": "visit",
+          "householdId": "w5_3-home-16",
+          "day": 2.333333333333333
+        },
+        "w6_3-social-71:peace": {
+          "speakerId": "w6_3-social-71",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 2.375
+        },
+        "w5_3-social-81:peace": {
+          "speakerId": "w5_3-social-81",
+          "kind": "peace",
+          "householdId": "w5_3-home-31",
+          "day": 1.375
+        },
+        "w5_3-social-78:food": {
+          "speakerId": "w5_3-social-78",
+          "kind": "food",
+          "householdId": "w5_3-home-16",
+          "day": 2.333333333333333
+        },
+        "w5_3-social-66:food": {
+          "speakerId": "w5_3-social-66",
+          "kind": "food",
+          "householdId": "w5_3-home-6",
+          "day": 2.2916666666666665
+        },
+        "w5_3-social-74:food": {
+          "speakerId": "w5_3-social-74",
+          "kind": "food",
+          "householdId": "w5_3-home-11",
+          "day": 2.2916666666666665
+        }
+      },
+      "kinLinks": {
+        "w5_3-social-55:w5_3-social-58:sibling": {
+          "id": "w5_3-social-55:w5_3-social-58:sibling",
+          "speaker_id": "w5_3-social-55",
+          "relative_id": "w5_3-social-58",
+          "kinship": "sibling",
+          "kin_term": "brother",
+          "inverse_term": "sister",
+          "day": 2.3833333333335474,
+          "speakerId": "w5_3-social-55"
+        }
+      }
+    }
+  }
+]

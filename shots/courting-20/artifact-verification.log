@@ -1,0 +1,13 @@
+dist/COMMITHASH: OK
+dist/LASTCOMMITDATETIME: OK
+dist/VERSION: OK
+dist/app.28731f310c7775ba48db.js: OK
+dist/app.28731f310c7775ba48db.js.map: OK
+dist/index.html: OK
+dist/runtime.42ef496b93112205a055.js: OK
+dist/runtime.42ef496b93112205a055.js.map: OK
+dist/save-worker.js: OK
+dist/save-worker.js.map: OK
+dist/vendors.735462fcf6f21438b365.js: OK
+dist/vendors.735462fcf6f21438b365.js.LICENSE.txt: OK
+dist/vendors.735462fcf6f21438b365.js.map: OK

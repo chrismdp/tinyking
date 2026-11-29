@@ -1,0 +1,165 @@
+FAIL test/courtship_progress.test.js
+  ● derives days, elapsed time and both directional bonds without changing state
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 2
+    + Received  + 4
+
+      Object {
+    -   "blockers": Array [],
+    +   "blockers": Array [
+    +     "consent",
+    +   ],
+        "daysDone": 6,
+        "daysEnough": true,
+        "daysNeeded": 6,
+        "elapsedEnough": true,
+        "elapsedNeeded": 5,
+        "playerRing": "personal",
+        "prospectRing": "personal",
+    -   "ready": true,
+    +   "ready": false,
+      }
+
+      21 |   const {state:s,player:p,person:n}=couple();
+      22 |   const before=JSON.stringify(s);
+    > 23 |   expect(courtshipReadiness(s,p,n)).toMatchObject({daysDone:6,daysNeeded:6,elapsedNeeded:5,elapsedEnough:true,daysEnough:true,playerRing:"personal",prospectRing:"personal",ready:true,blockers:[]});
+         |                                     ^
+      24 |   expect(JSON.stringify(s)).toBe(before);
+      25 |   s.chat.pairs[p+":"+n].courtship.visits=5;
+      26 |   s.chat.pairs[p+":"+n].courtship.started=s.days-4.99;
+
+      at Object.<anonymous> (test/courtship_progress.test.js:23:37)
+
+  ● reports consent and housing from the marriage rules
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 0
+    + Received  + 1
+
+      Object {
+        "blockers": Array [
+    +     "consent",
+          "housing",
+        ],
+        "ready": false,
+      }
+
+      40 |   delete s.ecs.personality[n].opinionThresholds;
+      41 |   s.ecs.building={};s.villages={};
+    > 42 |   expect(courtshipReadiness(s,p,n)).toMatchObject({ready:false,blockers:["housing"]});
+         |                                     ^
+      43 | });
+      44 |
+      45 | it.each(["spouse","commitment"])("retains a closed route after a prospect gains a %s, through save and next meeting",kind=>{
+
+      at Object.<anonymous> (test/courtship_progress.test.js:42:37)
+
+  ● retains a closed route after a prospect gains a spouse, through save and next meeting
+
+    TypeError: (0 , _chat_facts.learnIdentity) is not a function
+
+      83 |   if(closure.personId==c.actorId)text="You have made a promise to someone else. We must leave our courtship here.";
+      84 |   else {
+    > 85 |     learnIdentity(s,c.actorId,closure.partnerId);
+         |                  ^
+      86 |     const partner=personComponent(s,"nameable",closure.partnerId),who=partner?name(partner):"someone else";
+      87 |     text=closure.kind=="spouse"?`I have married ${who}. Our courtship is over. I wanted you to hear it from me.`:`I have promised to marry ${who}. I cannot keep courting you.`;
+      88 |     if(closure.kind=="spouse") {
+
+      at closedCourtshipLine (src/game/chat_courtship.js:85:18)
+      at openChat (src/game/chat.js:597:36)
+      at test/courtship_progress.test.js:52:20
+
+  ● retains a closed route after a prospect gains a commitment, through save and next meeting
+
+    TypeError: (0 , _chat_facts.learnIdentity) is not a function
+
+      83 |   if(closure.personId==c.actorId)text="You have made a promise to someone else. We must leave our courtship here.";
+      84 |   else {
+    > 85 |     learnIdentity(s,c.actorId,closure.partnerId);
+         |                  ^
+      86 |     const partner=personComponent(s,"nameable",closure.partnerId),who=partner?name(partner):"someone else";
+      87 |     text=closure.kind=="spouse"?`I have married ${who}. Our courtship is over. I wanted you to hear it from me.`:`I have promised to marry ${who}. I cannot keep courting you.`;
+      88 |     if(closure.kind=="spouse") {
+
+      at closedCourtshipLine (src/game/chat_courtship.js:85:18)
+      at openChat (src/game/chat.js:597:36)
+      at test/courtship_progress.test.js:52:20
+
+  ● credits a newly earned family answer towards the player's bond and the shared daily allowance
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      65 |   const before=s.ecs.relationships[p].known[n].goodwill;
+      66 |   const question=lineCandidates(s,s.chat.active,"family_question","player").find(l=>l.situation=="parents");
+    > 67 |   expect(chooseLine(s,question.key)).toBe(true);
+         |                                      ^
+      68 |   expect(s.knowledge[p].kinLinks).toBeDefined();
+      69 |   expect(s.ecs.relationships[p].known[n].goodwill).toBeGreaterThan(before);
+      70 |   expect(chatRecord(s,p,n).courtship.visits).toBe(7);
+
+      at Object.<anonymous> (test/courtship_progress.test.js:67:38)
+
+  ● credits new personal history from residence_answer, but never repeated facts, small talk or a second fact that day
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 40
+    Received:   40
+
+      82 |   expect(speakLine(s,line)).toBe(true);
+      83 |   const after=s.ecs.relationships[p].known[n].goodwill;
+    > 84 |   expect(after).toBeGreaterThan(before);
+         |                 ^
+      85 |   s.days+=1;
+      86 |   expect(speakLine(s,line)).toBe(true);
+      87 |   expect(s.ecs.relationships[p].known[n].goodwill).toBe(after);
+
+      at test/courtship_progress.test.js:84:17
+
+  ● credits new personal history from own_news, but never repeated facts, small talk or a second fact that day
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 40
+    Received:   40
+
+      82 |   expect(speakLine(s,line)).toBe(true);
+      83 |   const after=s.ecs.relationships[p].known[n].goodwill;
+    > 84 |   expect(after).toBeGreaterThan(before);
+         |                 ^
+      85 |   s.days+=1;
+      86 |   expect(speakLine(s,line)).toBe(true);
+      87 |   expect(s.ecs.relationships[p].known[n].goodwill).toBe(after);
+
+      at test/courtship_progress.test.js:84:17
+
+  ● does not credit a disclosure again after daily courting, or outside an active courtship
+
+    TypeError: Cannot read properties of undefined (reading 'icons')
+
+      77 | function rowAfter(c,line) {
+      78 |   const row=[...c.row],popped=[];
+    > 79 |   for(const icon of line.icons) {
+         |                          ^
+      80 |     const at=lockedIcon(icon)?-1:row.findIndex(x=>!lockedIcon(x)&&iconKey(x)==iconKey(icon));
+      81 |     if(at<0)row.push({...icon});else {row.splice(at,1);popped.push(icon);}
+      82 |   }
+
+      at rowAfter (src/game/chat.js:79:26)
+      at previewLine (src/game/chat.js:165:22)
+      at speakLine (src/game/chat.js:372:42)
+      at Object.<anonymous> (test/courtship_progress.test.js:99:19)
+
+
+Test Suites: 1 failed, 2 passed, 3 total
+Tests:       8 failed, 28 passed, 36 total
+Snapshots:   0 total
+Time:        2.167 s
+Ran all test suites matching test/courtship_progress.test.js|test/player_courtship_season.test.js|test/chat_courtship.test.js.

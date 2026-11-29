@@ -1,0 +1,290 @@
+{
+  "before": {
+    "day": 2.3833333333335474,
+    "player": {
+      "ring": "public",
+      "goodwill": 6.242857142857149,
+      "base": 0
+    },
+    "prospect": {
+      "ring": "social",
+      "goodwill": 10.242857142857149,
+      "base": 0
+    },
+    "courtship": {
+      "started": 0.668749999999999,
+      "visits": 2,
+      "lastDay": 1
+    },
+    "links": {}
+  },
+  "after": {
+    "day": 2.3833333333335474,
+    "player": {
+      "ring": "social",
+      "goodwill": 10.242857142857149,
+      "base": 0
+    },
+    "prospect": {
+      "ring": "social",
+      "goodwill": 12.242857142857149,
+      "base": 0
+    },
+    "courtship": {
+      "started": 0.668749999999999,
+      "visits": 3,
+      "lastDay": 2
+    },
+    "links": {
+      "w5_3-social-55:w5_3-social-58:sibling": {
+        "id": "w5_3-social-55:w5_3-social-58:sibling",
+        "speaker_id": "w5_3-social-55",
+        "relative_id": "w5_3-social-58",
+        "kinship": "sibling",
+        "kin_term": "brother",
+        "inverse_term": "sister",
+        "day": 2.3833333333335474,
+        "speakerId": "w5_3-social-55"
+      }
+    },
+    "lines": [
+      {
+        "id": "player.family_question.general.base.01",
+        "family": "family_question",
+        "situation": "general",
+        "speaker": "player",
+        "text": "Have you family here in Reedford?",
+        "tone": "neutral",
+        "icons": [
+          {
+            "kind": "topic",
+            "key": "family"
+          },
+          {
+            "kind": "person",
+            "personId": "w5_3-social-55"
+          }
+        ],
+        "pops": [
+          {
+            "kind": "person",
+            "personId": "w5_3-social-55",
+            "score": 0,
+            "amount": 0,
+            "listenerId": "w5_3-social-55"
+          }
+        ],
+        "requestIds": [],
+        "presentation": {
+          "before": {
+            "row": [
+              {
+                "kind": "topic",
+                "key": "season"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-55"
+              }
+            ],
+            "regard": 10.242857142857149,
+            "learned": {
+              "traits": [
+                "timid",
+                "humble"
+              ],
+              "personReactions": {
+                "w5_3-social-55": {
+                  "score": 0,
+                  "day": 1.356944444444498
+                }
+              },
+              "conversation": {
+                "day": 1.356944444444498,
+                "position": {
+                  "x": 2965.8549389084287,
+                  "y": 1192.774436964812
+                },
+                "otherPosition": {
+                  "x": 2957.091923115016,
+                  "y": 1186.7737656222375
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "icons": [
+            {
+              "kind": "topic",
+              "key": "family"
+            },
+            {
+              "kind": "person",
+              "personId": "w5_3-social-55"
+            }
+          ],
+          "after": {
+            "row": [
+              {
+                "kind": "topic",
+                "key": "season"
+              },
+              {
+                "kind": "topic",
+                "key": "family"
+              }
+            ],
+            "regard": 10.242857142857149,
+            "learned": {
+              "traits": [
+                "timid",
+                "humble"
+              ],
+              "personReactions": {
+                "w5_3-social-55": {
+                  "score": 0,
+                  "day": 2.3833333333335474
+                }
+              },
+              "conversation": {
+                "day": 2.3833333333335474,
+                "position": {
+                  "x": 2983,
+                  "y": 1432.4060178594611
+                },
+                "otherPosition": {
+                  "x": 2957,
+                  "y": 1477.4393388562526
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "npc.family_answer.sibling.base.03",
+        "family": "family_answer",
+        "situation": "sibling",
+        "speaker": "npc",
+        "text": "I'm Elias's sister.",
+        "tone": "neutral",
+        "icons": [
+          {
+            "kind": "topic",
+            "key": "family"
+          },
+          {
+            "kind": "person",
+            "personId": "w5_3-social-58"
+          }
+        ],
+        "pops": [
+          {
+            "kind": "topic",
+            "key": "family",
+            "score": 2,
+            "amount": 2,
+            "listenerId": "w5_3-social-55"
+          }
+        ],
+        "requestIds": [],
+        "presentation": {
+          "before": {
+            "row": [
+              {
+                "kind": "topic",
+                "key": "season"
+              },
+              {
+                "kind": "topic",
+                "key": "family"
+              }
+            ],
+            "regard": 10.242857142857149,
+            "learned": {
+              "traits": [
+                "timid",
+                "humble"
+              ],
+              "personReactions": {
+                "w5_3-social-55": {
+                  "score": 0,
+                  "day": 2.3833333333335474
+                }
+              },
+              "conversation": {
+                "day": 2.3833333333335474,
+                "position": {
+                  "x": 2983,
+                  "y": 1432.4060178594611
+                },
+                "otherPosition": {
+                  "x": 2957,
+                  "y": 1477.4393388562526
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          },
+          "icons": [
+            {
+              "kind": "topic",
+              "key": "family"
+            },
+            {
+              "kind": "person",
+              "personId": "w5_3-social-58"
+            }
+          ],
+          "after": {
+            "row": [
+              {
+                "kind": "topic",
+                "key": "season"
+              },
+              {
+                "kind": "person",
+                "personId": "w5_3-social-58"
+              }
+            ],
+            "regard": 12.242857142857149,
+            "learned": {
+              "traits": [
+                "timid",
+                "humble"
+              ],
+              "personReactions": {
+                "w5_3-social-55": {
+                  "score": 0,
+                  "day": 2.3833333333335474
+                }
+              },
+              "conversation": {
+                "day": 2.3833333333335474,
+                "position": {
+                  "x": 2983,
+                  "y": 1432.4060178594611
+                },
+                "otherPosition": {
+                  "x": 2957,
+                  "y": 1477.4393388562526
+                }
+              },
+              "topicTastes": {
+                "family": 2
+              }
+            }
+          }
+        },
+        "courtshipProgress": true
+      }
+    ]
+  }
+}

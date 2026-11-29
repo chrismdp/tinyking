@@ -261,9 +261,10 @@ export function constructHome(s, villageId, people, options={}) {
   const sites=s.settlement.sites[villageId] || [];
   let surface;
   let site=(options.site?[options.site]:sites).find(site=>siteAvailable(s,site,villageId,people) && (options.timber!=null || site.establishSeason==null));
+  if(options.preview && site)site={...site};
   if(!site && options.timber==null && s.map?.geography) {
     const planned=newSitePlan(s,villageId,Object.values(s.settlement.sites).flat(),people,e.spatial[village.houses[0]]);
-    if(planned){site=planned.site;surface=planned.surface;sites.push(site);}
+    if(planned){site=planned.site;surface=planned.surface;if(!options.preview)sites.push(site);}
   }
   if(!site)return null;
   if(!site.field) {
@@ -279,8 +280,9 @@ export function constructHome(s, villageId, people, options={}) {
   if(site.unsurveyed && s.map?.geography) {
     surface ||= planSurface(s,site.point);
     if(!surface)return null;
-    applySitePlan(s,site,surface);
+    if(!options.preview)applySitePlan(s,site,surface);
   }
+  if(options.preview)return true;
   if(!reserveWorkYard(s,[...(site.yardTiles || [site.yard]),...(site.workYardTiles || [])],site.yardOwner))throw new Error("Validated household yard reservation changed during construction");
   if(!e.mappable[site.field.tile].cropPlot && (!(site.field.kind=="foot"?reserveFieldLane(s,site.field.route):reserveRoad(s,site.field.route)) || !reserveFieldPlot(s,site.field.tile)))throw new Error("Validated household field reservation changed during construction");
   const fundingHouse=e.household?.[people[0]]?.houseId;

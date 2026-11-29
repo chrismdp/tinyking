@@ -1,0 +1,3 @@
+Verified cwd /home/cp/code/tk-court20
+Verified command python3 scripts/serve-frozen.py dist --port 8205
+Stopped owned PID 238972 with SIGTERM

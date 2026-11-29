@@ -751,6 +751,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid #e2c879; outline-offs
   .ring b { font-size: 14px; line-height: 1; font-weight: 500; }
   .public { color: #d2cac4; } .social { color: var(--social); } .personal { color: #ebca7d; } .intimate { color: #ecadbd; }
 }
+.courtship-entry { border: 1px solid #8d7956; border-radius: 5px; background: #302a20; padding: 10px 12px; margin: 10px 0; }
+.courtship-entry h4 { margin: 0 0 6px; font-size: 16px; }
+.courtship-entry p { margin: 6px 0; line-height: 1.4; }
+.courtship-entry .courtship-next { color: #f4d89d; }
+.courtship-entry.closed { border-color: #756d60; }
 .person-window { top: calc(23px + var(--safe-top)); left: calc(392px + var(--safe-left)); width: 366px; }
 .tree-window { top: calc(23px + var(--safe-top)); left: calc(25px + var(--safe-left)); width: calc(100% - 50px - var(--safe-left) - var(--safe-right)); max-height: calc(100svh - 90px - var(--safe-top) - var(--safe-bottom)); display: flex; flex-direction: column; }
 .people-sheet .count { font: 11px Raleway, sans-serif; color: var(--muted); }

@@ -1,4 +1,5 @@
 import { FamilyLeads, ComingFair, EarnedMilestones } from "./journal_places";
+import { CourtshipJournal } from "./courtship_entry";
 import { playerWeddings } from "game/player_wedding";
 import { TALK_MINUTES } from "game/player";
 import { isDependent } from "game/life_stages";
@@ -171,6 +172,7 @@ export function Journal() {
       <ConstructionCard/>
       {goals.family && <p className="family-goal" role="status">{goals.family.text}</p>}
       <FamilyLeads leads={goals.family?.leads}/>
+      <CourtshipJournal/>
       <ComingFair/>
       <EarnedMilestones/>
       <section className="people-goals"><h3>Life here · {goals.completed.length}/4</h3><p>{goals.hint}</p>{goals.labels.map(text=><p key={text}>✓ {text}</p>)}</section>

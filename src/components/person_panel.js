@@ -1,4 +1,5 @@
 import { OpeningGuidance } from "./opening_guidance";
+import { CourtshipEntry } from "./courtship_entry";
 import { chatResultMessage } from "game/manager";
 import { isAdult, isDependent, lifeStageLabel } from "game/life_stages";
 import { full as gameDate } from "game/time";
@@ -146,6 +147,7 @@ export function PersonPanel({ entityId }) {
     </div>}
     {state.ui.talkResult?.personId==entityId && <OpeningGuidance recoveryOnly/>}
     <div className="person-body">
+      <CourtshipEntry personId={entityId}/>
       {!dead && personComponent(state, "kinship", player)?.spouse == entityId && <p className="talk-note">You are married.</p>}
       {!dead && present && <div className="talk-actions" aria-label="Talking"><button disabled={slots.free<slots.minimum} onClick={() => queue("chat")}>Chat</button><button onClick={() => setChooser(chooser == "gift" ? null : "gift")}>Give a gift</button></div>}
       {!dead && present && canInviteHome(state,player,entityId) && <button onClick={()=>queue("invite_home")}>Invite to your household</button>}

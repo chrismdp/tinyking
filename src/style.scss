@@ -1168,10 +1168,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid #e2c879; outline-offs
   .gift-activity { white-space: normal; padding-block: 6px; }
   .gift-route { display: block; padding: 0 12px 8px; font-size: 13px; overflow-wrap: anywhere; }
   .daily-actions { display: flex; align-items: center; flex-wrap: wrap; border-top: 1px solid #82775c66; padding: 0 4px; }
+  .rest-choice { flex-basis: 100%; }
   .journal-toggle { margin-left: auto; }
   .construction-goal { padding: 8px 12px; }
   .construction-hint { display: none; }
 }
+.rest-choice { display: block; small { display: block; padding: 0 4px 6px; } }
 .construction-goal {
   border-top: 1px solid #82775c66; padding: 12px 0;
   .construction-summary { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }

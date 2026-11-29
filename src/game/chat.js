@@ -439,7 +439,8 @@ export function speakLine(s,line) {
   const disliked=pops.filter(p=>p.amount<0);
   // One answer expresses the whole exchange, whichever speaker popped a pair.
   // Keep factual answers, but replace social pleasantries with the objection.
-  const objections=line.speaker=="npc"?(c.lastPops||[]).filter(p=>p.amount<0):disliked;
+  const objections=line.speaker=="npc"?(c.lastPops||[]).filter(p=>p.amount<0&&
+    (c.question?.icons||[]).some(i=>iconKey(i)==iconKey(p))):disliked;
   if(objections.length && line.speaker=="npc") {
     const social=["season_talk","mood_answer","player_work_reply","answer_acknowledged","player_family_reply","arrival_reply"].includes(line.family);
     spoken.text=social?tasteObjection(s,c,objections):spoken.text+" "+tasteObjection(s,c,objections);
@@ -593,6 +594,19 @@ export function openChat(s,actor,npc,options={}) {
   if(!options.openingFamily&&line&&line.icons.length>=patience(s,actor,npc).free)line=null;
   line ||= pickNpc(s,c,"recall");
   line ||= pickNpc(s,c,"greeting");
+  if(line?.family=="festival") {
+    // Reserve just enough of the existing row for one real introduction or
+    // courting exchange. Choose fatigue cells before speaking; locked cells
+    // then remain locked for the whole encounter.
+    const next={...c,phase:"player_turn"};
+    let exchanges=["maternal_introduction","flirt"].flatMap(f=>lineCandidates(s,next,f,"player"));
+    if(!exchanges.length)exchanges=lineCandidates(s,next,"introduction","player");
+    const opening=rowAfter({...c,row:[]},line).row;
+    if(exchanges.length) {
+      c.openingReserve=Math.min(...exchanges.map(l=>Math.max(opening.length,rowAfter({...c,row:opening},l).row.length)));
+      c.row=c.row.slice(0,Math.max(0,patience(s,actor,npc).max-c.openingReserve));
+    }
+  }
   if(line)speakLine(s,line);else {s.game_speed="normal";delete s.chat.active;return false;}
   const closure=closedCourtshipLine(s,c,learnIdentity);
   if(closure)speakLine(s,closure);

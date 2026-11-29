@@ -1,0 +1,75 @@
+FAIL test/festival_opening.test.js
+  ● fits a real courting exchange with locked fatigue and spent patience on day 6.8
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      28 |   chatRecord(s,p,n).resting=5;
+      29 |   s.ecs.planner[n].world.festivalPlace={...s.ecs.spatial[n]};s.festivals={active:{}};
+    > 30 |   expect(openChat(s,p,n)).toBe(true);
+         |                           ^
+      31 |   s.chat.active.focus="family";
+      32 |   const courting=chatChoices(s).find(l=>l.family=="flirt");
+      33 |   expect(courting).toBeDefined();
+
+      at test/festival_opening.test.js:30:27
+
+  ● fits a real courting exchange with locked fatigue and spent patience on day 13.8
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      28 |   chatRecord(s,p,n).resting=5;
+      29 |   s.ecs.planner[n].world.festivalPlace={...s.ecs.spatial[n]};s.festivals={active:{}};
+    > 30 |   expect(openChat(s,p,n)).toBe(true);
+         |                           ^
+      31 |   s.chat.active.focus="family";
+      32 |   const courting=chatChoices(s).find(l=>l.family=="flirt");
+      33 |   expect(courting).toBeDefined();
+
+      at test/festival_opening.test.js:30:27
+
+  ● fits a real courting exchange with locked fatigue and spent patience on day 20.8
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      28 |   chatRecord(s,p,n).resting=5;
+      29 |   s.ecs.planner[n].world.festivalPlace={...s.ecs.spatial[n]};s.festivals={active:{}};
+    > 30 |   expect(openChat(s,p,n)).toBe(true);
+         |                           ^
+      31 |   s.chat.active.focus="family";
+      32 |   const courting=chatChoices(s).find(l=>l.family=="flirt");
+      33 |   expect(courting).toBeDefined();
+
+      at test/festival_opening.test.js:30:27
+
+  ● fits a real courting exchange with locked fatigue and spent patience on day 27.8
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      28 |   chatRecord(s,p,n).resting=5;
+      29 |   s.ecs.planner[n].world.festivalPlace={...s.ecs.spatial[n]};s.festivals={active:{}};
+    > 30 |   expect(openChat(s,p,n)).toBe(true);
+         |                           ^
+      31 |   s.chat.active.focus="family";
+      32 |   const courting=chatChoices(s).find(l=>l.family=="flirt");
+      33 |   expect(courting).toBeDefined();
+
+      at test/festival_opening.test.js:30:27
+
+
+Test Suites: 1 failed, 13 passed, 14 total
+Tests:       4 failed, 213 passed, 217 total
+Snapshots:   0 total
+Time:        20.432 s
+Ran all test suites within paths "test/chat_reply_findings.test.js", "test/festival_opening.test.js", "test/season_personal.test.js", "test/chat_tiredness.test.js", "test/chat_row_rules.test.js", "test/chat_replies.test.js", "test/chat_answers.test.js", "test/chat_own_question.test.js", "test/chat_courtship.test.js", "test/seasons.test.js", "test/season_polish.test.js", "test/journal_fair.test.js", "test/week_fixes_3.test.js", "test/journal_milestones.test.js".

@@ -132,9 +132,10 @@ export function baseBindings(s,c) {
 }
 const requests=(s,n)=>Object.values(s.favours?.requests||{}).filter(r=>r.householdId==s.ecs.household?.[n]?.houseId);
 const OWN_NEWS=["quarrel","reconciliation","marriage","birth","death","move","inheritance"];
+const sharedBySpeakers=(e,c)=>e.people.includes(c.actorId)&&e.people.includes(c.npcId);
 export function newsEvents(s,c,visits=false) {
-  return knownEvents(s,c.npcId).filter(e=>visits?relevantVisit(s,c.npcId,c.actorId,e):!VISITS.includes(e.type)&&!heard(s,c.actorId,e)&&canDiscloseEvent(s,c.npcId,c.actorId,e)&&
-    (c.subjectId?e.people.includes(c.subjectId):e.villageId==s.ecs.village?.[c.npcId]?.villageId)).sort((a,b)=>b.day-a.day||a.id.localeCompare(b.id));
+  return knownEvents(s,c.npcId).filter(e=>!sharedBySpeakers(e,c)&&(visits?relevantVisit(s,c.npcId,c.actorId,e):!VISITS.includes(e.type)&&!heard(s,c.actorId,e)&&canDiscloseEvent(s,c.npcId,c.actorId,e)&&
+    (c.subjectId?e.people.includes(c.subjectId):e.villageId==s.ecs.village?.[c.npcId]?.villageId))).sort((a,b)=>b.day-a.day||a.id.localeCompare(b.id));
 }
 export function knownOpenRequests(s,npc) {
   return Object.values(s.favours?.requests||{}).filter(r=>r.status=="offered"&&!reasonGone(s,r)&&living(s,r.giverId)&&
@@ -203,7 +204,7 @@ export function sourceValues(s,c,b,d) {
   case "npc_bond_with_subject": {const bond=e.relationships[n]?.known[c.subjectId];return bond?[{...bond,dislikes:disposition(s,n,c.subjectId)=="hate"||bond.goodwill<0}]:[];}
   // Their own life lately: events they took part in, or a birth or death in
   // their close family, from the past seven days. Each is told once.
-  case "npc_own_recent_event":return knownEvents(s,n).filter(x=>!x.sealed&&x.day>=s.days-7&&OWN_NEWS.includes(x.type)&&
+  case "npc_own_recent_event":return knownEvents(s,n).filter(x=>!x.sealed&&!sharedBySpeakers(x,c)&&x.day>=s.days-7&&OWN_NEWS.includes(x.type)&&
     (x.type=="death"?closeFamily(s,n).includes(x.people[0]):x.type=="birth"?x.people.slice(1).includes(n):x.type=="inheritance"?x.people[1]==n:x.people.includes(n)))
     .sort((a,b)=>b.day-a.day||a.id.localeCompare(b.id)).map(x=>eventFact(s,x));
   case "npc_known_unheard_event_for_question":return newsEvents(s,c).filter(x=>!d.eventType||x.type==d.eventType).map(x=>eventFact(s,x));

@@ -1,0 +1,17 @@
+{
+  "frames": 33,
+  "seed": 13,
+  "firstDay": 0.375,
+  "lastDay": 7.25,
+  "pngDimensions": [
+    1440,
+    1000
+  ],
+  "driverErrors": 3,
+  "pageErrors": 0,
+  "errors": [
+    "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /^WoodContainer/ })\u001b[22m\n\n    at eval (<anonymous>:1:67)\n    at eval (<anonymous>:1:508)\n    at /home/cp/code/tk-talk20/shots/talk-20/play.cjs:43:101",
+    "page.waitForFunction: Timeout 120000ms exceeded.\n    at eval (<anonymous>:1:40)\n    at async /home/cp/code/tk-talk20/shots/talk-20/play.cjs:43:95",
+    "locator.click: Error: strict mode violation: locator('.talk-chooser > button').filter({ hasText: 'Wood' }) resolved to 2 elements:\n    1) <button>\u2026</button> aka getByRole('button', { name: 'Wood In your hands 1 available' })\n    2) <button>\u2026</button> aka getByRole('button', { name: 'Wood On the ground \u00b7 woods' })\n\nCall log:\n\u001b[2m  - waiting for locator('.talk-chooser > button').filter({ hasText: 'Wood' })\u001b[22m\n\n    at eval (<anonymous>:1:153)\n    at async /home/cp/code/tk-talk20/shots/talk-20/play.cjs:43:95"
+  ]
+}

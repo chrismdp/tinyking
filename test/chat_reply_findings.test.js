@@ -108,3 +108,30 @@ it("has a real eligible own-news row before the routing check",()=>{
   c.phase="reply";
   expect(lineCandidates(s,c,"own_news","npc").some(l=>l.b.event?.id==event.id)).toBe(true);
 });
+
+it.each(["quarrel","reconciliation","marriage"])("excludes a shared %s from volunteered own news but keeps news with someone else",type=>{
+  const {state:s,c,player:p,person:n,sibling}=setup();
+  const shared=recordEvent(s,type,[p,n]);
+  const other=recordEvent(s,type,[n,sibling]);
+  (s.knowledge[n].events ||= []).push(shared.id,other.id);
+  c.phase="reply";
+  const candidates=lineCandidates(s,c,"own_news","npc");
+  expect(candidates.some(l=>l.b.event?.id==shared.id)).toBe(false);
+  expect(candidates.some(l=>l.b.event?.id==other.id)).toBe(true);
+});
+
+it("binds an answer's objection to its question, excluding incidental portrait matches",()=>{
+  const {state:s,c,person:n}=setup(["humble"]);
+  c.row=[{kind:"person",personId:n}];
+  const spoken=answer(s,c,[topic("village")],"lands_villages",{family:"lands_question",situation:"villages"});
+  expect(c.lastPops.some(p=>p.kind=="person"&&p.personId==n&&p.amount<0)).toBe(true);
+  expect(spoken.displeasure).toBeUndefined();
+  expect(spoken.family).toBe("lands_villages");
+});
+
+it("keeps an objection to the topic actually asked about",()=>{
+  const {state:s,c}=setup(["greedy"]);
+  c.row=[topic("village")];
+  const spoken=answer(s,c,[topic("village")],"lands_villages",{family:"lands_question",situation:"villages"});
+  expect(spoken.displeasure).toEqual(["topic:village"]);
+});

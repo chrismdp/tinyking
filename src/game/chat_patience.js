@@ -23,7 +23,7 @@ export function patience(s,actor,npc) {
   const fillers=c?c.row.filter(i=>i.kind=="tired").length:
     tiredness>.7?usualMax-2:tiredness>.45?usualMax-Math.max(2,Math.floor(usualMax/2)):0;
   const max=Math.max(usualMax,fillers+2);
-  const minimum=Math.min(MIN_CHAT_SLOTS,max-fillers),reserve=c?.required?2:0;
+  const minimum=Math.min(MIN_CHAT_SLOTS,max-fillers),reserve=Math.max(c?.required?2:0,c?.openingReserve||0);
   const resting=Math.min(Math.max(0,max-fillers-reserve),r?.resting || 0),free=max-resting-fillers;
   return {max,minimum,hours,resting,free,fillers,readyIn:Math.max(0,minimum-free-(r?.credit||0))*hours};
 }

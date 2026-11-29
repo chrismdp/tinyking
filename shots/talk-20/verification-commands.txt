@@ -1,0 +1,18 @@
+Base: 5b8178cd985dda87386f5d28b42e929cf50010f4
+npm ci
+flock -w 7200 /tmp/27agents-gate.lock npx jest --runInBand --runTestsByPath test/chat_reply_findings.test.js test/festival_opening.test.js test/season_personal.test.js
+flock -w 7200 /tmp/27agents-gate.lock npx jest --runInBand --runTestsByPath test/chat_reply_findings.test.js test/festival_opening.test.js test/season_personal.test.js test/chat_tiredness.test.js test/chat_row_rules.test.js test/chat_replies.test.js test/chat_answers.test.js test/chat_own_question.test.js test/chat_courtship.test.js test/seasons.test.js test/season_polish.test.js test/journal_fair.test.js test/week_fixes_3.test.js test/journal_milestones.test.js
+flock -w 7200 /tmp/27agents-gate.lock npx jest --runInBand --runTestsByPath test/festival_opening.test.js test/chat.test.js test/chat_acceptance.test.js test/chat_visits.test.js test/chat_tell.test.js test/chat_routes.test.js test/chat_favour_inventory.test.js test/chat_travel.test.js test/chat_interventions.test.js test/chat_guidance.test.js test/player_courtship_season.test.js
+npx eslint src/game/chat.js src/game/chat_facts.js src/game/chat_patience.js src/game/seasons.js src/components/season_turn.js src/components/journal_places.js src/components/status_strip.js test/chat_reply_findings.test.js test/festival_opening.test.js test/season_personal.test.js test/week_fixes_3.test.js
+flock -w 7200 /tmp/27agents-gate-2.lock npm run build-world -- --seed 13
+flock -w 7200 /tmp/27agents-gate-2.lock npm run build
+# Wording correction after stopping the first frozen browser pass:
+npx eslint src/components/journal_places.js
+flock -w 7200 /tmp/27agents-gate-2.lock npm run build
+python3 scripts/serve-frozen.py dist --port 8206
+flock -w 7200 /tmp/27agents-gate.lock node shots/talk-20/play.cjs
+# The waiting final gate-2 build request was cancelled before it had a child.
+# The already-locked Node driver then ran this child on its blank browser page:
+# spawn("npm", ["run", "build"], { cwd: "/home/cp/code/tk-talk20", stdio: ["ignore", fd, fd] })
+# The child returned code 0. Full command and receipt: session.jsonl.
+sha256sum -c shots/talk-20/artifact.sha256

@@ -68,13 +68,15 @@ it.each(["kin","inlaw","friend","hostile","distant"])("answers death news for a 
   expect(s.knowledge[n].events.filter(id=>id==event.id)).toHaveLength(1);
 });
 
-it("keeps festival choices through arrivals, changed ranks and attendance, then refreshes for a new festival",()=>{
+it("refreshes festival choices from the current guests and their current ranks",()=>{
   const {state:s,player:a,person:n,parent,sibling}=peopleWorld();
   s.days=6.75;s.villages.village={id:"village",centre:{...s.ecs.spatial[n]}};updateFestival(s);
   const extras=newEntities(s,Array.from({length:3},()=>({personable:{age:30},spatial:{...s.ecs.spatial[n]},nameable:{nickname:"Neighbour"}})));
   const offered=festivalPeople(s,[n,parent,sibling,...extras]);
+  expect(offered).toHaveLength(4);
   s.backstories={[a]:{relatives:[{id:extras[2]}]}};s.knowledge={[a]:{people:{[extras[2]]:{nameOnly:true}}}};
-  expect(festivalPeople(s,[...extras,n,parent,sibling])).toEqual(offered);
+  expect(festivalPeople(s,[...extras,n,parent,sibling])[0]).toBe(extras[2]);
+  expect(festivalPeople(s,[n])).toEqual([n]);
   s.days=13.75;updateFestival(s);
   expect(festivalPeople(s,[...extras,n,parent,sibling])[0]).toBe(extras[2]);
 });

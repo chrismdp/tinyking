@@ -29,10 +29,13 @@ export function FestivalNotice() {
     const gathering=Object.keys(e.planner || {}).some(id=>!e.personable?.[id]?.dead && e.village?.[id]?.villageId==v.id && e.planner[id].world.festivalPlace);
     return point && gathering && known.some(h=>String(Hex(h))==String(Hex().fromPoint(point)));
   }).sort((x,y)=>distance(x)-distance(y)).slice(0,1);
-  const people=festivalPeople(s,Object.keys(e.personable || {}).filter(id=>id!=a&&!e.personable[id].dead&&e.planner?.[id]?.world.festivalPlace&&e.spatial?.[id]&&e.spatial?.[a]&&Math.hypot(e.spatial[id].x-e.spatial[a].x,e.spatial[id].y-e.spatial[a].y)<=300));
+  const people=festivalPeople(s,Object.keys(e.personable || {}).filter(id=>id!=a&&!e.personable[id].dead&&e.planner?.[id]?.world.festivalPlace&&e.spatial?.[id]&&villages.some(v=>{
+    const green=festivalPlace(s,v);
+    return e.village?.[id]?.villageId==v.id&&Math.hypot(e.spatial[id].x-green.x,e.spatial[id].y-green.y)<=300;
+  })));
   return <aside className="festival-notice" aria-label="Season festival">
     <strong>{f.title}</strong><p>{FESTIVAL_MOODS[f.kind]}</p>
-    {villages.map(v=><button key={v.id} title={"Attend at "+v.name} onClick={()=>{attendFestival(s,v.id);s.ui.actions.end_turn();}}>Attend</button>)}
+    {villages.map(v=>f.attended[a+":"+v.id]?<p key={v.id} role="status">Attended · {v.name}</p>:<button key={v.id} title={"Attend at "+v.name} onClick={()=>{attendFestival(s,v.id);s.ui.actions.end_turn();}}>Attend</button>)}
     {people.map(id=><button key={id} onClick={()=>s.ui.actions.talk_to(id,"chat")}>Talk to {personLabel(s,id)}</button>)}
   </aside>;
 }

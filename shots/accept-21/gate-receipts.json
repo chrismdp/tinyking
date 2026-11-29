@@ -1,0 +1,66 @@
+[
+  {
+    "name": "syntax",
+    "command": [
+      "node",
+      "--check",
+      "shots/accept-21/play.cjs"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "name": "frozen",
+    "command": [
+      "sha256sum",
+      "--check",
+      "shots/accept-21/frozen.sha256"
+    ],
+    "exit": 0,
+    "output": "dist/app.7d63bf57c13837cecc31.js: OK\ndist/runtime.42ef496b93112205a055.js: OK\ndist/save-worker.js: OK\ndist/vendors.735462fcf6f21438b365.js: OK\ndist/index.html: OK\nworlds/v1/2026-W48.json.gz: OK\n"
+  },
+  {
+    "name": "source",
+    "command": [
+      "git",
+      "diff",
+      "--exit-code",
+      "578ccc36b3d513d3b00eb1ba68fba5f86cdd088f",
+      "--",
+      "src",
+      "test",
+      "scripts",
+      "package.json",
+      "package-lock.json"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "shots/accept-21/verify.cjs"
+    ],
+    "exit": 0,
+    "output": "PASS evidence: 67 focused PNGs, 51 report links, 0 missing frames, 0 page errors.\nPASS evidence: 32 festival participants preserved; 3 equivalent Henry reports document the acceptance failure.\n"
+  },
+  {
+    "command": [
+      "node",
+      "shots/accept-21/verify.cjs"
+    ],
+    "exit": 0,
+    "output": "PASS evidence: 67 focused PNGs, 58 report links, 0 missing frames, 0 page errors.\nPASS evidence: 32 festival participants preserved; 3 equivalent Henry reports document the acceptance failure.\n",
+    "reason": "Validate final report links after adding completion and shutdown receipts."
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit": 0,
+    "output": ""
+  }
+]

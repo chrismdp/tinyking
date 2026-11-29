@@ -1,0 +1,17 @@
+{
+  "command": [
+    "flock",
+    "-w",
+    "7200",
+    "/tmp/27agents-gate.lock",
+    "npm",
+    "run",
+    "playtest",
+    "--",
+    "http://127.0.0.1:8211/",
+    "30"
+  ],
+  "CHROME": "/usr/bin/google-chrome",
+  "PLAYTEST_OUT": "/home/cp/code/tk-visit21/shots/accept-21/mechanical",
+  "exit": 0
+}

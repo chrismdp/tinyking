@@ -1,0 +1,481 @@
+[
+  {
+    "file": "shots/accept-21/01-arrival.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "a0292d6b2aeef365885f67de2ff09925d5f9d3e5b72ebdf0e5886eb9fef6860c",
+    "day": 0.375
+  },
+  {
+    "file": "shots/accept-21/02-first-neighbour.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "df2d2f60931e687a8321ce40288c642fc81c7f730a39bb5cf2d89dbcf3b07729",
+    "day": 0.38611111111111107
+  },
+  {
+    "file": "shots/accept-21/03-busy-neighbour.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "0a167a10d2a6500aaa7ba4cfd109cee6651f8de9ffbaa095d200435f58f3a26c",
+    "day": 0.38611111111111107
+  },
+  {
+    "file": "shots/accept-21/04-retained-free-visit.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "419ffb103b8915a583b511ba86d0382a71cc6de2c652fae0d11e4e06a522926a",
+    "day": 0.6243055555555547
+  },
+  {
+    "file": "shots/accept-21/05-resume-attempt.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "2063fc0fc0210d02618a83fba7609c96181c4ac81e9e07d093239243bcf2cc58",
+    "day": 0.6305555555555546
+  },
+  {
+    "file": "shots/accept-21/06-nearby-retains-intention.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "8fc6dcde36bf5be1b5b5dc22a4519981f766766647c5d2943e236ec897ec81f3",
+    "day": 0.6305555555555546
+  },
+  {
+    "file": "shots/accept-21/07-after-nearby-chat.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "893c324e32f45cee0e906c00526b8876d0da859983163e57e6745772bd2fd968",
+    "day": 0.6312499999999991
+  },
+  {
+    "file": "shots/accept-21/08-resumed-original-visit.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "de015631feb0f3b15fcf72d44a68b776a006d761e13e37e87c74f134d5a379d6",
+    "day": 0.6368055555555546
+  },
+  {
+    "file": "shots/accept-21/09-first-journal.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "872d1b50f9e5497d708db1032f89ab1e17edcb27f8921001bfee6a4089acd6e3",
+    "day": 0.6374999999999991
+  },
+  {
+    "file": "shots/accept-21/10-busy-elder.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "6a1ad938b77c27c7c3bd0c1947871cc3bed7cd9ec9fc871405eab20da4d3cd39",
+    "day": 0.638888888888888
+  },
+  {
+    "file": "shots/accept-21/11-live-need-update.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "c4ba96ffd63d3866d6769c8c8ebabb41ec7aa203fec7633bac37ee1ff2d7ac19",
+    "day": 0.6555555555555546
+  },
+  {
+    "file": "shots/accept-21/12-elder-ready.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "e673579833d14627933f7cf4e4fec045c3be0f918c336fed740474ea1942cc4d",
+    "day": 0.6965277777777766
+  },
+  {
+    "file": "shots/accept-21/13-resume-busy-elder.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "505518a18a1fa6d92b38a1235855321b4099b236fc42108dec116b8531bb7f8f",
+    "day": 0.6979166666666655
+  },
+  {
+    "file": "shots/accept-21/14-near-uncle.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "2f34d909016031d8b62a41d5df6a5c87f5c8df9f7951d89e847d3bfaf577e969",
+    "day": 0.7340277777777765
+  },
+  {
+    "file": "shots/accept-21/15-resume-near-door.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "0fda1cfe624d9fba0353ab40168f9b3cd41c5cd5033122bf99b2f107cca3e719",
+    "day": 0.7499999999999987
+  },
+  {
+    "file": "shots/accept-21/16-hugh-choices.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "9a0555ba9583725de0b17e04f2f17026878a2e8f70fef7a83515c3a81ae4cba0",
+    "day": 0.7499999999999987
+  },
+  {
+    "file": "shots/accept-21/17-oath-line.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "8e46e746fb12163e9f64d99d772025c40c7318e6bdd095e6556c1c9d80bdef0d",
+    "day": 0.7499999999999987
+  },
+  {
+    "file": "shots/accept-21/18-oath-sworn.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "bef86590eda36190756016b919708d93329f971fe94e3647c2e0803628f616ed",
+    "day": 0.7499999999999987
+  },
+  {
+    "file": "shots/accept-21/19-oath-return-panel.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "8040c4482a3750b566ffefadd75ec0cb59effd29a3c3dc587612780adaed5581",
+    "day": 0.7499999999999987
+  },
+  {
+    "file": "shots/accept-21/20-gathered-gift.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "cfc58e25591137949cdbbf44c74b46c60de084aa65669e7e2fcee7483bc9f429",
+    "day": 0.8868055555555537
+  },
+  {
+    "file": "shots/accept-21/21-gift-at-night.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "6ae33866740e2c01abdf2bb736a5ea8253e8ebea1e53b878b16a212797d8e33b",
+    "day": 0.9965277777777756
+  },
+  {
+    "file": "shots/accept-21/22-gift-sleep-intention.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "25c065646f9e78af5ddca91a74a6ef96d1e8663e08fb0db3c3940a97e5394737",
+    "day": 0.9979166666666645
+  },
+  {
+    "file": "shots/accept-21/23-morning-gift-refresh.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "36e0f9fcdb78a99535c135100d9ba3c5e6dc65b24980499914b1b8dca7975d73",
+    "day": 1.3611111111111653
+  },
+  {
+    "file": "shots/accept-21/24-gift-ready.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "9ae40e8827a8042dfbfdccd99b1506a0e06a0443612acbf5911882498dd30287",
+    "day": 1.4437500000000671
+  },
+  {
+    "file": "shots/accept-21/25-resumed-gift-outcome.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "7fdb818525af00ef902c8e1c006cad846b760494c7522f684c819806a5d31e97",
+    "day": 1.5520833333334174
+  },
+  {
+    "file": "shots/accept-21/26-gift-handoff.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "243dccf64be4b38ed6785542e5ea38e1195ce4a6a53498977bb2bb03afe404fc",
+    "day": 1.6861111111112161
+  },
+  {
+    "file": "shots/accept-21/27-courting-prospect.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "4fd006e10148f99eed6073f13a8665c99e57a94f077cb568df3b2f0a6d14fc8d",
+    "day": 1.6861111111112161
+  },
+  {
+    "file": "shots/accept-21/28-prospect-chat.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "69feb1999695b823e48ac699ddd706071441d8169cf0898ebb21160c90223ee2",
+    "day": 1.6868055555556607
+  },
+  {
+    "file": "shots/accept-21/29-at-prospect-door.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "98a3121a9aa52cf55a30567515035ac73f160867ea8c72130c5b240cba45d335",
+    "day": 1.7618055555556724
+  },
+  {
+    "file": "shots/accept-21/30-prospect-introduction.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "c67c02899704ebad6257992ca319648ea9a328ff3d538d81062760ec5f56a229",
+    "day": 1.7715277777778962
+  },
+  {
+    "file": "shots/accept-21/31-known-courting-risk.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "d1318589a2e1b98af32095fcc2993020f3856814550280dbcfec811394f4c236",
+    "day": 1.7715277777778962
+  },
+  {
+    "file": "shots/accept-21/32-family-question.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "cfe2c8e241b28d1a0492ae2fcc228f9935e8ba5396800a60e8076f7e0bff8805",
+    "day": 1.7715277777778962
+  },
+  {
+    "file": "shots/accept-21/33-family-refusal.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "842fe7f3c9ac55096a1c40142de8d4f8a6984b0e0b881da18534d4778acb067c",
+    "day": 1.7715277777778962
+  },
+  {
+    "file": "shots/accept-21/34-first-courting-result.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "e12d7b321960300441944788200611db59fdde23b4fc2e68268e29b9e612a745",
+    "day": 1.7715277777778962
+  },
+  {
+    "file": "shots/accept-21/35-courting-advice-after-refusal.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "79e63710621e3f7e31e72e6d84581a1d71e8a1dabd318bdd7e0e7bffce98734c",
+    "day": 1.7715277777778962
+  },
+  {
+    "file": "shots/accept-21/36-next-day-courting-advice.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "ca7c6998e106caa99aed0aa699b9f3a4751ceb9e7e9230d77549bf53e1d440f1",
+    "day": 1.9201388888890305
+  },
+  {
+    "file": "shots/accept-21/37-actual-next-day-advice.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "d593b2c6d6b9e26474473befe6da8172f87eb59aa3bdbaa5383065e76c23937e",
+    "day": 2.350000000000209
+  },
+  {
+    "file": "shots/accept-21/38-ordinary-rest-progress.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "6227584ed83c11dbb6e2b26f3623c13b246b7ebc147a160fd6e3cc14119988b3",
+    "day": 3.5000000000003886
+  },
+  {
+    "file": "shots/accept-21/39-world-map.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "a4208ac77e0f64f066457745377d4b185ebffe573d5a79ce66c9e52d866740c8",
+    "day": 3.5000000000003886
+  },
+  {
+    "file": "shots/accept-21/40-absent-mother-panel.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "b26b7d2aa2b1d5e1b0f1b372e5e7201de2e80104bbba006071950bc3d5a728d3",
+    "day": 3.5000000000003886
+  },
+  {
+    "file": "shots/accept-21/41-dedicated-oath-visit.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "f586ee490080c180d3aef9654173cdf3c292f4c56e09b19436c0ebcf4cdbee23",
+    "day": 3.500694444444833
+  },
+  {
+    "file": "shots/accept-21/42-resumed-oath-visit.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "fbd08d2f085a7988ad8a5fe05515644904ddec7567497a797fbbb01ff3c7605b",
+    "day": 3.617361111111518
+  },
+  {
+    "file": "shots/accept-21/43-oath-outcome.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "2b11bcb9632ccc3fc8c49f1a0b321c431e1d32b78395daf6220778813c96116f",
+    "day": 3.63750000000041
+  },
+  {
+    "file": "shots/accept-21/44-oath-visit-ending.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "21d9863d9f797b22d056076d159c10b5251b03d82c2e2429dfb9ef3f4e94f47e",
+    "day": 3.63750000000041
+  },
+  {
+    "file": "shots/accept-21/45-before-scheduled-fair.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "7345caf255c8d09e11f40285086ecb0a64a163ccb2cc7eca667b55df1305045d",
+    "day": 6.550694444444299
+  },
+  {
+    "file": "shots/accept-21/46-waiting-at-village-green.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "e3834bdfbd350b300e88abec69edb73e45813ea99ff9a618f7d48917f3ffa35a",
+    "day": 6.59652777777761
+  },
+  {
+    "file": "shots/accept-21/47-fair-open.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "c99d6c3e2067150dde43f425bac3364686373657f7ea52ff7951364e8359c3f2",
+    "day": 6.709722222222
+  },
+  {
+    "file": "shots/accept-21/48-fair-at-six.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "56df1498dcc3b08115019e0c508d78f08a1064ac47f7b21b9b8792f4150c12f9",
+    "day": 6.76041666666642
+  },
+  {
+    "file": "shots/accept-21/49-fair-news.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "e0cd95a54e7c9ddfe58793af4b6ead68a5f31a0d7a0e08b95de1f9947aebc6a9",
+    "day": 6.76041666666642
+  },
+  {
+    "file": "shots/accept-21/50-person-who-left.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "c362a92493612bcc833e96b3fd5954142f1dc7636df3583714ed07464f093238",
+    "day": 6.76041666666642
+  },
+  {
+    "file": "shots/accept-21/51-fair-gathering.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "e9a5c3bb659c6722172fd6e5a094b18019ad082019550fdb184b3b5fd010303a",
+    "day": 6.870138888888589
+  },
+  {
+    "file": "shots/accept-21/52-tell-fair-opening.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "9e0c42cebbff1356d45659105212237150037e231633fb6130d7798668fa89b9",
+    "day": 6.870138888888589
+  },
+  {
+    "file": "shots/accept-21/53-fair-told.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "074a3ebb861e10ab750f385b1fd987ecf79321512da50775061a8ee15a5816b8",
+    "day": 6.870138888888589
+  },
+  {
+    "file": "shots/accept-21/54-hugh-finished-talking.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "f78b64744fefc327275165b8bffd4a5730a927cbbeb5fd1411ed726a09cdf050",
+    "day": 6.870138888888589
+  },
+  {
+    "file": "shots/accept-21/55-no-more-lines-after-ending.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "fc3ced8ee9c84001f66e1fbe20a970d0d313dd5c0040083db82576ad06dbeb28",
+    "day": 6.870138888888589
+  },
+  {
+    "file": "shots/accept-21/56-first-season-end.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "accc23f0cde4e8fa63ac7fa3cd0a32c35b78d81a989c3147065eb9aee0245dcf",
+    "day": 7.25
+  },
+  {
+    "file": "shots/accept-21/57-summer-harvest-window.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "9e9e5a2552b84b16547052ed3ae750af62bb8a25cd69243723243e1642eb830b",
+    "day": 11.400000000002507
+  },
+  {
+    "file": "shots/accept-21/58-grouped-harvests-personal-first.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "fd83f0a018e6318162e141a9b55118a51b88c0ef1a7ec101b9ffca7eda6f18aa",
+    "day": 11.583333333335986,
+    "captureMs": 9707
+  },
+  {
+    "file": "shots/accept-21/59-duplicate-henry-loads.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "7e5c2e617bfe184a336f64a9bf05497b15417f2073976cfe9bb6f912e16cc4e9",
+    "day": 11.583333333335986,
+    "captureMs": 8708
+  },
+  {
+    "file": "shots/accept-21/60-grouped-harvest-spoken.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "b54ca6479542a5c01699ee895961c0604affb49eed4749c08dbd69ee87cdfaa5",
+    "day": 11.583333333335986,
+    "captureMs": 7472
+  },
+  {
+    "file": "shots/accept-21/61-summer-fair-travel-start.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "7e5c778f58758dbb9f64e6221b00386f0d9f7c8b8bdfbe3200663384a7f63444",
+    "day": 13.750000000004377,
+    "captureMs": 560
+  },
+  {
+    "file": "shots/accept-21/62-late-reedford-fair.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "f0c7d7bef0898531bea5a03bf4af7ede8b64fe9094348c0adab9ece9775c1dbd",
+    "day": 13.869444444448916,
+    "captureMs": 2027
+  },
+  {
+    "file": "shots/accept-21/63-large-midsummer-gathering.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "e2364d98fd375ea27305b60589cb31a3d834cfe70f44edccaac9caa87a8a3067",
+    "day": 13.902083333337831,
+    "captureMs": 1891
+  },
+  {
+    "file": "shots/accept-21/64-large-fair-conversation.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "983a68e816be6310e6b3cf8bcd9a6b513e8dd1b1454244a2c4d1df7bf3957d97",
+    "day": 13.917361111115621,
+    "captureMs": 3867
+  },
+  {
+    "file": "shots/accept-21/65-large-fair-one-icon.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "6af242ba3a87083ef59bd002664e35b0b4087878144ba76399bbf64b49647c06",
+    "day": 13.917361111115621,
+    "captureMs": 3617
+  },
+  {
+    "file": "shots/accept-21/66-large-fair-told.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "6a51f04188ed207e8f4b5413ae4a25e9b766c3ddb185df64d2218912085bfb79",
+    "day": 13.917361111115621,
+    "captureMs": 2006
+  },
+  {
+    "file": "shots/accept-21/67-final-journal.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "9e6267e0e3e05229d7090999363813c584ca6112c9b55397ad9b88dd4335432c",
+    "day": 13.917361111115621,
+    "captureMs": 2058
+  }
+]

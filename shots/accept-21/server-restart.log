@@ -1,0 +1,17 @@
+127.0.0.1 - - [29/Nov/2026 07:25:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 07:31:58] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 07:31:58] "GET /runtime.42ef496b93112205a055.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 07:31:58] "GET /vendors.735462fcf6f21438b365.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 07:31:58] "GET /app.7d63bf57c13837cecc31.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 07:31:59] "GET /save-worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 07:31:59] code 404, message File not found
+127.0.0.1 - - [29/Nov/2026 07:31:59] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 07:31:59] "GET /worlds HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 07:32:01] "GET /save-worker.js HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 07:32:03] "GET /worlds/current.json.gz HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 07:33:58] "GET /?intro=skip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 07:33:59] "GET /save-worker.js HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 07:33:59] "GET /worlds HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 07:34:01] "GET /save-worker.js HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 07:34:04] "GET /worlds/current.json.gz HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 07:45:38] "GET /debug/worldgen HTTP/1.1" 200 -

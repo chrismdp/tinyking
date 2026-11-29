@@ -1,0 +1,68 @@
+{
+  "day": 13.917361111115621,
+  "speed": "paused",
+  "player": "terrain5_3-person-4145",
+  "seed": 13,
+  "jobs": [],
+  "courtship": {
+    "w5_3-social-92:w6_3-social-101": 0,
+    "w5_3-social-91:w6_3-social-110": 1
+  },
+  "knownCecily": {
+    "traits": [
+      "worldly"
+    ],
+    "topicTastes": {
+      "season": 1,
+      "family": -1
+    },
+    "conversation": {
+      "day": 1.7715277777778962,
+      "position": {
+        "x": 2699.4407126306082,
+        "y": 1653.0053011874277
+      },
+      "otherPosition": {
+        "x": 2700,
+        "y": 1610.8072510390557
+      }
+    },
+    "personReactions": {
+      "w5_3-social-94": {
+        "score": -1,
+        "day": 1.7715277777778962
+      }
+    }
+  },
+  "cecilyBond": {
+    "ring": "public",
+    "goodwill": 7.871428571428572,
+    "base": 0
+  },
+  "playerBond": {
+    "ring": "public",
+    "goodwill": 0,
+    "base": 0
+  },
+  "festivals": [
+    {
+      "id": "terrain5_3-event-1478",
+      "day": 6.75,
+      "participants": 3,
+      "villageId": "w5_3-village-1"
+    },
+    {
+      "id": "terrain5_3-event-1905",
+      "day": 13.791666666666666,
+      "participants": 11,
+      "villageId": "w5_3-village-1"
+    },
+    {
+      "id": "terrain5_3-event-1906",
+      "day": 13.916666666666666,
+      "participants": 32,
+      "villageId": "w5_3-village-2"
+    }
+  ],
+  "text": "This region\n10pm, Day 7 Of Summer, Year 1 · Cloudy\n◇ World map · M\n◎ You\nEnergy 90 / 100\nReady\nStop\nRest · go home and sleep\nDaytime sleep lasts at least six hours. Night sleep lasts until morning. Tonight: Midsummer Gathering · 6pm–11pm.\nJournal · J\nJournal\nClose\nWilliam Clebasi\n\nYou · Village member · Camp at the edge\n\nYour heir: Hugh Seesi\n\nYour family\n\nDionisia Seesi sent you here to find family and work. Found 1 of 3 of your mother’s family. Find your aunt Margaret Seesi, your uncle Humphrey Seesi.\n\nCourtship ended · Cecily Bobarin\n\n1 of 6 courting days completed.\n\nEnough time has passed since you began courting.\n\nCecily Bobarin is still getting to know you. You are still getting to know Cecily Bobarin.\n\nCecily Bobarin is married to someone else. This courtship is over.\n\nMidsummer Gathering\n\n6pm, day 7 of summer, year 1 · until 11pm\n\nMeet the neighbours at Village green.\n\nShow Village green\nMaking a life here\n\n✓ Hugh Seesi trusts you now.\n\nVisit Hugh Seesi\nLife here · 2/4\n\nFriends can help once your building has materials or your field needs work.\n\n✓ You earned someone's trust in your arrival village.\n\n✓ You learned a family's story.\n\nFavours · 0 requests\nVillage news 12"
+}

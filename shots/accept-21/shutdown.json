@@ -1,0 +1,8 @@
+{
+  "pid": 274990,
+  "verifiedCommand": "python3 scripts/serve-frozen.py dist --port 8211",
+  "verifiedCwd": "/home/cp/code/tk-visit21",
+  "signal": "SIGTERM",
+  "port": 8211,
+  "portConnectedAfterShutdown": false
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "shots/accept-21/play.cjs"
+  ],
+  "url": "http://127.0.0.1:8211/",
+  "exit": 0,
+  "frames": 67,
+  "errors": {
+    "pageErrors": 0,
+    "consoleErrors": 1,
+    "driverErrors": 10,
+    "observationDeadlines": 12,
+    "restIntervals": 21
+  },
+  "lastDay": 13.917361111115621
+}

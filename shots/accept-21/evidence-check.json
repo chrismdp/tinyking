@@ -1,0 +1,64 @@
+{
+  "focusedFrames": 67,
+  "missingFrames": 0,
+  "reportLinks": 58,
+  "pageErrors": 0,
+  "consoleErrors": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "location": {
+        "url": "http://127.0.0.1:8211/favicon.ico",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    }
+  ],
+  "driverErrors": [
+    {
+      "at": "2026-11-29T07:02:48.952Z",
+      "message": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'w5_3-person-3')"
+    },
+    {
+      "at": "2026-11-29T07:04:31.777Z",
+      "message": "page.waitForFunction: Timeout 45000ms exceeded."
+    },
+    {
+      "at": "2026-11-29T07:06:41.171Z",
+      "message": "locator.click: Timeout 4000ms exceeded."
+    },
+    {
+      "at": "2026-11-29T07:09:09.220Z",
+      "message": "locator.click: Timeout 4000ms exceeded."
+    },
+    {
+      "at": "2026-11-29T07:10:00.556Z",
+      "message": "locator.evaluate: Timeout 30000ms exceeded."
+    },
+    {
+      "at": "2026-11-29T07:12:55.147Z",
+      "message": "locator.evaluate: Timeout 5000ms exceeded."
+    },
+    {
+      "at": "2026-11-29T07:20:12.598Z",
+      "message": "locator.evaluate: Timeout 5000ms exceeded."
+    },
+    {
+      "at": "2026-11-29T08:03:47.936Z",
+      "message": "locator.evaluate: Timeout 5000ms exceeded."
+    },
+    {
+      "at": "2026-11-29T08:04:41.940Z",
+      "message": "page.screenshot: Timeout 5000ms exceeded."
+    },
+    {
+      "at": "2026-11-29T08:07:11.245Z",
+      "message": "locator.evaluate: Timeout 5000ms exceeded."
+    }
+  ],
+  "observationDeadlines": 12,
+  "restWaitDeadlines": 21,
+  "festivalParticipantsPreserved": 32,
+  "equivalentHenryReportsStillSeparate": 3
+}

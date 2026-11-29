@@ -1,0 +1,37 @@
+[
+  {
+    "care": "Wait half an hour",
+    "before": 0.42847222222222203,
+    "after": 0.44999999999999973
+  },
+  {
+    "person": "w5_3-social-77",
+    "moved": "terrain5_3-700",
+    "beforeKnown": 91,
+    "afterKnown": 99
+  },
+  {
+    "person": "w6_3-social-116",
+    "moved": "terrain5_3-702",
+    "beforeKnown": 99,
+    "afterKnown": 109
+  },
+  {
+    "person": "w6_3-social-82",
+    "moved": "terrain5_3-704",
+    "beforeKnown": 109,
+    "afterKnown": 119
+  },
+  {
+    "person": "w6_3-social-82",
+    "moved": "terrain5_3-750",
+    "beforeKnown": 119,
+    "afterKnown": 129
+  },
+  {
+    "person": "w6_3-social-82",
+    "moved": "terrain5_3-839",
+    "beforeKnown": 129,
+    "afterKnown": 139
+  }
+]

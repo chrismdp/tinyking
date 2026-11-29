@@ -1,0 +1,8 @@
+{
+  "pid": 274990,
+  "command": "python3 scripts/serve-frozen.py dist --port 8211",
+  "cwd": "/home/cp/code/tk-visit21",
+  "url": "http://127.0.0.1:8211/",
+  "previous_pid": 272356,
+  "previous_exit": 143
+}

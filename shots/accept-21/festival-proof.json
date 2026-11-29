@@ -1,0 +1,222 @@
+{
+  "before": {
+    "id": "terrain5_3-event-1906",
+    "type": "festival",
+    "people": [
+      "terrain5_3-person-4145",
+      "w5_3-social-55",
+      "w5_3-social-60",
+      "w5_3-social-61",
+      "w5_3-social-65",
+      "w5_3-social-68",
+      "w5_3-social-69",
+      "w5_3-social-70",
+      "w5_3-social-72",
+      "w5_3-social-73",
+      "w5_3-social-77",
+      "w5_3-social-78",
+      "w5_3-social-80",
+      "w6_3-social-71",
+      "w5_3-social-81",
+      "w5_3-social-85",
+      "w6_3-social-82",
+      "w5_3-social-86",
+      "w5_3-social-88",
+      "w5_3-social-90",
+      "w6_3-social-81",
+      "w5_3-social-93",
+      "w5_3-social-95",
+      "w5_3-social-98",
+      "w6_3-social-87",
+      "w5_3-social-102",
+      "w6_3-social-107",
+      "w5_3-social-103",
+      "w6_3-social-108",
+      "w5_3-social-104",
+      "w6_3-social-116",
+      "terrain5_3-social-4714"
+    ],
+    "day": 13.916666666666666,
+    "season": 1,
+    "villageId": "w5_3-village-2",
+    "place": "terrain5_3-4151",
+    "items": [],
+    "hexKey": "5,3",
+    "awareness": {
+      "status": "general",
+      "knowers": [
+        "terrain5_3-person-4145"
+      ],
+      "villages": [
+        "w5_3-village-2"
+      ],
+      "hexes": [],
+      "since": {
+        "v:w5_3-village-2": 13.916666666666666
+      }
+    },
+    "kind": "summer",
+    "title": "Midsummer Gathering",
+    "audienceIds": [
+      "terrain5_3-person-4145",
+      "w5_3-social-55",
+      "w5_3-social-60",
+      "w5_3-social-61",
+      "w5_3-social-65",
+      "w5_3-social-68",
+      "w5_3-social-69",
+      "w5_3-social-70",
+      "w5_3-social-72",
+      "w5_3-social-73",
+      "w5_3-social-77",
+      "w5_3-social-78",
+      "w5_3-social-80",
+      "w6_3-social-71",
+      "w5_3-social-81",
+      "w5_3-social-85",
+      "w6_3-social-82",
+      "w5_3-social-86",
+      "w5_3-social-88",
+      "w5_3-social-90",
+      "w6_3-social-81",
+      "w5_3-social-93",
+      "w5_3-social-95",
+      "w5_3-social-98",
+      "w6_3-social-87",
+      "w5_3-social-102",
+      "w6_3-social-107",
+      "w5_3-social-103",
+      "w6_3-social-108",
+      "w5_3-social-104",
+      "w6_3-social-116",
+      "terrain5_3-social-4714"
+    ],
+    "honouredEvents": [],
+    "remembered": []
+  },
+  "after": {
+    "id": "terrain5_3-event-1906",
+    "type": "festival",
+    "people": [
+      "terrain5_3-person-4145",
+      "w5_3-social-55",
+      "w5_3-social-60",
+      "w5_3-social-61",
+      "w5_3-social-65",
+      "w5_3-social-68",
+      "w5_3-social-69",
+      "w5_3-social-70",
+      "w5_3-social-72",
+      "w5_3-social-73",
+      "w5_3-social-77",
+      "w5_3-social-78",
+      "w5_3-social-80",
+      "w6_3-social-71",
+      "w5_3-social-81",
+      "w5_3-social-85",
+      "w6_3-social-82",
+      "w5_3-social-86",
+      "w5_3-social-88",
+      "w5_3-social-90",
+      "w6_3-social-81",
+      "w5_3-social-93",
+      "w5_3-social-95",
+      "w5_3-social-98",
+      "w6_3-social-87",
+      "w5_3-social-102",
+      "w6_3-social-107",
+      "w5_3-social-103",
+      "w6_3-social-108",
+      "w5_3-social-104",
+      "w6_3-social-116",
+      "terrain5_3-social-4714"
+    ],
+    "day": 13.916666666666666,
+    "season": 1,
+    "villageId": "w5_3-village-2",
+    "place": "terrain5_3-4151",
+    "items": [],
+    "hexKey": "5,3",
+    "awareness": {
+      "status": "general",
+      "knowers": [
+        "terrain5_3-person-4145"
+      ],
+      "villages": [
+        "w5_3-village-2"
+      ],
+      "hexes": [],
+      "since": {
+        "v:w5_3-village-2": 13.916666666666666
+      }
+    },
+    "kind": "summer",
+    "title": "Midsummer Gathering",
+    "audienceIds": [
+      "terrain5_3-person-4145",
+      "w5_3-social-55",
+      "w5_3-social-60",
+      "w5_3-social-61",
+      "w5_3-social-65",
+      "w5_3-social-68",
+      "w5_3-social-69",
+      "w5_3-social-70",
+      "w5_3-social-72",
+      "w5_3-social-73",
+      "w5_3-social-77",
+      "w5_3-social-78",
+      "w5_3-social-80",
+      "w6_3-social-71",
+      "w5_3-social-81",
+      "w5_3-social-85",
+      "w6_3-social-82",
+      "w5_3-social-86",
+      "w5_3-social-88",
+      "w5_3-social-90",
+      "w6_3-social-81",
+      "w5_3-social-93",
+      "w5_3-social-95",
+      "w5_3-social-98",
+      "w6_3-social-87",
+      "w5_3-social-102",
+      "w6_3-social-107",
+      "w5_3-social-103",
+      "w6_3-social-108",
+      "w5_3-social-104",
+      "w6_3-social-116",
+      "terrain5_3-social-4714"
+    ],
+    "honouredEvents": [],
+    "remembered": []
+  },
+  "idUnchanged": true,
+  "participantsUnchanged": true,
+  "participantCount": 32,
+  "transcript": [
+    {
+      "id": "player.gossip_tell.catalogue_festival.base.01@terrain5_3-event-1906",
+      "text": "There was a gathering for the Midsummer Gathering.",
+      "icons": [
+        {
+          "kind": "topic",
+          "key": "season"
+        }
+      ]
+    },
+    {
+      "id": "npc.gossip_reaction.known.base.02",
+      "text": "Yes, I knew of that.",
+      "icons": [
+        {
+          "kind": "topic",
+          "key": "gossip"
+        }
+      ]
+    },
+    {
+      "id": "npc.leave_taking.row_full.base.04",
+      "text": "I've talked enough for one day.",
+      "icons": []
+    }
+  ]
+}

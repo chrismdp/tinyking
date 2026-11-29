@@ -1,0 +1,326 @@
+{
+  "observedDay": 11.583333333335986,
+  "firstTellFair": {
+    "id": "terrain5_3-event-1478",
+    "day": 6.75,
+    "participants": 3
+  },
+  "visibleGroupedReports": 20,
+  "visibleHenryCards": 3,
+  "henryReports": [
+    {
+      "id": "terrain5_3-event-1708",
+      "day": 11.466666666669227,
+      "people": [
+        "w5_3-social-96"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3922",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1713",
+      "day": 11.472222222224786,
+      "people": [
+        "w5_3-social-96"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3922",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1720",
+      "day": 11.478472222224791,
+      "people": [
+        "w5_3-social-96"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3922",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    }
+  ],
+  "knownHarvestReports": [
+    {
+      "id": "terrain5_3-event-1597",
+      "day": 11.352777777780247,
+      "people": [
+        "w5_3-social-97"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3921",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1600",
+      "day": 11.358333333335807,
+      "people": [
+        "w5_3-social-97"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3921",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1603",
+      "day": 11.364583333335812,
+      "people": [
+        "w5_3-social-97"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3921",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1609",
+      "day": 11.374305555558042,
+      "people": [
+        "w5_3-social-97"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3921",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1614",
+      "day": 11.379861111113602,
+      "people": [
+        "w5_3-social-97"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3921",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1619",
+      "day": 11.385416666669162,
+      "people": [
+        "w5_3-social-97"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3921",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1626",
+      "day": 11.393750000002502,
+      "people": [
+        "w5_3-social-97"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3921",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1639",
+      "day": 11.402083333335842,
+      "people": [
+        "w5_3-social-97"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3921",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1649",
+      "day": 11.407638888891402,
+      "people": [
+        "w5_3-social-97"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3921",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1656",
+      "day": 11.415277777780297,
+      "people": [
+        "w5_3-social-97"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3921",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1662",
+      "day": 11.420833333335857,
+      "people": [
+        "w5_3-social-97"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3921",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1664",
+      "day": 11.423611111113637,
+      "people": [
+        "w5_3-social-74"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3924",
+      "place": "w5_3-home-11",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1670",
+      "day": 11.427083333335862,
+      "people": [
+        "w5_3-social-97"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3921",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1673",
+      "day": 11.429166666669197,
+      "people": [
+        "w5_3-social-74"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3924",
+      "place": "w5_3-home-11",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1678",
+      "day": 11.435416666669202,
+      "people": [
+        "w5_3-social-74"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3924",
+      "place": "w5_3-home-11",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1680",
+      "day": 11.436805555558092,
+      "people": [
+        "w5_3-social-97"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3921",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1687",
+      "day": 11.442361111113652,
+      "people": [
+        "w5_3-social-97"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3921",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1693",
+      "day": 11.447916666669212,
+      "people": [
+        "w5_3-social-97"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3921",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1698",
+      "day": 11.456250000002552,
+      "people": [
+        "w5_3-social-97"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3921",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1708",
+      "day": 11.466666666669227,
+      "people": [
+        "w5_3-social-96"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3922",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1713",
+      "day": 11.472222222224786,
+      "people": [
+        "w5_3-social-96"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3922",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1720",
+      "day": 11.478472222224791,
+      "people": [
+        "w5_3-social-96"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3922",
+      "place": "w5_3-home-1",
+      "village": "w5_3-village-1",
+      "season": 1
+    },
+    {
+      "id": "terrain5_3-event-1739",
+      "day": 11.540972222224841,
+      "people": [
+        "terrain5_3-person-4147"
+      ],
+      "quantity": 6,
+      "field": "terrain5_3-3923",
+      "place": "w5_3-home-6",
+      "village": "w5_3-village-1",
+      "season": 1
+    }
+  ]
+}

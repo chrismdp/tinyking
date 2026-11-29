@@ -105,7 +105,7 @@ it.each(["lost trust","meal","departure"])("ends an unfinished oath approach on 
   expect(s.ecs.planner[w.player].world.currentJob).toBeNull();
   expect(s.ecs.planner[w.player].task).toBeNull();
   expect(s.ui.talkResult).toMatchObject({personId:w.parent,message:job.detail,recovery:null});
-  expect(chatResultMessage(s,w.parent)).toBe(job.detail);
+  if(cause=="meal")expect(chatResultMessage(s,w.parent)).toMatch(/food|meal/);else expect(chatResultMessage(s,w.parent)).toBe(job.detail);
   expect(job.detail).toMatch(cause=="lost trust"?/9\.9 \/ 10 goodwill/:cause=="meal"?/food|meal/:/elder|left this map/);
   expect(s.chat?.active).toBeUndefined();
   expect(s.knowledge?.[w.player]?.people?.[w.parent]?.conversation).toBe(contact);

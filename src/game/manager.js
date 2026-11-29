@@ -323,7 +323,8 @@ export function intendedVisit(state) {
   }
   const intentReason=chatIntentUnavailable(state,visit.actorId,visit.personId,visit.metadata?.chatIntent);
   const unavailable=chatUnavailable(state,visit.actorId,visit.personId),route=unavailable?null:chatRouteUnavailable(state,visit.actorId,visit.personId);
-  const reason=intentReason || unavailable || route;
+  const gone=!state.ecs.spatial?.[visit.personId];
+  const reason=gone?unavailable:intentReason || unavailable || route;
   const approaching=!!pending&&!pending.failed;
   return {...visit,jobKey,reason,ready:!reason,queued:!!pending,approaching,readyAt:intentReason||route||chatUnfriendly(state,visit.actorId,visit.personId)?null:chatReadyAt(state,visit.actorId,visit.personId)};
 }

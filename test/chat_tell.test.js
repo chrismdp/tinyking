@@ -216,3 +216,17 @@ it("offers a long public event as a short opening and tells the original event",
   expect(s.knowledge[n].events).toContain(event.id);
   expect(s.events.find(e=>e.id==event.id).people).toHaveLength(32);
 });
+
+it("groups identical harvests by the same person into one card",()=>{
+  const {state:s,player:p}=setup();
+  const {newEntities}=require("game/entities");
+  const [farmer,other]=newEntities(s,[{personable:{age:30},nameable:{nickname:"Henry"}},{personable:{age:30},nameable:{nickname:"Walter"}}]);
+  for(const id of [farmer,other])(s.knowledge[p].people ||= {})[id]={traits:[]};
+  const same=[1,2,3].map(()=>recordEvent(s,"harvest",[farmer],[],{quantity:6,villageId:"village",audienceIds:[p]}));
+  const different=recordEvent(s,"harvest",[other],[],{quantity:6,villageId:"village",audienceIds:[p]});
+  s.chat.active.focus="tell";
+  const cards=chatChoices(s).filter(l=>l.family=="gossip_tell");
+  expect(cards.filter(l=>same.some(e=>e.id==l.b.event.id))).toHaveLength(1);
+  expect(cards.find(l=>same.some(e=>e.id==l.b.event.id)).reportCount).toBe(3);
+  expect(cards.some(l=>l.b.event.id==different.id)).toBe(true);
+});

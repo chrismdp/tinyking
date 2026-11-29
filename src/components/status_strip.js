@@ -1,4 +1,4 @@
-import { FamilyLeads, ComingFair, EarnedMilestones } from "./journal_places";
+import { FamilyLeads, ComingFair, EarnedMilestones, RestChoice } from "./journal_places";
 import { playerWeddings } from "game/player_wedding";
 import { TALK_MINUTES } from "game/player";
 import { isDependent } from "game/life_stages";
@@ -147,7 +147,7 @@ export function StatusStrip() {
         delete state.ui.returnToPerson;
         state.ui.actions.select_entity(back.personId,false);
       }}>Back to {displayName(state,back.personId)}</button>}
-      {!person.dead && <button disabled={sleeping} onClick={()=>state.ui.actions.choose_job(id,{key:"rest"},id)}>Rest</button>}
+      {!person.dead && <RestChoice disabled={sleeping} onRest={()=>state.ui.actions.choose_job(id,{key:"rest"},id)}/>}
       {meals.map(meal=><button key={meal.type} onClick={()=>{enqueueTask(state,{key:"eat_food"},meal.sourceId,{foodType:meal.type});state.ui.actions.end_turn();}} title={"Restores " + FOOD_ENERGY[meal.type] + " energy"}>Eat {meal.type}</button>)}
       <button className="journal-toggle" aria-expanded={!!state.ui.show?.journal} onClick={()=>{state.ui.show.journal=!state.ui.show.journal;state.ui.actions.end_turn();}}>Journal · J</button>
     </div>

@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import { GameState } from "./contexts";
 import { arrivalVillage } from "game/guidance";
 import { upcomingFestival, festivalPlace } from "game/seasons";
-import { full } from "game/time";
+import { full, clock } from "game/time";
 import { journalMilestones, milestoneText } from "game/journal_milestones";
 import { displayName } from "game/knowledge";
 
@@ -26,13 +26,18 @@ export function ComingFair() {
   const green=s.ecs.nameable?.[place.id]?.nickname || village.name+" green";
   return <section className="journal-fair"><h3>{f.title}</h3><p>{full(f.day)} · until 11pm</p><p>Meet the neighbours at {green}.</p><button onClick={()=>showJournalPlace(s,place.id,place)}>Show {green}</button></section>;
 }
+export function RestChoice({onRest,disabled=false}) {
+  const s=React.useContext(GameState),f=upcomingFestival(s),tonight=Math.floor(f.day)==Math.floor(s.days);
+  return <span className="rest-choice"><button disabled={disabled} onClick={onRest}>Rest · sleep until morning</button><small>Go home and sleep until morning.{tonight&&<> Tonight: {f.title} · {clock(f.day)}–11pm.</>}</small></span>;
+}
+RestChoice.propTypes={onRest:PropTypes.func.isRequired,disabled:PropTypes.bool};
 export function EarnedMilestones() {
   const s=React.useContext(GameState),records=journalMilestones(s),a=s.ui.playerId;
   if(!records.length)return null;
   // Keep one useful next step beside the latest result, with all results named.
   const latest=records.at(-1),person=latest.personId;
   return <section className="journal-milestones"><h3>Making a life here</h3>{records.map(m=><p key={m.id}>✓ {milestoneText(s,m)}</p>)}
-    {latest.kind=="shelter"?<button onClick={()=>{s.ui.show.journal=false;s.ui.actions.choose_job(a,{key:"rest"},a);}}>Rest in your {latest.stage}</button>:s.ecs.spatial[person]&&<button onClick={()=>showJournalPlace(s,person)}>Visit {displayName(s,person)}</button>}
+    {latest.kind=="shelter"?<RestChoice onRest={()=>{s.ui.show.journal=false;s.ui.actions.choose_job(a,{key:"rest"},a);}}/>:s.ecs.spatial[person]&&<button onClick={()=>showJournalPlace(s,person)}>Visit {displayName(s,person)}</button>}
   </section>;
 }
 export function MilestoneNotice() {

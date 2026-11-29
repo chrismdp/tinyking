@@ -1,4 +1,5 @@
 import { playerWeddings } from "game/player_wedding";
+import { journalMilestones, milestoneText } from "game/journal_milestones";
 import { isAdult, LIFE_STAGES } from "game/life_stages";
 import { villagePeople } from "game/population_index";
 import { DAYS_IN_SEASON, day_of_season, hour_of_day, season } from "game/time";
@@ -172,6 +173,20 @@ export function seasonLines(s, n, actor = s.ui.playerId) {
   const helped = own.filter(e=>e.type=="favour").length;
   const met = Object.entries(s.knowledge?.[actor]?.people || {}).filter(([id,p])=>id!=actor && p.conversation?.day>=start && p.conversation.day<end && !s.ecs.personable?.[id]?.unrevealed).length;
   const milestones=playerWeddings(s,actor).filter(e=>e.day>=start&&e.day<end).map(e=>row(e.id,e.text,"player",[e])),k=s.knowledge?.[actor],relatives=s.backstories?.[actor]?.relatives || [];
+  const homes=[...new Map(journalMilestones(s,actor).filter(m=>m.kind=="shelter"&&m.day>=start&&m.day<end).map(m=>[m.placeId,m])).values()];
+  for(const home of homes)milestones.push(row(home.id,milestoneText(s,home),"player",[]));
+  // Older completed houses may predate journal milestones. Keep their real
+  // event, without duplicating a home already represented by its milestone.
+  for(const home of builds.filter(e=>e.type=="house_built"&&e.people[0]==actor&&!homes.some(m=>m.placeId==e.houseId)))
+    milestones.push(row(home.id,"You completed a home of your own.","player",[home]));
+  const gifts=events.filter(e=>e.type=="gift"&&e.people[0]==actor);
+  const personalGift=e=>e.items.some(id=>s.ecs.possession?.[id]);
+  gifts.sort((a,b)=>Number(personalGift(b))-Number(personalGift(a))||(b.goodwill||0)-(a.goodwill||0)||b.day-a.day);
+  if(gifts.length) {
+    const gift=gifts[0];
+    milestones.push(row(gift.id,eventSentence(s,gift,id=>id==actor?"You":personLabel(s,id,s.personName,actor))
+      .replace(/ in the (spring|summer|autumn|winter) of year -?\d+\.$/, "."),"player",[gift]));
+  }
   const reunions=relatives.filter(r=>{
     const day=k?.maternalFamily?.reunions?.[r.id]?.day;
     return day>=start && day<end;
@@ -210,11 +225,7 @@ export function festivalPeople(s, candidates) {
     return personLabel(s,id) != "a person" && (bond || k?.people?.[id] && !k.people[id].nameOnly) ? 1 : 0;
   };
   const ranked=candidates.filter(id=>!s.ecs.personable[id]?.unrevealed).sort((x,y)=>rank(y)-rank(x) || x.localeCompare(y, undefined, {numeric:true}));
-  const active=s.festivals?.active;
-  if(!active)return ranked.slice(0,4);
-  const choices=(active.choices ||= {})[a] ||= [];
-  for(const id of ranked)if(choices.length<4 && !choices.includes(id))choices.push(id);
-  return [...choices];
+  return ranked.slice(0,4);
 }
 // Pause at dawn, after the festival night and before the new day's work.
 export function seasonTurnAt(s,to) {

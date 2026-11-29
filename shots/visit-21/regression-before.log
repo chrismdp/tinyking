@@ -1,0 +1,236 @@
+FAIL test/chat_tell.test.js
+  ● groups equivalent anonymous harvests while keeping distinct places and personal news first
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "event-1"
+    Received: "event-2"
+
+      196 |   s.chat.active.focus="tell";
+      197 |   const cards=chatChoices(s).filter(l=>l.family=="gossip_tell");
+    > 198 |   expect(cards[0].b.event.id).toBe(personal.id);
+          |                               ^
+      199 |   expect(cards.filter(l=>harvests.some(e=>e.id==l.b.event.id))).toHaveLength(1);
+      200 |   expect(cards.find(l=>harvests.some(e=>e.id==l.b.event.id)).reportCount).toBe(7);
+      201 |   expect(cards.some(l=>l.b.event.id==elsewhere.id)).toBe(true);
+
+      at Object.<anonymous> (test/chat_tell.test.js:198:31)
+
+  ● offers a long public event as a short opening and tells the original event
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   0
+    + Received  + 128
+
+      Array [
+        Object {
+          "key": "season",
+          "kind": "topic",
+        },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "7",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "8",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "9",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "10",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest0",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest1",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest2",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest3",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest4",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest5",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest6",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest7",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest8",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest9",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest10",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest11",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest12",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest13",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest14",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest15",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest16",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest17",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest18",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest19",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest20",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest21",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest22",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest23",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest24",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest25",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest26",
+    +   },
+    +   Object {
+    +     "kind": "person",
+    +     "personId": "guest27",
+    +   },
+      ]
+
+      211 |   s.chat.active.focus="tell";
+      212 |   const card=chatChoices(s).find(l=>l.b.event?.id==event.id);
+    > 213 |   expect(card.icons).toEqual([{kind:"topic",key:"season"}]);
+          |                      ^
+      214 |   expect(card.text.length).toBeLessThan(100);
+      215 |   expect(chooseLine(s,card.key)).toBe(true);
+      216 |   expect(s.knowledge[n].events).toContain(event.id);
+
+      at Object.<anonymous> (test/chat_tell.test.js:213:22)
+
+FAIL test/visit_intention.test.js
+  ● retains an interrupted intention, refreshes measured availability through needs and work, and resumes explicitly
+
+    TypeError: (0 , _manager.intendedVisit) is not a function
+
+      10 |   planner.world.feeling.hungry=true;
+      11 |   expireChatApproach(s);
+    > 12 |   expect(intendedVisit(s)).toMatchObject({personId:n,ready:false,readyAt:null,metadata:{chatFocus:"family"}});
+         |                       ^
+      13 |   planner.task=["eat","grain"];planner.world.mealRemaining=.25/24;
+      14 |   expect(intendedVisit(s).readyAt).toBeCloseTo(6.25/24);
+      15 |   planner.world.feeling={};planner.task=["perform_subtask_in_slot"];planner.world.workRemaining=.5/24;
+
+      at Object.<anonymous> (test/visit_intention.test.js:12:23)
+
+  ● keeps the original intention while visiting a nearby neighbour and refreshes an old static result
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /eating/
+    Received string:  "Yesterday's sleep"
+
+      38 |   s.ui.talkResult={personId:n,message:"Yesterday's sleep"};
+      39 |   s.ecs.planner[n].task=["eat","grain"];s.ecs.planner[n].world.mealRemaining=.5/24;
+    > 40 |   expect(chatResultMessage(s,n)).toMatch(/eating/);
+         |                                  ^
+      41 |   enqueueTask(s,{key:"chat"},parent,{keepVisitIntention:true});
+      42 |   expect(intendedVisit(s).personId).toBe(n);
+      43 |   enqueueTask(s,{key:"chat"},parent);
+
+      at Object.<anonymous> (test/visit_intention.test.js:40:34)
+
+FAIL test/courtship_hints.test.js
+  ● chooses a viable next action from learned dislikes, refusals and today's progress
+
+    TypeError: (0 , _courtship_readiness.familyQuestionWelcome) is not a function
+
+       8 |   const {state:s,player:p,person:n}=peopleWorld();
+       9 |   const entry={personId:n,status:"open",blockers:["player_bond","days"],today:false};
+    > 10 |   expect(familyQuestionWelcome(s,p,n)).toBe(true);
+         |                               ^
+      11 |   s.knowledge={[p]:{people:{[n]:{topicTastes:{family:-1}}}}};
+      12 |   expect(familyQuestionWelcome(s,p,n)).toBe(false);
+      13 |   expect(courtshipGuidance(s,entry).action).not.toMatch(/ask.*people/i);
+
+      at Object.<anonymous> (test/courtship_hints.test.js:10:31)
+
+  ● remembers an actual refused family answer and exposes only discovered courting risks
+
+    TypeError: (0 , _courtship_readiness.familyQuestionWelcome) is not a function
+
+      25 |   const c=s.chat.active;
+      26 |   expect(speakLine(s,{id:"refusal",family:"family_answer",situation:"refuse_trust",speaker:"npc",text:"Not yet.",icons:[],useKey:"refusal",b:{},effects:[],evasive:true})).toBe(true);
+    > 27 |   expect(familyQuestionWelcome(s,p,n)).toBe(false);
+         |                               ^
+      28 |   const icons=[{kind:"topic",key:"family"},{kind:"person",personId:n}];
+      29 |   expect(courtingDislikes(s,c,icons)).toEqual([]);
+      30 |   s.knowledge[p].people[n]={traits:[],topicTastes:{family:-1},personReactions:{[n]:{score:-1}}};
+
+      at Object.<anonymous> (test/courtship_hints.test.js:27:31)
+
+Test Suites: 3 failed, 3 total
+Tests:       6 failed, 21 passed, 27 total
+Snapshots:   0 total
+Time:        4.233 s
+Ran all test suites matching test/visit_intention.test.js|test/courtship_hints.test.js|test/chat_tell.test.js.

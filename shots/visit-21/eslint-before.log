@@ -1,0 +1,43 @@
+
+/home/cp/code/tk-visit21/src/components/status_strip.js
+  170:1  warning  Expected indentation of 6 spaces but found 4  indent
+
+/home/cp/code/tk-visit21/test/courtship_hints.test.js
+   7:1  error  'it' is not defined      no-undef
+  10:3  error  'expect' is not defined  no-undef
+  12:3  error  'expect' is not defined  no-undef
+  13:3  error  'expect' is not defined  no-undef
+  14:3  error  'expect' is not defined  no-undef
+  17:3  error  'expect' is not defined  no-undef
+  18:3  error  'expect' is not defined  no-undef
+  21:1  error  'it' is not defined      no-undef
+  24:3  error  'expect' is not defined  no-undef
+  26:3  error  'expect' is not defined  no-undef
+  27:3  error  'expect' is not defined  no-undef
+  29:3  error  'expect' is not defined  no-undef
+  31:3  error  'expect' is not defined  no-undef
+
+/home/cp/code/tk-visit21/test/visit_intention.test.js
+   6:1  error  'it' is not defined      no-undef
+  12:3  error  'expect' is not defined  no-undef
+  14:3  error  'expect' is not defined  no-undef
+  16:3  error  'expect' is not defined  no-undef
+  17:3  error  'expect' is not defined  no-undef
+  19:3  error  'expect' is not defined  no-undef
+  21:3  error  'expect' is not defined  no-undef
+  22:3  error  'expect' is not defined  no-undef
+  25:3  error  'expect' is not defined  no-undef
+  26:3  error  'expect' is not defined  no-undef
+  29:3  error  'expect' is not defined  no-undef
+  30:3  error  'expect' is not defined  no-undef
+  31:3  error  'expect' is not defined  no-undef
+  34:1  error  'it' is not defined      no-undef
+  40:3  error  'expect' is not defined  no-undef
+  42:3  error  'expect' is not defined  no-undef
+  44:3  error  'expect' is not defined  no-undef
+  45:3  error  'expect' is not defined  no-undef
+  46:3  error  'expect' is not defined  no-undef
+
+✖ 33 problems (32 errors, 1 warning)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+

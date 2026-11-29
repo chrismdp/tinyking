@@ -1,0 +1,57 @@
+{
+  "frames": 49,
+  "finalFrames": 23,
+  "dimensions": "1440x1000",
+  "missingFrames": [],
+  "errorCounts": {
+    "pageerror": 0,
+    "consoleError": 2,
+    "driverError": 4,
+    "observerTimeout": 9,
+    "nativeRestWait": 17
+  },
+  "errors": {
+    "pageerror": [],
+    "consoleError": [
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "driverError": [
+      "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Start new game', exact: true })\u001b[22m\n",
+      "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Close', exact: true })\u001b[22m\n",
+      "page.evaluate: TypeError: Cannot read properties of undefined (reading 'terrain5_3-1520')\n    at eval (eval at evaluate (:370:30), <anonymous>:1:158)\n    at Array.filter (<anonymous>)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:103)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "page.waitForFunction: Timeout 30000ms exceeded."
+    ],
+    "observerTimeout": [
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 30000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded."
+    ],
+    "nativeRestWait": [
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded.",
+      "page.waitForFunction: Timeout 45000ms exceeded."
+    ]
+  },
+  "errorSource": "Recorded browser pageerror/console callbacks and driver catch blocks; ignores the constant pageErrors field in one proof snapshot."
+}

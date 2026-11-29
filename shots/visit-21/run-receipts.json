@@ -1,0 +1,97 @@
+[
+  {
+    "command": "npm ci",
+    "exit": 0,
+    "output": "npm-ci.log",
+    "privateDependenciesMiB": 336
+  },
+  {
+    "command": "flock -w 7200 /tmp/27agents-gate-2.lock npm run build-world -- --seed 13",
+    "exit": 0,
+    "output": "build-world.log"
+  },
+  {
+    "command": "flock -w 7200 /tmp/27agents-gate.lock npx jest --runInBand test/visit_intention.test.js test/courtship_hints.test.js test/chat_tell.test.js",
+    "exit": 1,
+    "output": "regression-before.log",
+    "purpose": "Expected failing regressions before the first implementation"
+  },
+  {
+    "command": "flock -w 7200 /tmp/27agents-gate-2.lock npm run build",
+    "exit": 0,
+    "output": "build-preview.log",
+    "phase": "Preview; Chat intentions only"
+  },
+  {
+    "command": "flock -w 7200 /tmp/27agents-gate.lock npx jest --runInBand test/visit_intention.test.js test/courtship_hints.test.js test/chat*.test.js test/courtship_progress.test.js test/manager.test.js test/save_game.test.js test/gift_delivery.test.js test/gift_choices.test.js test/social_gifts.test.js",
+    "exit": 0,
+    "output": "final-tests.log",
+    "phase": "Final"
+  },
+  {
+    "command": "npx eslint src/game/manager.js src/game/tasks.js src/game/chat.js src/game/chat_availability.js src/game/gift_task.js src/game/chat_courtship.js src/game/chat_stories.js src/game/courtship_readiness.js src/components/chat_panel.js src/components/visit_intention.js src/components/person_panel.js src/components/status_strip.js test/visit_intention.test.js test/courtship_hints.test.js test/chat_tell.test.js test/gift_delivery.test.js",
+    "exit": 0,
+    "output": "eslint.log",
+    "phase": "Final"
+  },
+  {
+    "command": "flock -w 7200 /tmp/27agents-gate-2.lock npm run build",
+    "exit": 0,
+    "output": "build.log",
+    "phase": "Final; adds gift intentions and excludes Chat recovery from gift estimates"
+  },
+  {
+    "command": "sha256sum --check shots/visit-21/source.sha256",
+    "exit": 0,
+    "output": "source-check.log",
+    "phase": "Final evidence"
+  },
+  {
+    "command": "sha256sum --check shots/visit-21/artifact.sha256",
+    "exit": 0,
+    "output": "artifact-check.log",
+    "phase": "Final evidence"
+  },
+  {
+    "command": "sha256sum --check shots/visit-21/world.sha256",
+    "exit": 0,
+    "output": "world-check.log",
+    "phase": "Final evidence"
+  },
+  {
+    "command": "git diff --exit-code 2d0a8c6 -- src test",
+    "exit": 0,
+    "output": "code-check.log",
+    "phase": "Final evidence"
+  },
+  {
+    "command": "node --check shots/visit-21/play.cjs",
+    "exit": 0,
+    "output": "syntax-check.log",
+    "phase": "Final evidence"
+  },
+  {
+    "command": "flock -w 7200 /tmp/27agents-gate.lock node shots/visit-21/play.cjs",
+    "exit": 0,
+    "output": "session.jsonl",
+    "phase": "Final browser"
+  },
+  {
+    "command": "python3 scripts/serve-frozen.py dist --port 8209",
+    "exit": 143,
+    "output": "server.log",
+    "note": "Intentional SIGTERM after final browser; verified owned PID 259503."
+  },
+  {
+    "command": "git diff --cached --check",
+    "exit": 2,
+    "output": "literal-log-whitespace-check.log",
+    "note": "Verbatim Webpack/ESLint output contains trailing whitespace; not modified."
+  },
+  {
+    "command": "git diff --cached --check -- . \":(exclude)shots/visit-21/*.log\"",
+    "exit": 0,
+    "output": "whitespace-check.log",
+    "note": "Whitespace validation for source/report/script/structured evidence."
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "days": 11.400000000002507,
+  "seed": 13,
+  "player": "terrain5_3-person-4145",
+  "intention": null,
+  "jobs": [],
+  "chatActive": false,
+  "courtship": {
+    "started": 0.4743055555555552,
+    "visits": 2,
+    "lastDay": 3
+  },
+  "knownFamily": -1,
+  "refusals": [
+    "family_answer:refuse_trust"
+  ],
+  "harvest": {
+    "id": "terrain5_3-event-1708",
+    "day": 11.399305555558062,
+    "people": [
+      "w5_3-social-61"
+    ],
+    "quantity": 6,
+    "knowers": [
+      "w5_3-social-61",
+      "w6_3-social-82",
+      "terrain5_3-person-4145",
+      "w5_3-social-94"
+    ]
+  },
+  "fair": {
+    "id": "terrain5_3-event-1475",
+    "day": 6.958333333333333,
+    "people": 36
+  }
+}

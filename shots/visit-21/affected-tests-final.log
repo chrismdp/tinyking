@@ -1,0 +1,6 @@
+
+Test Suites: 22 passed, 22 total
+Tests:       346 passed, 346 total
+Snapshots:   0 total
+Time:        38.823 s
+Ran all test suites matching test/visit_intention.test.js|test/courtship_hints.test.js|test/chat.test.js|test/chat_acceptance.test.js|test/chat_answers.test.js|test/chat_availability.test.js|test/chat_courtship.test.js|test/chat_favour_inventory.test.js|test/chat_guidance.test.js|test/chat_interventions.test.js|test/chat_own_question.test.js|test/chat_replies.test.js|test/chat_reply_findings.test.js|test/chat_routes.test.js|test/chat_row_rules.test.js|test/chat_tell.test.js|test/chat_tiredness.test.js|test/chat_travel.test.js|test/chat_visits.test.js|test/courtship_progress.test.js|test/manager.test.js|test/save_game.test.js.

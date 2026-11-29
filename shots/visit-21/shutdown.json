@@ -1,0 +1,7 @@
+{
+  "pid": 259503,
+  "command": "python3 scripts/serve-frozen.py dist --port 8209",
+  "cwd": "/home/cp/code/tk-visit21",
+  "signal": "SIGTERM",
+  "port8209ConnectResult": 111
+}

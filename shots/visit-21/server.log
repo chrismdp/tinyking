@@ -1,0 +1,19 @@
+127.0.0.1 - - [29/Nov/2026 05:16:50] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 05:16:50] "GET /vendors.735462fcf6f21438b365.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 05:16:50] "GET /runtime.42ef496b93112205a055.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 05:16:50] "GET /app.00685f0f42242dad2cc4.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 05:16:50] "GET /save-worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 05:16:50] code 404, message File not found
+127.0.0.1 - - [29/Nov/2026 05:16:50] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 05:16:50] "GET /save-worker.js HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 05:16:50] "GET /worlds HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 05:17:29] "GET /worlds/current.json.gz HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 05:39:22] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 05:39:22] "GET /app.5d63d8ca989ad121803f.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 05:39:22] "GET /vendors.735462fcf6f21438b365.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 05:39:22] "GET /runtime.42ef496b93112205a055.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 05:39:22] code 404, message File not found
+127.0.0.1 - - [29/Nov/2026 05:39:22] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 05:39:22] "GET /save-worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 05:39:22] "GET /worlds HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 05:39:24] "GET /save-worker.js HTTP/1.1" 304 -
